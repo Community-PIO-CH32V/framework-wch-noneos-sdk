@@ -3300,15 +3300,15 @@
     },
     "ch58x": {
       "package": "CH583EVT.ZIP",
-      "version": "V2.1",
+      "version": "V2.4",
       "page": "https://www.wch.cn/downloads/CH583EVT_ZIP.html",
       "page_en": "https://www.wch-ic.com/downloads/CH583EVT_ZIP.html",
       "source": {
         "kind": "openwch",
         "repo": "https://github.com/openwch/ch583",
-        "commit": "8c44e4d8ee2753bfb25c9d834dfa0b5c840d100d"
+        "commit": "bd508ad7ceed48377619837051412a651952857f"
       },
-      "tag": "wch/ch58x/V2.1",
+      "tag": "wch/ch58x/V2.4",
       "files": [
         {
           "path": "Core/ch58x/core_riscv.c",
@@ -3484,9 +3484,7 @@
         },
         {
           "path": "Startup/startup_ch58x.S",
-          "from": "EVT/EXAM/SRC/Startup/startup_CH583.S",
-          "commit": "5e6105769bb2f2fc61a220427eebf111fdee9ad3",
-          "note": "held back at v1.2"
+          "from": "EVT/EXAM/SRC/Startup/startup_CH583.S"
         }
       ]
     },

@@ -1,11 +1,13 @@
 /********************************** (C) COPYRIGHT *******************************
  * File Name          : startup_ch58x.s
  * Author             : WCH
- * Version            : V1.0.0
+ * Version            : V1.0.1
  * Date               : 2021/02/25
  * Description        :
+ *********************************************************************************
  * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
- * SPDX-License-Identifier: Apache-2.0
+ * Attention: This software (modified or not) and binary are used for 
+ * microcontroller manufactured by Nanjing Qinheng Microelectronics.
  *******************************************************************************/
 
 	.section	.init,"ax",@progbits
@@ -23,7 +25,7 @@ _vector_base:
     .word   0
     .word   NMI_Handler                 /* NMI Handler */
     .word   HardFault_Handler           /* Hard Fault Handler */
-    .word   0xF5F9BDA9
+    .word   0xF3F9BDA9
     .word   Ecall_M_Mode_Handler        /* 5 */
     .word   0
     .word   0
@@ -88,33 +90,35 @@ _vector_base:
     .weak   UART3_IRQHandler
     .weak   WDOG_BAT_IRQHandler
 
-NMI_Handler:         1:  j 1b
-HardFault_Handler:   1:  j 1b
-Ecall_M_Mode_Handler:   1:  j 1b
-Ecall_U_Mode_Handler:   1:  j 1b
-Break_Point_Handler:   1:  j 1b
-SysTick_Handler:     1:  j 1b
-SW_Handler:          1:  j 1b
-TMR0_IRQHandler:     1:  j 1b
-GPIOA_IRQHandler:    1:  j 1b
-GPIOB_IRQHandler:    1:  j 1b
-SPI0_IRQHandler:     1:  j 1b
-BB_IRQHandler:       1:  j 1b
-LLE_IRQHandler:      1:  j 1b
-USB_IRQHandler:      1:  j 1b
-USB2_IRQHandler:      1:  j 1b
-TMR1_IRQHandler:     1:  j 1b
-TMR2_IRQHandler:     1:  j 1b
-UART0_IRQHandler:    1:  j 1b
-UART1_IRQHandler:    1:  j 1b
-RTC_IRQHandler:      1:  j 1b
-ADC_IRQHandler:      1:  j 1b
-I2C_IRQHandler:		 1:  j 1b
-PWMX_IRQHandler:     1:  j 1b
-TMR3_IRQHandler:     1:  j 1b
-UART2_IRQHandler:    1:  j 1b
-UART3_IRQHandler:    1:  j 1b
-WDOG_BAT_IRQHandler: 1:  j 1b
+NMI_Handler:
+HardFault_Handler:
+Ecall_M_Mode_Handler:
+Ecall_U_Mode_Handler:
+Break_Point_Handler:
+SysTick_Handler:
+SW_Handler:
+TMR0_IRQHandler:
+GPIOA_IRQHandler:
+GPIOB_IRQHandler:
+SPI0_IRQHandler:
+BB_IRQHandler:
+LLE_IRQHandler:
+USB_IRQHandler:
+USB2_IRQHandler:
+TMR1_IRQHandler:
+TMR2_IRQHandler:
+UART0_IRQHandler:
+UART1_IRQHandler:
+RTC_IRQHandler:
+ADC_IRQHandler:
+I2C_IRQHandler:
+PWMX_IRQHandler:
+TMR3_IRQHandler:
+UART2_IRQHandler:
+UART3_IRQHandler:
+WDOG_BAT_IRQHandler: 
+1:  
+	j 1b
 
 	.section	.handle_reset,"ax",@progbits
 	.weak	handle_reset
@@ -162,7 +166,7 @@ handle_reset:
 	addi a0, a0, 4
 	bltu a0, a1, 1b
 2:
-	/* ��ˮ�߿���λ & ��̬Ԥ�����λ */
+	/* 流水线控制位 & 动态预测控制位 */
 	li t0, 0x1f
 	csrw 0xbc0, t0
     #if defined(__PIO_BUILD_FREERTOS__) || defined(__PIO_BUILD_RT_THREAD__)
@@ -174,18 +178,33 @@ handle_reset:
     li t0, 0x1800
     csrs mstatus, t0
     #else
-	/* ��Ƕ���жϡ�Ӳ��ѹջ���� */
+	/* 打开嵌套中断、硬件压栈功能 */
 	li t0, 0x3
 	csrw 0x804, t0
 	
     li t0, 0x88
-    csrs mstatus, t0
+    csrw mstatus, t0
     #endif
 	la t0, _vector_base
 
-	/* ����������ģʽΪ���Ե�ַģʽ */
+	/* 配置向量表模式为绝对地址模式 */
     ori t0, t0, 3
 	csrw mtvec, t0
+
+    lui a4,0x40001
+    li  a5,87
+    sb  a5,64(a4)
+    li  a5,-88
+    sb  a5,64(a4)
+    fence.i
+    lw  a5,72(a4)
+    lui a3,0xfa000
+    addi  a3,a3,-8
+    and a5,a5,a3
+    lui a3,0x6000
+    addi a3,a3,5
+    or  a5,a5,a3
+    sw  a5,72(a4)
 
     #if defined(__PIO_CPP_SUPPORT__)
     /* register fini (destructor array) call at exit if wanted (bloats up RAM+Flash) */
