@@ -2042,15 +2042,15 @@
     },
     "ch32v4x7": {
       "package": "CH32V407EVT.ZIP",
-      "version": "V1.2",
+      "version": "V1.5",
       "page": "https://www.wch.cn/downloads/CH32V407EVT_ZIP.html",
       "page_en": "https://www.wch-ic.com/downloads/CH32V407EVT_ZIP.html",
       "source": {
         "kind": "openwch",
         "repo": "https://github.com/openwch/ch32v407_ch32v467",
-        "commit": "c38e746a828b54090ca9b362dd640ccd4e74c86b"
+        "commit": "136144c415fffac330bb6c9a256373945e40dbfd"
       },
-      "tag": "wch/ch32v4x7/V1.2",
+      "tag": "wch/ch32v4x7/V1.5",
       "files": [
         {
           "path": "Core/ch32v4x7/core_riscv.c",
