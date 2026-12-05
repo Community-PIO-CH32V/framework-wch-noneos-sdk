@@ -15,7 +15,7 @@
 /*********************************************************************
  * @fn      PWMX_CycleCfg
  *
- * @brief   PWM 8Î»ÖÜÆÚÅäÖÃ
+ * @brief   PWM 8ä½å‘¨æœŸé…ç½®
  *
  * @param   cyc     - refer to PWMX_CycleTypeDef
  *
@@ -23,10 +23,10 @@
  */
 void PWMX_CycleCfg(PWMX_CycleTypeDef cyc)
 {
+    R8_PWM_CONFIG &= ~(0x07);
     switch(cyc)
     {
         case PWMX_Cycle_256:
-            R8_PWM_CONFIG &= ~(0x07);
             break;
 
         case PWMX_Cycle_255:
@@ -57,9 +57,9 @@ void PWMX_CycleCfg(PWMX_CycleTypeDef cyc)
 /*********************************************************************
  * @fn      PWMX_16bit_CycleCfg
  *
- * @brief   PWM 16Î»ÖÜÆÚÅäÖÃ
+ * @brief   PWM 16ä½å‘¨æœŸé…ç½®ï¼ŒPWM1/2/3å…±ç”¨å‘¨æœŸï¼ŒPWM4/5å…±ç”¨å‘¨æœŸ
  *
- * @param   cyc     - 16Î»ÖÜÆÚ
+ * @param   cyc     - 16ä½å‘¨æœŸ
  *
  * @return  none
  */
@@ -78,7 +78,7 @@ void PWMX_16bit_CycleCfg(uint8_t ch, uint16_t cyc)
 /*********************************************************************
  * @fn      PWMX_16bit_ACTOUT
  *
- * @brief   PWM 16Î»Êä³ö²¨ĞÎÅäÖÃ
+ * @brief   PWM 16ä½è¾“å‡ºæ³¢å½¢é…ç½®
  *
  * @param   ch      - select channel of pwm, refer to channel of PWM define
  * @param   da      - effective pulse width
@@ -119,7 +119,7 @@ void PWMX_16bit_ACTOUT(uint8_t ch, uint16_t da, PWMX_PolarTypeDef pr, Functional
 /*********************************************************************
  * @fn      PWMX_ACTOUT
  *
- * @brief   PWM 8Î»Êä³ö²¨ĞÎÅäÖÃ
+ * @brief   PWM 8ä½è¾“å‡ºæ³¢å½¢é…ç½®
  *
  * @param   ch      - select channel of pwm, refer to channel of PWM define
  * @param   da      - effective pulse width
@@ -142,19 +142,19 @@ void PWMX_ACTOUT(uint8_t ch, uint8_t da, PWMX_PolarTypeDef pr, FunctionalState s
         switch(ch)
         {
             case CH_PWM1:
-                *((volatile uint16_t *)((&R8_PWM1_DATA))) = da;
+                *((volatile uint8_t *)((&R8_PWM1_DATA))) = da;
                 break;
             case CH_PWM2:
-                *((volatile uint16_t *)((&R8_PWM2_DATA))) = da;
+                *((volatile uint8_t *)((&R8_PWM2_DATA))) = da;
                 break;
             case CH_PWM3:
-                *((volatile uint16_t *)((&R8_PWM3_DATA))) = da;
+                *((volatile uint8_t *)((&R8_PWM3_DATA))) = da;
                 break;
             case CH_PWM4:
-                *((volatile uint16_t *)((&R8_PWM4_DATA))) = da;
+                *((volatile uint8_t *)((&R8_PWM4_DATA))) = da;
                 break;
             case CH_PWM5:
-                *((volatile uint16_t *)((&R8_PWM5_DATA))) = da;
+                *((volatile uint8_t *)((&R8_PWM5_DATA))) = da;
                 break;
             default:
                 break;
@@ -164,12 +164,34 @@ void PWMX_ACTOUT(uint8_t ch, uint8_t da, PWMX_PolarTypeDef pr, FunctionalState s
 }
 
 /*********************************************************************
+ * @fn      PWMXOutCfg
+ *
+ * @brief   PWM è¾“å‡ºé…ç½®
+ *
+ * @param   ch      - select group of PWM output
+ * @param   s       - control pwmx function, ENABLE or DISABLE
+ *
+ * @return  none
+ */
+void PWMXOutCfg(uint8_t ch, FunctionalState s)
+{
+    if(s == DISABLE)
+    {
+        R8_PWM_OUT_EN &= ~(ch);
+    }
+    else
+    {
+        R8_PWM_OUT_EN |= (ch);
+    }
+}
+
+/*********************************************************************
  * @fn      PWMX_AlterOutCfg
  *
- * @brief   PWM ½»ÌæÊä³öÄ£Ê½ÅäÖÃ
+ * @brief   PWM äº¤æ›¿è¾“å‡ºæ¨¡å¼é…ç½®
  *
  * @param   ch      - select group of PWM alternate output
- *                    RB_PWM4_5_STAG_EN     -  PWM4 ºÍ PWM5 Í¨µÀ½»ÌæÊä³ö
+ *                    RB_PWM4_5_STAG_EN     -  PWM4 å’Œ PWM5 é€šé“äº¤æ›¿è¾“å‡º
  * @param   s       - control pwmx function, ENABLE or DISABLE
  *
  * @return  none
@@ -189,7 +211,7 @@ void PWMX_AlterOutCfg(uint8_t ch, FunctionalState s)
 /*********************************************************************
  * @fn      PWMX_SyncOutCfg
  *
- * @brief   PWM Í¬²½Êä³öÄ£Ê½ÅäÖÃ
+ * @brief   PWM åŒæ­¥è¾“å‡ºæ¨¡å¼é…ç½®
  *
  * @param   s       - control pwmx function, ENABLE or DISABLE
  *
@@ -209,15 +231,43 @@ void PWMX_SyncOutCfg(FunctionalState s)
 }
 
 /*********************************************************************
+ * @fn      PWM_INTCfg
+ *
+ * @brief   PWMä¸­æ–­é…ç½®
+ *
+ * @param   s       - ä¸­æ–­æ§åˆ¶çŠ¶æ€ï¼Œæ˜¯å¦ä½¿èƒ½ç›¸åº”ä¸­æ–­
+ * @param   i       - ä¸­æ–­ç±»å‹
+ *                    RB_PWM_IE_CYC   - PWM1ã€2ã€3 å‘¨æœŸç»“æŸä¸­æ–­ä½¿èƒ½ä½
+ *                    RB_PWM1_IE_CYC  - PWM4ã€5 å‘¨æœŸç»“æŸä¸­æ–­ä½¿èƒ½ä½
+ *                    RB_PWM_IE_FIFO  - FIFO æ•°æ®å°äº 4 ä¸­æ–­ä½¿èƒ½ä½
+ *                    RB_PWM_IE_DMA   - DMA ä¼ è¾“ç»“æŸä¸­æ–­ä½¿èƒ½ä½
+ *                    RB_PWM_IE_OVER  - FIFO è¯»ç©ºä¸­æ–­ä½¿èƒ½ä½
+ *
+ * @return  none
+ */
+void PWM_INTCfg(FunctionalState s, uint8_t i)
+{
+    if(s)
+    {
+        R8_PWM_INT_EN |= i;
+    }
+    else
+    {
+        R8_PWM_INT_EN &= ~i;
+    }
+}
+
+
+/*********************************************************************
  * @fn      PWM_DMACfg
  *
- * @brief   ÅäÖÃPWM DMA¹¦ÄÜ
+ * @brief   é…ç½®PWM DMAåŠŸèƒ½
  *
- * @param   s           - ÊÇ·ñ´ò¿ªDMA¹¦ÄÜ
- * @param   startAddr   - DMA ÆğÊ¼µØÖ·
- * @param   endAddr     - DMA ½áÊøµØÖ·
- * @param   m           - ÅäÖÃDMAÄ£Ê½
- * @param   ch          - ÅäÖÃDMAÊä³öÍ¨µÀ
+ * @param   s           - æ˜¯å¦æ‰“å¼€DMAåŠŸèƒ½
+ * @param   startAddr   - DMA èµ·å§‹åœ°å€
+ * @param   endAddr     - DMA ç»“æŸåœ°å€
+ * @param   m           - é…ç½®DMAæ¨¡å¼
+ * @param   ch          - é…ç½®DMAè¾“å‡ºé€šé“
  *
  * @return  none
  */
@@ -226,21 +276,29 @@ void PWM_DMACfg(uint8_t s, uint32_t startAddr, uint32_t endAddr, PWM_DMAModeType
     if(s == DISABLE)
     {
         R8_PWM_DMA_CTRL = 0;
+        R8_PWM_CONFIG &= ~(RB_PWM_SYNC_EN | RB_PWM_SYNC_START);
     }
     else
     {
-        R32_PWM_DMA_BEG = startAddr & 0xFFFF;
-        R32_PWM_DMA_END = endAddr & 0xFFFF;
+        R32_PWM_DMA_BEG = startAddr;
+        R32_PWM_DMA_END = endAddr;
+
+        if(ch != Mode_DMACH4_5)
+        {
+           if(ch == Mode_DMACH1_3)
+           {
+                R8_PWM_DMA_CTRL |= RB_DMA_SEL;
+           }
+           else
+           {
+                R8_PWM_DMA_CTRL |= RB_DMA_SEL;
+                R8_PWM_CONFIG |= RB_PWM_SYNC_EN | RB_PWM_SYNC_START;
+           }
+        }
 
         if(m)
             R8_PWM_DMA_CTRL = RB_DMA_ADDR_LOOP | RB_DMA_ENABLE;
         else
             R8_PWM_DMA_CTRL = RB_DMA_ENABLE;
-
-        if(ch != Mode_DMACH4_5)
-        {
-           if(ch == Mode_DMACH1_3)  R8_PWM_DMA_CTRL |= RB_DMA_SEL;
-           else   R8_PWM_CONFIG |= RB_PWM_SYNC_EN | RB_PWM_SYNC_START;
-        }
     }
 }

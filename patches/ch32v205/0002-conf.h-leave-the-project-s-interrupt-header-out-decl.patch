@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:31 +0100
+Subject: [PATCH 2/3] conf.h: leave the project's interrupt header out, declare
+ trim values
+
+WCH's ch32v205_conf.h includes "ch32v205_it.h", a header that lives in
+each example project (User/) and only includes debug.h. In a library
+that header does not exist, and pulling in debug.h makes the optional
+debug code (board_build.use_builtin_debug_code) mandatory.
+
+The drivers use the factory values TS_Val and CHIPID, which WCH's
+debug.h declares. They are declared here instead, so the drivers
+compile without the debug code.
+
+diff --git a/Peripheral/ch32v205/inc/ch32v205_conf.h b/Peripheral/ch32v205/inc/ch32v205_conf.h
+index 6fd08db..86e03ca 100644
+--- a/Peripheral/ch32v205/inc/ch32v205_conf.h
++++ b/Peripheral/ch32v205/inc/ch32v205_conf.h
+@@ -12,7 +12,11 @@
+ #ifndef __CH32V205_CONF_H
+ #define __CH32V205_CONF_H
+ 
+-#include "ch32v205_it.h"
++//#include "ch32v205_it.h"
++#include <stdint.h>
++extern uint32_t TS_Val;
++extern uint32_t CHIPID;
++
+ #include "ch32v205_rcc.h"
+ #include "ch32v205_gpio.h"
+ #include "ch32v205_usart.h"

@@ -22,14 +22,14 @@ extern "C" {
  */
 typedef enum
 {
-    RST_STATUS_SW = 0, // Èí¼ş¸´Î»
-    RST_STATUS_RPOR,   // ÉÏµç¸´Î»
-    RST_STATUS_WTR,    // ¿´ÃÅ¹·³¬Ê±¸´Î»
-    RST_STATUS_MR,     // Íâ²¿ÊÖ¶¯¸´Î»
-    RST_STATUS_LRM0,   // »½ĞÑ¸´Î»-Èí¸´Î»ÒıÆğ
-    RST_STATUS_GPWSM,  // ÏÂµçÄ£Ê½»½ĞÑ¸´Î»
-    RST_STATUS_LRM1,   //	»½ĞÑ¸´Î»-¿´ÃÅ¹·ÒıÆğ
-    RST_STATUS_LRM2,   //	»½ĞÑ¸´Î»-ÊÖ¶¯¸´Î»ÒıÆğ
+    RST_STATUS_SW = 0, // è½¯ä»¶å¤ä½
+    RST_STATUS_RPOR,   // ä¸Šç”µå¤ä½
+    RST_STATUS_WTR,    // çœ‹é—¨ç‹—è¶…æ—¶å¤ä½
+    RST_STATUS_MR,     // å¤–éƒ¨æ‰‹åŠ¨å¤ä½
+    RST_STATUS_LRM0,   // å”¤é†’å¤ä½-è½¯å¤ä½å¼•èµ·
+    RST_STATUS_GPWSM,  // ä¸‹ç”µæ¨¡å¼å”¤é†’å¤ä½
+    RST_STATUS_LRM1,   //	å”¤é†’å¤ä½-çœ‹é—¨ç‹—å¼•èµ·
+    RST_STATUS_LRM2,   //	å”¤é†’å¤ä½-æ‰‹åŠ¨å¤ä½å¼•èµ·
 
 } SYS_ResetStaTypeDef;
 
@@ -38,133 +38,222 @@ typedef enum
  */
 typedef enum
 {
-    INFO_RESET_EN = 0x4,   // RST#Íâ²¿ÊÖ¶¯¸´Î»ÊäÈë¹¦ÄÜÊÇ·ñ¿ªÆô
-    INFO_BOOT_EN = 0x8,    // ÏµÍ³Òıµ¼³ÌĞò BootLoader ÊÇ·ñ¿ªÆô
-    INFO_RST_PIN = 0x10,   // ¸´Î»Òı½ÅÑ¡Ôñ£º1£ºPA7£»0£ºPA8
-    INFO_LOADER  = 0x20,   // µ±Ç°ÏµÍ³ÊÇ·ñ´¦ÓÚBootloader Çø
-    STA_SAFEACC_ACT = 0x30,// µ±Ç°ÏµÍ³ÊÇ·ñ´¦ÓÚ°²È«·ÃÎÊ×´Ì¬£¬·ñÔòRWAÊôĞÔÇøÓò²»¿É·ÃÎÊ
+    INFO_RESET_EN = 0x4,   // RST#å¤–éƒ¨æ‰‹åŠ¨å¤ä½è¾“å…¥åŠŸèƒ½æ˜¯å¦å¼€å¯
+    INFO_BOOT_EN = 0x8,    // ç³»ç»Ÿå¼•å¯¼ç¨‹åº BootLoader æ˜¯å¦å¼€å¯
+    INFO_RST_PIN = 0x10,   // å¤ä½å¼•è„šé€‰æ‹©ï¼š1ï¼šPA7ï¼›0ï¼šPA8
+    INFO_LOADER  = 0x20,   // å½“å‰ç³»ç»Ÿæ˜¯å¦å¤„äºBootloader åŒº
+    STA_SAFEACC_ACT = 0x30,// å½“å‰ç³»ç»Ÿæ˜¯å¦å¤„äºå®‰å…¨è®¿é—®çŠ¶æ€ï¼Œå¦åˆ™RWAå±æ€§åŒºåŸŸä¸å¯è®¿é—®
 
 } SYS_InfoStaTypeDef;
 
 /**
- * @brief  »ñÈ¡Ğ¾Æ¬IDÀà£¬Ò»°ãÎª¹Ì¶¨Öµ
+ * @brief  IWDG_KR_Key
+ */
+typedef enum
+{
+    KEY_UNPROTECT = 0x5555,        //è§£é™¤ä¿æŠ¤
+    KEY_RELOADING_COUNT = 0xAAAA,  //é‡è£…è½½è®¡æ•°å€¼
+    KEY_START_IWDG = 0xCCCC        //å¯åŠ¨çœ‹é—¨ç‹—
+} IWDG_KR_Key;
+
+/**
+ * @brief  IWDG Prescaler factor
+ */
+typedef enum
+{
+    IWDG_PR_4 = 0, // 4åˆ†é¢‘
+    IWDG_PR_8,     // 8åˆ†é¢‘
+    IWDG_PR_16,    // 16åˆ†é¢‘
+    IWDG_PR_32,    // 32åˆ†é¢‘
+    IWDG_PR_64,    // 64åˆ†é¢‘
+    IWDG_PR_128,   // 128åˆ†é¢‘
+    IWDG_PR_256,   // 256åˆ†é¢‘
+    IWDG_PR_512    // 512åˆ†é¢‘
+} IWDG_32K_PR;
+
+/**
+ * @brief  è·å–èŠ¯ç‰‡IDç±»ï¼Œä¸€èˆ¬ä¸ºå›ºå®šå€¼
  */
 #define SYS_GetChipID()      R8_CHIP_ID
 
 /**
- * @brief  »ñÈ¡°²È«·ÃÎÊID£¬Ò»°ãÎª¹Ì¶¨Öµ
+ * @brief  è·å–å®‰å…¨è®¿é—®IDï¼Œä¸€èˆ¬ä¸ºå›ºå®šå€¼
  */
 #define SYS_GetAccessID()    R8_SAFE_ACCESS_ID
 
 /**
- * @brief   ÅäÖÃÏµÍ³ÔËĞĞÊ±ÖÓ
+ * @brief   é…ç½®ç³»ç»Ÿè¿è¡Œæ—¶é’Ÿ
  *
- * @param   sc      - ÏµÍ³Ê±ÖÓÔ´Ñ¡Ôñ refer to SYS_CLKTypeDef
+ * @param   sc      - ç³»ç»Ÿæ—¶é’Ÿæºé€‰æ‹© refer to SYS_CLKTypeDef
  */
 void SetSysClock(SYS_CLKTypeDef sc);
 
 /**
- * @brief   »ñÈ¡µ±Ç°ÏµÍ³Ê±ÖÓ
+ * @brief   è·å–å½“å‰ç³»ç»Ÿæ—¶é’Ÿ
  *
  * @return  Hz
  */
 uint32_t GetSysClock(void);
 
 /**
- * @brief   »ñÈ¡µ±Ç°ÏµÍ³ĞÅÏ¢×´Ì¬
+ * @brief   è·å–å½“å‰ç³»ç»Ÿä¿¡æ¯çŠ¶æ€
  *
  * @param   i       - refer to SYS_InfoStaTypeDef
  *
- * @return  ÊÇ·ñ¿ªÆô
+ * @return  æ˜¯å¦å¼€å¯
  */
 uint8_t SYS_GetInfoSta(SYS_InfoStaTypeDef i);
 
 /**
- * @brief   »ñÈ¡ÏµÍ³ÉÏ´Î¸´Î»×´Ì¬
+ * @brief   è·å–ç³»ç»Ÿä¸Šæ¬¡å¤ä½çŠ¶æ€
  *
  * @return  refer to SYS_ResetStaTypeDef
  */
 #define SYS_GetLastResetSta()    (R8_RESET_STATUS & RB_RESET_FLAG)
 
 /**
- * @brief   Ö´ĞĞÏµÍ³Èí¼ş¸´Î»
+ * @brief   æ‰§è¡Œç³»ç»Ÿè½¯ä»¶å¤ä½
  */
 void SYS_ResetExecute(void);
 
 /**
- * @brief   ÉèÖÃ¸´Î»±£´æ¼Ä´æÆ÷µÄÖµ£¬²»ÊÜÊÖ¶¯¸´Î»¡¢ Èí¼ş¸´Î»¡¢ ¿´ÃÅ¹·¸´Î»»òÕßÆÕÍ¨»½ĞÑ¸´Î»µÄÓ°Ïì
+ * @brief   è®¾ç½®å¤ä½ä¿å­˜å¯„å­˜å™¨çš„å€¼ï¼Œä¸å—æ‰‹åŠ¨å¤ä½ã€ è½¯ä»¶å¤ä½ã€ çœ‹é—¨ç‹—å¤ä½æˆ–è€…æ™®é€šå”¤é†’å¤ä½çš„å½±å“
  *
- * @param   i       - refer to SYS_InfoStaTypeDef
+ * @param   d       - éœ€è¦ä¿æŒçš„å­—èŠ‚å€¼(å†™å…¥R8_GLOB_RESET_KEEP)
  */
 #define SYS_ResetKeepBuf(d)    (R8_GLOB_RESET_KEEP = d)
 
 /**
- * @brief   ¹Ø±ÕËùÓĞÖĞ¶Ï£¬²¢±£Áôµ±Ç°ÖĞ¶ÏÖµ
+ * @brief   å…³é—­æ‰€æœ‰ä¸­æ–­ï¼Œå¹¶ä¿ç•™å½“å‰ä¸­æ–­å€¼
  *
- * @param   pirqv   - µ±Ç°±£ÁôÖĞ¶ÏÖµ
+ * @param   pirqv   - å½“å‰ä¿ç•™ä¸­æ–­å€¼
  */
 void SYS_DisableAllIrq(uint32_t *pirqv);
 
 /**
- * @brief   »Ö¸´Ö®Ç°¹Ø±ÕµÄÖĞ¶ÏÖµ
+ * @brief   æ¢å¤ä¹‹å‰å…³é—­çš„ä¸­æ–­å€¼
  *
- * @param   irq_status  - µ±Ç°±£ÁôÖĞ¶ÏÖµ
+ * @param   irq_status  - å½“å‰ä¿ç•™ä¸­æ–­å€¼
  */
 void SYS_RecoverIrq(uint32_t irq_status);
 
 /**
- * @brief   »ñÈ¡µ±Ç°ÏµÍ³(SYSTICK)¼ÆÊıÖµ
+ * @brief   è·å–å½“å‰ç³»ç»Ÿ(SYSTICK)è®¡æ•°å€¼
  *
- * @return  µ±Ç°¼ÆÊıÖµ
+ * @return  å½“å‰è®¡æ•°å€¼
  */
 uint32_t SYS_GetSysTickCnt(void);
 
 /**
- * @brief   ¼ÓÔØ¿´ÃÅ¹·¼ÆÊı³õÖµ£¬µİÔöĞÍ
+ * @brief   åŠ è½½çœ‹é—¨ç‹—è®¡æ•°åˆå€¼ï¼Œé€’å¢å‹
  *
- * @param   c       - ¿´ÃÅ¹·¼ÆÊı³õÖµ
+ * @param   c       - çœ‹é—¨ç‹—è®¡æ•°åˆå€¼
  */
 #define WWDG_SetCounter(c)    (R8_WDOG_COUNT = c)
 
 /**
- * @brief   ¿´ÃÅ¹·¶¨Ê±Æ÷Òç³öÖĞ¶ÏÊ¹ÄÜ
+ * @brief   çœ‹é—¨ç‹—å®šæ—¶å™¨æº¢å‡ºä¸­æ–­ä½¿èƒ½
  *
- * @param   s       - Òç³öÊÇ·ñÖĞ¶Ï
+ * @param   s       - æº¢å‡ºæ˜¯å¦ä¸­æ–­
  */
 void WWDG_ITCfg(FunctionalState s);
 
 /**
- * @brief   ¿´ÃÅ¹·¶¨Ê±Æ÷¸´Î»¹¦ÄÜ
+ * @brief   çœ‹é—¨ç‹—å®šæ—¶å™¨å¤ä½åŠŸèƒ½
  *
- * @param   s       - Òç³öÊÇ·ñ¸´Î»
+ * @param   s       - æº¢å‡ºæ˜¯å¦å¤ä½
  */
 void WWDG_ResetCfg(FunctionalState s);
 
 /**
- * @brief   »ñÈ¡µ±Ç°¿´ÃÅ¹·¶¨Ê±Æ÷Òç³ö±êÖ¾
+ * @brief   è·å–å½“å‰çœ‹é—¨ç‹—å®šæ—¶å™¨æº¢å‡ºæ ‡å¿—
  *
- * @return  ¿´ÃÅ¹·¶¨Ê±Æ÷Òç³ö±êÖ¾
+ * @return  çœ‹é—¨ç‹—å®šæ—¶å™¨æº¢å‡ºæ ‡å¿—
  */
 #define WWDG_GetFlowFlag()    (R8_RST_WDOG_CTRL & RB_WDOG_INT_FLAG)
 
 /**
- * @brief   Çå³ı¿´ÃÅ¹·ÖĞ¶Ï±êÖ¾£¬ÖØĞÂ¼ÓÔØ¼ÆÊıÖµÒ²¿ÉÇå³ı
+ * @brief   æ¸…é™¤çœ‹é—¨ç‹—ä¸­æ–­æ ‡å¿—ï¼Œé‡æ–°åŠ è½½è®¡æ•°å€¼ä¹Ÿå¯æ¸…é™¤
  */
 void WWDG_ClearFlag(void);
 
 /**
- * @brief   uS ÑÓÊ±
+ * @brief   uS å»¶æ—¶
  *
- * @param   t       - Ê±¼ä²ÎÊı
+ * @param   t       - æ—¶é—´å‚æ•°
  */
 void mDelayuS(uint16_t t);
 
 /**
- * @brief   mS ÑÓÊ±
+ * @brief   mS å»¶æ—¶
  *
- * @param   t       - Ê±¼ä²ÎÊı
+ * @param   t       - æ—¶é—´å‚æ•°
  */
 void mDelaymS(uint16_t t);
+
+/**
+ * @brief   è·å–å†™ä¿æŠ¤çŠ¶æ€
+ *
+ * @return  1:ç¦æ­¢æ“ä½œç›¸åº”å­—æ®µ; 0:è§£é™¤ä¿æŠ¤
+ */
+#define  IWDG_WR_Protect()       (R32_IWDG_CFG >> 30 & 0x01)
+
+/**
+ * @brief   è·å–çœ‹é—¨ç‹—è®¡æ•°å™¨
+ *
+ * @return  COUNT
+ */
+#define  IWDG_Count_Get()        ((R32_IWDG_CFG >> 16) & 0xFFF)
+
+/**
+ * @brief   è·å–é…ç½®å¯„å­˜å™¨æ›´æ–°æ ‡å¿—ï¼Œå…³é—­å†™ä¿æŠ¤ä½ç”Ÿæ•ˆ
+ *
+ * @return  1:å¯„å­˜å™¨æ›´æ–°; 0:å¯„å­˜å™¨ä¸æ›´æ–°
+ */
+#define  IWDG_PVU_Get()          (R32_IWDG_CFG >> 15 & 0x01)
+
+/**
+ * @brief   å¯åŠ¨çœ‹é—¨ç‹—/è§£é™¤è¯»ä¿æŠ¤/å–‚ç‹—/é‡è£…è½½è®¡æ•°å€¼
+ *
+ * @param   kr       - æ§åˆ¶å€¼
+ */
+void IWDG_KR_Set(IWDG_KR_Key kr);
+
+/**
+ * @brief   é…ç½®é¢„åˆ†é¢‘ï¼Œå…³é—­å†™ä¿æŠ¤ä½ç”Ÿæ•ˆ
+ *
+ * @param   pr       - åˆ†é¢‘ç³»æ•°
+ */
+uint8_t IWDG_PR_Set(IWDG_32K_PR pr);
+
+/**
+ * @brief   é…ç½®è®¡æ•°å™¨é‡è£…è½½å€¼ï¼Œå…³é—­å†™ä¿æŠ¤ä½ç”Ÿæ•ˆ
+ *
+ * @param   rlr       - è®¡æ•°å™¨é‡è£…è½½å€¼
+ */
+uint8_t IWDG_RLR_Set(uint16_t rlr);
+
+/**
+ * @brief   ç‹¬ç«‹çœ‹é—¨ç‹—è®¡æ•°è·Ÿéšå†…æ ¸åœæ­¢ä½¿èƒ½ï¼Œä»…åœ¨è°ƒè¯•æ¨¡å¼ä¸‹ç”Ÿæ•ˆ
+ *
+ * @param   s       - æ˜¯å¦ä½¿èƒ½
+ */
+uint8_t IWDG_FollowCoreStop(FunctionalState s);
+
+/**
+ * @brief   ç‹¬ç«‹çœ‹é—¨ç‹—ä½¿èƒ½
+ *
+ * @param   pr     - é¢„åˆ†é¢‘
+ *          rlr    - è®¡æ•°å™¨é‡è£…è½½å€¼
+ */
+uint8_t IWDG_Enable(IWDG_32K_PR pr, uint16_t rlr);
+
+/**
+ * @brief   ç³»ç»Ÿå¿…é¡»å®šæœŸé‡è£…è½½çœ‹é—¨ç‹—è®¡æ•°å€¼ä»¥é˜²æ­¢å¤ä½
+ *
+ * @param   none
+ */
+void IWDG_Feed(void);
 
 /**
  * @brief Enter safe access mode.

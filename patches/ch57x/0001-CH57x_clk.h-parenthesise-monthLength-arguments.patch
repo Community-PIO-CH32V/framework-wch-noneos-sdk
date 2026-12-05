@@ -1,0 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:56 +0100
+Subject: [PATCH 1/2] CH57x_clk.h: parenthesise monthLength() arguments
+
+The macro used its arguments unparenthesised, so an expression such as
+monthLength(leap, m - 1) was evaluated wrongly.
+
+diff --git a/Peripheral/ch57x/inc/CH57x_clk.h b/Peripheral/ch57x/inc/CH57x_clk.h
+index 78428fe..fe408e2 100644
+--- a/Peripheral/ch57x/inc/CH57x_clk.h
++++ b/Peripheral/ch57x/inc/CH57x_clk.h
+@@ -121,7 +121,7 @@ typedef enum
+ #define BEGYEAR                   2020
+ #define IsLeapYear(yr)            (!((yr) % 400) || (((yr) % 100) && !((yr) % 4)))
+ #define YearLength(yr)            (IsLeapYear(yr) ? 366 : 365)
+-#define monthLength(lpyr, mon)    ((mon == 1) ? (28 + lpyr) : ((mon > 6) ? ((mon & 1) ? 31 : 30) : ((mon & 1) ? 30 : 31)))
++#define monthLength(lpyr, mon)    (((mon) == 1) ? (28 + (lpyr)) : (((mon) > 6) ? (((mon) & 1) ? 31 : 30) : (((mon) & 1) ? 30 : 31)))
+ 
+ /**
+  * @brief  rtc timer mode period define

@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:33 +0100
+Subject: [PATCH 2/3] conf.h: leave the project's interrupt header out, include
+ ETH
+
+WCH's ch32v30x_conf.h includes "ch32v30x_it.h", a header that lives in
+each example project (User/) and does nothing but include debug.h. In a
+library that header does not exist, and pulling in debug.h makes the
+optional debug code (board_build.use_builtin_debug_code) mandatory.
+It is left out. RT-Thread's port needs the project's interrupt header,
+so with __PIO_BUILD_RT_THREAD__ the project's ch32v_it.h (our common
+name) or ch32v30x_it.h is included when it exists.
+
+ch32v30x_eth.h is included as well, like WCH's Ethernet examples do, so
+the ETH driver can be used without editing this file.
+
+diff --git a/Peripheral/ch32v30x/inc/ch32v30x_conf.h b/Peripheral/ch32v30x/inc/ch32v30x_conf.h
+index bfd19b3..de8e382 100644
+--- a/Peripheral/ch32v30x/inc/ch32v30x_conf.h
++++ b/Peripheral/ch32v30x/inc/ch32v30x_conf.h
+@@ -33,9 +33,18 @@
+ #include "ch32v30x_tim.h"
+ #include "ch32v30x_usart.h"
+ #include "ch32v30x_wwdg.h"
+-#include "ch32v30x_it.h"
+ #include "ch32v30x_misc.h"
++#include "ch32v30x_eth.h"
+ 
++/* RT Thread expects the interrupt header file from the project to be included */
++/* Support both our unified name and the old name */
++#if defined(__PIO_BUILD_RT_THREAD__)
++#if __has_include("ch32v_it.h")
++# include "ch32v_it.h"
++#elif __has_include("ch32v30x_it.h")
++#include "ch32v30x_it.h"
++#endif
++#endif
+ 
+ #endif /* __CH32V30x_CONF_H */
+ 

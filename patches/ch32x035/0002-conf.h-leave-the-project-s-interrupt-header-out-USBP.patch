@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:36 +0100
+Subject: [PATCH 2/4] conf.h: leave the project's interrupt header out, USBPD
+ and LiteOS
+
+WCH's ch32x035_conf.h includes "ch32x035_it.h", a header that lives in
+each example project (User/) and does nothing but include debug.h. In a
+library that header does not exist, and pulling in debug.h makes the
+optional debug code (board_build.use_builtin_debug_code) mandatory.
+It is left out. RT-Thread's port needs the project's interrupt header,
+so with __PIO_BUILD_RT_THREAD__ the project's ch32v_it.h (our common
+name) or ch32x035_it.h is included when it exists.
+
+ch32x035_usbpd.h is included like WCH's USBPD examples do, except under
+Harmony LiteOS (__PIO_BUILD_HARMONY_LITEOS__): its definitions clash
+with LiteOS and the build fails.
+
+diff --git a/Peripheral/ch32x035/inc/ch32x035_conf.h b/Peripheral/ch32x035/inc/ch32x035_conf.h
+index 996db41..32e3132 100644
+--- a/Peripheral/ch32x035/inc/ch32x035_conf.h
++++ b/Peripheral/ch32x035/inc/ch32x035_conf.h
+@@ -27,8 +27,23 @@
+ #include "ch32x035_tim.h"
+ #include "ch32x035_usart.h"
+ #include "ch32x035_wwdg.h"
+-#include "ch32x035_it.h"
++//#include "ch32x035_it.h"
+ #include "ch32x035_misc.h"
++// Including USBPD causes a whole slew of errors within LiteOS compilation,
++// so disable that for now.
++#if !defined(__PIO_BUILD_HARMONY_LITEOS__)
++#include "ch32x035_usbpd.h"
++#endif
++
++/* RT Thread expects the interrupt header file from the project to be included */
++/* Support both our unified name and the old name */
++#if defined(__PIO_BUILD_RT_THREAD__)
++#if __has_include("ch32v_it.h")
++# include "ch32v_it.h"
++#elif __has_include("ch32x035_it.h")
++#include "ch32x035_it.h"
++#endif
++#endif
+ 
+ 
+ #endif

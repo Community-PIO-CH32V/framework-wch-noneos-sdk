@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 01:34:23 +0100
+Subject: [PATCH 4/4] ch643_pwr.c: declare Delay_Init and Delay_Us
+
+PWR_VDD_SupplyVoltage() calls the delay functions from debug.c. They are
+declared here, so the driver compiles with
+board_build.use_builtin_debug_code = no; only a program that calls that
+function then needs the delay functions from somewhere else.
+
+Replaces our earlier patch, which included debug.h and so still failed
+without the debug code.
+
+diff --git a/Peripheral/ch643/src/ch643_pwr.c b/Peripheral/ch643/src/ch643_pwr.c
+index adfd860..3b53aec 100644
+--- a/Peripheral/ch643/src/ch643_pwr.c
++++ b/Peripheral/ch643/src/ch643_pwr.c
+@@ -11,6 +11,10 @@
+ *******************************************************************************/
+ #include "ch643_pwr.h"
+ #include "ch643_rcc.h"
++/* From debug.c. Declared here so this driver also builds without the debug
++   code (board_build.use_builtin_debug_code = no). */
++void Delay_Init(void);
++void Delay_Us(uint32_t n);
+ 
+ /* PWR registers bit mask */
+ /* CTLR register bit mask */

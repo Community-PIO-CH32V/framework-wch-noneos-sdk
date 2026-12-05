@@ -2,7 +2,7 @@
  * File Name          : CH58x_common.h
  * Author             : WCH
  * Version            : V1.2
- * Date               : 2021/11/17
+ * Date               : 2026/10/16
  * Description        : head file(ch585/ch584)
  *********************************************************************************
  * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
@@ -65,7 +65,7 @@
 #include "ISP585.h"
 
  /**
-  * @brief  ÏµÍ³Ö÷ÆµÊ±ÖÓ£¨Hz£©
+  * @brief  ç³»ç»Ÿä¸»é¢‘æ—¶é’Ÿï¼ˆHzï¼‰
   */
 #ifndef  SYSCLK_FREQ
 #define  SYSCLK_FREQ    CLK_SOURCE_HSE_PLL_62_4MHz
@@ -79,7 +79,7 @@
 #endif
 
 /**
- * @brief  32KÊ±ÖÓ£¨Hz£©
+ * @brief  32Kæ—¶é’Ÿï¼ˆHzï¼‰
  */
 #ifdef CLK_OSC32K
 #if ( CLK_OSC32K == 1 )
@@ -94,7 +94,7 @@
 #define DelayMs(x)      mDelaymS(x)
 #define DelayUs(x)      mDelayuS(x)
 
-#define ROM_CFG_VERISON    0x7F010
+#define ROM_CFG_VERSION    0x7F010
 
 extern uint32_t chip_info;
 

@@ -2,7 +2,7 @@
  * File Name          : CH58x_timer0.c
  * Author             : WCH
  * Version            : V1.2
- * Date               : 2021/11/17
+ * Date               : 2024/08/22
  * Description        : source file(ch585/ch584)
  *********************************************************************************
  * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
@@ -15,9 +15,9 @@
 /*********************************************************************
  * @fn      TMR0_TimerInit
  *
- * @brief   ¶¨Ê±¹¦ÄÜ³õÊ¼»¯
+ * @brief   å®šæ—¶åŠŸèƒ½åˆå§‹åŒ–
  *
- * @param   t       - ¶¨Ê±Ê±¼ä£¬»ùÓÚµ±Ç°ÏµÍ³Ê±ÖÓTsys, ×î³¤¶¨Ê±ÖÜÆÚ 67108864
+ * @param   t       - å®šæ—¶æ—¶é—´ï¼ŒåŸºäºå½“å‰ç³»ç»Ÿæ—¶é’ŸTsys, æœ€é•¿å®šæ—¶å‘¨æœŸ 67108864
  *
  * @return  none
  */
@@ -31,9 +31,9 @@ void TMR0_TimerInit(uint32_t t)
 /*********************************************************************
  * @fn      TMR0_EXTSingleCounterInit
  *
- * @brief   ±ßÑØ¼ÆÊı¹¦ÄÜ³õÊ¼»¯
+ * @brief   è¾¹æ²¿è®¡æ•°åŠŸèƒ½åˆå§‹åŒ–
  *
- * @param   cap     - ²É¼¯¼ÆÊıÀàĞÍ
+ * @param   cap     - é‡‡é›†è®¡æ•°ç±»å‹
  *
  * @return  none
  */
@@ -46,7 +46,7 @@ void TMR0_EXTSingleCounterInit(CapModeTypeDef cap)
 /*********************************************************************
  * @fn      TMR0_PWMInit
  *
- * @brief   PWM Êä³ö³õÊ¼»¯
+ * @brief   PWM è¾“å‡ºåˆå§‹åŒ–
  *
  * @param   pr      - select wave polar, refer to PWMX_PolarTypeDef
  * @param   ts      - set pwm repeat times, refer to PWM_RepeatTsTypeDef
@@ -62,7 +62,7 @@ void TMR0_PWMInit(PWMX_PolarTypeDef pr, PWM_RepeatTsTypeDef ts)
 /*********************************************************************
  * @fn      TMR0_CapInit
  *
- * @brief   Íâ²¿ĞÅºÅ²¶×½¹¦ÄÜ³õÊ¼»¯
+ * @brief   å¤–éƒ¨ä¿¡å·æ•æ‰åŠŸèƒ½åˆå§‹åŒ–
  *
  * @param   cap     - select capture mode, refer to CapModeTypeDef
  *
@@ -78,12 +78,12 @@ void TMR0_CapInit(CapModeTypeDef cap)
 /*********************************************************************
  * @fn      TMR0_DMACfg
  *
- * @brief   ÅäÖÃDMA¹¦ÄÜ
+ * @brief   é…ç½®DMAåŠŸèƒ½
  *
- * @param   s           - ÊÇ·ñ´ò¿ªDMA¹¦ÄÜ
- * @param   startAddr   - DMA ÆğÊ¼µØÖ·
- * @param   endAddr     - DMA ½áÊøµØÖ·
- * @param   m           - ÅäÖÃDMAÄ£Ê½
+ * @param   s           - æ˜¯å¦æ‰“å¼€DMAåŠŸèƒ½
+ * @param   startAddr   - DMA èµ·å§‹åœ°å€
+ * @param   endAddr     - DMA ç»“æŸåœ°å€
+ * @param   m           - é…ç½®DMAæ¨¡å¼
  *
  * @return  none
  */

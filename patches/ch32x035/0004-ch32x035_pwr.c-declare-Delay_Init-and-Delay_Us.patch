@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:36 +0100
+Subject: [PATCH 4/4] ch32x035_pwr.c: declare Delay_Init and Delay_Us
+
+PWR_VDD_SupplyVoltage() calls the delay functions from debug.c. They
+are declared here, so the driver compiles even with
+board_build.use_builtin_debug_code = no; only a program that calls
+PWR_VDD_SupplyVoltage() then needs the delay functions from somewhere.
+
+diff --git a/Peripheral/ch32x035/src/ch32x035_pwr.c b/Peripheral/ch32x035/src/ch32x035_pwr.c
+index c90ce35..999b5a7 100644
+--- a/Peripheral/ch32x035/src/ch32x035_pwr.c
++++ b/Peripheral/ch32x035/src/ch32x035_pwr.c
+@@ -11,6 +11,17 @@
+ *******************************************************************************/
+ #include "ch32x035_pwr.h"
+ #include "ch32x035_rcc.h"
++// Fixes ch32x05_pwr.c compilation by declaring these functions
++// Only PWR_VDD_SupplyVoltage() needs this function for a delay
++// Most users won't call this function. In a build where
++// board_build.use_builtin_debug_code = no
++// this will still allow us to build the code if the function above
++// is not called. Before, we always failed compilation.
++// still leaves a possibility that the debug code is deactivated and
++// the delay functions were implemented differently or have a different signuature,
++// but this probability is negligable.
++void Delay_Init(void);
++void Delay_Us(uint32_t n);
+ 
+ /* PWR registers bit mask */
+ /* CTLR register bit mask */

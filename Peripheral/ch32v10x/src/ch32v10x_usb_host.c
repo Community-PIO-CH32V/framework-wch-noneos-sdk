@@ -10,7 +10,11 @@
 * microcontroller manufactured by Nanjing Qinheng Microelectronics.
 *******************************************************************************/
 #include "ch32v10x_usb_host.h"
-#include "debug.h"
+/* From debug.c. Declared here so this driver also builds without the debug
+   code (board_build.use_builtin_debug_code = no). */
+#include <stdint.h>
+void Delay_Ms(uint32_t n);
+void Delay_Us(uint32_t n);
 
 /******************************** HOST DEVICE **********************************/
 UINT8       UsbDevEndp0Size;

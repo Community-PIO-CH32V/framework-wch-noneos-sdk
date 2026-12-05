@@ -1,8 +1,8 @@
 /********************************** (C) COPYRIGHT  *******************************
  * File Name          : ch32v00X.h
  * Author             : WCH
- * Version            : V1.0.2
- * Date               : 2025/03/10
+ * Version            : V1.0.4
+ * Date               : 2026/10/16
  * Description        : CH32V00X Device Peripheral Access Layer Header File.
  *********************************************************************************
  * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
@@ -17,10 +17,10 @@ extern "C" {
 #endif
 
 #if !defined(CH32V002) && !defined(CH32V004) && !defined(CH32V005) && !defined(CH32V006)&& !defined(CH32V007_M007)
-#define CH32V002             /* CH32V002*/
+//#define CH32V002             /* CH32V002*/
 //#define CH32V004             /* CH32V004 */
 //#define CH32V005             /* CH32V005 */
-//#define CH32V006             /* CH32V006 */
+#define CH32V006             /* CH32V006 */
 //#define CH32V007_M007        /* CH32V007 - CH32M007*/
 #endif
 
@@ -38,7 +38,7 @@ extern "C" {
 
 /* CH32V00X Standard Peripheral Library version number */
 #define __CH32V00X_STDPERIPH_VERSION_MAIN   (0x01) /* [15:8] main version */
-#define __CH32V00X_STDPERIPH_VERSION_SUB    (0x04) /* [7:0] sub version */
+#define __CH32V00X_STDPERIPH_VERSION_SUB    (0x06) /* [7:0] sub version */
 #define __CH32V00X_STDPERIPH_VERSION        ( (__CH32V00X_STDPERIPH_VERSION_MAIN << 8)\
                                              |(__CH32V00X_STDPERIPH_VERSION_SUB << 0))
 

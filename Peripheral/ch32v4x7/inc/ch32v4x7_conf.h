@@ -49,9 +49,13 @@
 #if __has_include("ch32v_it.h")
 # include "ch32v_it.h"
 #elif __has_include("ch32v4x7_it.h")
-# include "ch32v4x7_it.h"
+#include "ch32v4x7_it.h"
 #endif
 #endif
 
 #endif /* __CH32V4x7_CONF_H */
 
+
+	
+	
+	

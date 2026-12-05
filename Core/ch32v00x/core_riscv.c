@@ -294,5 +294,5 @@ __attribute__( (section(".highcode")) ) void WFE(uint32_t t)
         :
         : "r"(a0)
         : "memory"
-    );
+          );
 }

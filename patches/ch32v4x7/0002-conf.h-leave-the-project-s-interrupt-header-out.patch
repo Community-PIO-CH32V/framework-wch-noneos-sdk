@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:46 +0100
+Subject: [PATCH 2/3] conf.h: leave the project's interrupt header out
+
+WCH's <series>_conf.h ends with #include "<series>_it.h", a header that
+lives in each *example project* (User/) and does nothing but include
+debug.h. In a library that header does not exist, and pulling in
+debug.h makes the optional debug code (board_build.use_builtin_debug_code)
+mandatory.
+
+It is left out. RT-Thread's port does need the project's interrupt
+header, so with __PIO_BUILD_RT_THREAD__ the project's ch32v_it.h (our
+common name) or <series>_it.h is included when it exists.
+
+diff --git a/Peripheral/ch32v4x7/inc/ch32v4x7_conf.h b/Peripheral/ch32v4x7/inc/ch32v4x7_conf.h
+index 7a86f48..61dc48b 100644
+--- a/Peripheral/ch32v4x7/inc/ch32v4x7_conf.h
++++ b/Peripheral/ch32v4x7/inc/ch32v4x7_conf.h
+@@ -42,8 +42,16 @@
+ #include "ch32v4x7_usart.h"
+ #include "ch32v4x7_wwdg.h"
+ #include "ch32v4x7_usb.h"
+-#include "ch32v4x7_it.h"
+ 
++/* RT Thread expects the interrupt header file from the project to be included */
++/* Support both our unified name and the old name */
++#if defined(__PIO_BUILD_RT_THREAD__)
++#if __has_include("ch32v_it.h")
++# include "ch32v_it.h"
++#elif __has_include("ch32v4x7_it.h")
++#include "ch32v4x7_it.h"
++#endif
++#endif
+ 
+ #endif /* __CH32V4x7_CONF_H */
+ 

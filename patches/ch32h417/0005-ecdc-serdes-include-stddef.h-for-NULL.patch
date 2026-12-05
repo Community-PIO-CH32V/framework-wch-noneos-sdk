@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 01:34:32 +0100
+Subject: [PATCH 5/5] ecdc, serdes: include stddef.h for NULL
+
+Both drivers use NULL without including a header that defines it. They
+only compiled because conf.h pulled in debug.h, which includes stdio.h.
+
+diff --git a/Peripheral/ch32h417/src/ch32h417_ecdc.c b/Peripheral/ch32h417/src/ch32h417_ecdc.c
+index f63310c..af2b508 100644
+--- a/Peripheral/ch32h417/src/ch32h417_ecdc.c
++++ b/Peripheral/ch32h417/src/ch32h417_ecdc.c
+@@ -11,6 +11,7 @@
+  *******************************************************************************/
+ #include "ch32h417_ecdc.h"
+ #include "ch32h417_rcc.h"
++#include <stddef.h>
+ 
+ /*********************************************************************
+  * @fn      ECDC_DeInit
+diff --git a/Peripheral/ch32h417/src/ch32h417_serdes.c b/Peripheral/ch32h417/src/ch32h417_serdes.c
+index c96a584..b3d2bef 100644
+--- a/Peripheral/ch32h417/src/ch32h417_serdes.c
++++ b/Peripheral/ch32h417/src/ch32h417_serdes.c
+@@ -10,6 +10,7 @@
+  *******************************************************************************/
+ #include "ch32h417_serdes.h"
+ #include "ch32h417.h"
++#include <stddef.h>
+ 
+ /*********************************************************************
+  * @fn      SDS_Config

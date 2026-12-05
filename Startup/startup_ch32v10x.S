@@ -1,9 +1,9 @@
 ;/********************************** (C) COPYRIGHT *******************************
 ;* File Name          : startup_ch32v10x.s
 ;* Author             : WCH
-;* Version            : V1.0.1
-;* Date               : 2024/01/11
-;* Description        : CH32V10x vector table for eclipse toolchain.
+;* Version            : V1.0.2
+;* Date               : 2025/10/21
+;* Description        : Startup File
 ;*********************************************************************************
 ;* Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
 ;* Attention: This software (modified or not) and binary are used for 
@@ -197,9 +197,9 @@ handle_reset:
 .option	norelax 
 	la gp, __global_pointer$
 .option	pop 
-1:
+
 	la sp, _eusrstack 
-2:
+
 /* Load data section from flash to RAM */
 	la a0, _data_lma
 	la a1, _data_vma
@@ -226,12 +226,12 @@ handle_reset:
     csrs mstatus, t0
     #else
   /* enable all interrupt */
-  li t0, 0x88
+  	li t0, 0x88
   csrs mstatus, t0
   #endif
-  la t0, _vector_base
-  ori t0, t0, 1
-  csrw mtvec, t0
+	la t0, _vector_base
+  	ori t0, t0, 1
+	csrw mtvec, t0
 
   #if defined(__PIO_CPP_SUPPORT__)
   /* register fini (destructor array) call at exit if wanted (bloats up RAM+Flash) */
@@ -243,12 +243,14 @@ handle_reset:
   call __libc_init_array
   #endif
 
-  jal  SystemInit
+  	jal  SystemInit
   #if defined(__PIO_BUILD_RT_THREAD__)
   /* RT-Thread has special entry point, it will call our main() later */
   la t0, entry
   #else
-  la t0, main
+	la t0, main
   #endif
-  csrw mepc, t0
-  mret
+	csrw mepc, t0
+	mret
+
+

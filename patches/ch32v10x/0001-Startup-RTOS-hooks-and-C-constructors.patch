@@ -1,0 +1,68 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:27 +0100
+Subject: [PATCH 1/4] Startup: RTOS hooks and C++ constructors
+
+The platform's RTOS builders define one of __PIO_BUILD_FREERTOS__,
+__PIO_BUILD_HARMONY_LITEOS__, __PIO_BUILD_RT_THREAD__ or
+__PIO_BUILD_TENCENT_OS__. The RTOS ports need a different start-up
+state than bare metal:
+
+- INTSYSCR (CSR 0x804): hardware stack and interrupt nesting as the
+  port's context switch expects them.
+- mstatus: stay in machine mode (MPP) so the ports' CSR instructions
+  work, FPU on where the core has one, and interrupts left off until
+  the scheduler starts.
+- RT-Thread: start at its 'entry', which calls main() later.
+
+With __PIO_CPP_SUPPORT__ (on by default, board_build.cpp_support) the
+startup code calls __libc_init_array so global C++ objects get
+constructed, and with __PIO_CPP_CALL_FINI__ also registers
+__libc_fini_array with atexit. CPP_Support/cpp_support.c provides weak
+_init/_fini for it.
+
+Without these defines the code is WCH's own.
+
+diff --git a/Startup/startup_ch32v10x.S b/Startup/startup_ch32v10x.S
+index e84449d..8f0d1fb 100644
+--- a/Startup/startup_ch32v10x.S
++++ b/Startup/startup_ch32v10x.S
+@@ -221,16 +221,35 @@ handle_reset:
+ 	addi a0, a0, 4
+ 	bltu a0, a1, 1b
+ 2:
+-/* Enable global interrupt and configure privileged mode */
++    #if defined(__PIO_BUILD_FREERTOS__) || defined(__PIO_BUILD_HARMONY_LITEOS__) || defined(__PIO_BUILD_RT_THREAD__) || defined(__PIO_BUILD_TENCENT_OS__)
++    li t0, 0x1800
++    csrs mstatus, t0
++    #else
++  /* enable all interrupt */
+   	li t0, 0x88
+-  	csrw mstatus, t0
+-/* Configure entry address mode */
++  csrs mstatus, t0
++  #endif
+ 	la t0, _vector_base
+   	ori t0, t0, 1
+ 	csrw mtvec, t0
+ 
++  #if defined(__PIO_CPP_SUPPORT__)
++  /* register fini (destructor array) call at exit if wanted (bloats up RAM+Flash) */
++  #if defined(__PIO_CPP_CALL_FINI__)
++  la a0,__libc_fini_array
++  call atexit
++  #endif
++  /* call into C++ constructors now */
++  call __libc_init_array
++  #endif
++
+   	jal  SystemInit
++  #if defined(__PIO_BUILD_RT_THREAD__)
++  /* RT-Thread has special entry point, it will call our main() later */
++  la t0, entry
++  #else
+ 	la t0, main
++  #endif
+ 	csrw mepc, t0
+ 	mret
+ 

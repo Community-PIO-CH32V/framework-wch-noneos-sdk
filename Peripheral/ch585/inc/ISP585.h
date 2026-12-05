@@ -1,11 +1,11 @@
 /* CH585 Flash-ROM & Data-Flash  */
-/* Website:  http://wch.cn       */
+/* Website:  https://wch.cn       */
 /* Email:    tech@wch.cn         */
 /* Author:   W.ch 2025.05        */
 /* V1.1 FlashROM library for USER/BOOT */
 /* for the target in USER code area on the chip divided into USER code area and BOOT area */
-/* ÓÃÓÚ¾ßÓĞÓÃ»§´úÂëÇøºÍÒıµ¼ÇøµÄĞ¾Æ¬¡¢²Ù×÷Ä¿±êÎªÓÃ»§´úÂëÇøµÄÇé¿ö£¬
-   ¿ÉÒÔÔÚÓÃ»§´úÂëÖĞ±»µ÷ÓÃ£¨IAP£¬²ÁĞ´×ÔÉí£©£¬Ò²¿ÉÒÔÔÚÒıµ¼´úÂëÖĞ±»µ÷ÓÃ£¨¸üĞÂÓÃ»§´úÂë£© */
+/* ç”¨äºå…·æœ‰ç”¨æˆ·ä»£ç åŒºå’Œå¼•å¯¼åŒºçš„èŠ¯ç‰‡ã€æ“ä½œç›®æ ‡ä¸ºç”¨æˆ·ä»£ç åŒºçš„æƒ…å†µï¼Œ
+   å¯ä»¥åœ¨ç”¨æˆ·ä»£ç ä¸­è¢«è°ƒç”¨ï¼ˆIAPï¼Œæ“¦å†™è‡ªèº«ï¼‰ï¼Œä¹Ÿå¯ä»¥åœ¨å¼•å¯¼ä»£ç ä¸­è¢«è°ƒç”¨ï¼ˆæ›´æ–°ç”¨æˆ·ä»£ç ï¼‰ */
 
 /* Flash-ROM feature:
      for store program code, support block erasing, dword and page writing, dword verifying, unit for Length is byte,
@@ -57,6 +57,7 @@
 
 #define ROM_CFG_MAC_ADDR	0x7F018			// address for MAC address information
 #define ROM_CFG_CHIP_ID     0x7F024
+#define DEF_CHIP_ID_CH581M  0x07
 #define DEF_CHIP_ID_CH584X  0x08
 #define ROM_CFG_BOOT_INFO	0x7DFF8			// address for BOOT information
 

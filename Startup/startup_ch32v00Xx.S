@@ -1,9 +1,9 @@
 ;/********************************** (C) COPYRIGHT *******************************
 ;* File Name          : startup_ch32v00X.s
 ;* Author             : WCH
-;* Version            : V1.0.1
-;* Date               : 2024/08/02
-;* Description        : ch32v002-ch32v004-ch32v005-ch32v006-ch32v007-ch32m007 vector table for eclipse toolchain.
+;* Version            : V1.0.2
+;* Date               : 2025/12/16
+;* Description        : ch32v002-ch32v004-ch32v005-ch32v006-ch32v007-ch32m007 StartUp File.
 ;*********************************************************************************
 ;* Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
 ;* Attention: This software (modified or not) and binary are used for 
@@ -165,6 +165,16 @@ handle_reset:
     ori t0, t0, 3
     csrw mtvec, t0
   
+    #if defined(__PIO_CPP_SUPPORT__)
+    /* register fini (destructor array) call at exit if wanted (bloats up RAM+Flash) */
+    #if defined(__PIO_CPP_CALL_FINI__)
+    la a0,__libc_fini_array
+    call atexit
+    #endif
+    /* call into C++ constructors now */
+    call __libc_init_array
+    #endif
+
     jal SystemInit
     la t0, main
     csrw mepc, t0

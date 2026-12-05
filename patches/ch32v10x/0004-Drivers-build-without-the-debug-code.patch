@@ -1,0 +1,64 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 01:34:20 +0100
+Subject: [PATCH 4/4] Drivers: build without the debug code
+
+ch32v10x_pwr.c and ch32v10x_usb_host.c call Delay_Init(), Delay_Us() and
+Delay_Ms() from debug.c, and WCH's ch32v10x_usb.c and
+ch32v10x_usb_host.c include debug.h for them. With
+board_build.use_builtin_debug_code = no the Debug folder is not on the
+include path, so every build failed, whether the program used these
+drivers or not.
+
+The delay functions are declared in the drivers instead and the debug.h
+includes are gone (ch32v10x_usb.c uses nothing from it). A program that
+calls these drivers without the debug code then only needs the delay
+functions from somewhere else.
+
+Replaces our earlier patch, which included debug.h in ch32v10x_pwr.c and
+so still failed without the debug code.
+
+diff --git a/Peripheral/ch32v10x/src/ch32v10x_pwr.c b/Peripheral/ch32v10x/src/ch32v10x_pwr.c
+index 17629a1..a695a2e 100644
+--- a/Peripheral/ch32v10x/src/ch32v10x_pwr.c
++++ b/Peripheral/ch32v10x/src/ch32v10x_pwr.c
+@@ -11,6 +11,10 @@
+ *******************************************************************************/
+ #include "ch32v10x_pwr.h"
+ #include "ch32v10x_rcc.h"
++/* From debug.c. Declared here so this driver also builds without the debug
++   code (board_build.use_builtin_debug_code = no). */
++void Delay_Init(void);
++void Delay_Us(uint32_t n);
+ 
+ /* PWR registers bit mask */
+ /* CTLR register bit mask */
+diff --git a/Peripheral/ch32v10x/src/ch32v10x_usb.c b/Peripheral/ch32v10x/src/ch32v10x_usb.c
+index 2fc775e..f22e4dc 100644
+--- a/Peripheral/ch32v10x/src/ch32v10x_usb.c
++++ b/Peripheral/ch32v10x/src/ch32v10x_usb.c
+@@ -11,7 +11,6 @@
+ *******************************************************************************/
+ #include "ch32v10x_usb.h"
+ #include "ch32v10x_rcc.h"
+-#include "debug.h"
+ /******************************** USB DEVICE **********************************/
+ 
+ /* Endpoint address */
+diff --git a/Peripheral/ch32v10x/src/ch32v10x_usb_host.c b/Peripheral/ch32v10x/src/ch32v10x_usb_host.c
+index 9731214..3d3c937 100644
+--- a/Peripheral/ch32v10x/src/ch32v10x_usb_host.c
++++ b/Peripheral/ch32v10x/src/ch32v10x_usb_host.c
+@@ -10,7 +10,11 @@
+ * microcontroller manufactured by Nanjing Qinheng Microelectronics.
+ *******************************************************************************/
+ #include "ch32v10x_usb_host.h"
+-#include "debug.h"
++/* From debug.c. Declared here so this driver also builds without the debug
++   code (board_build.use_builtin_debug_code = no). */
++#include <stdint.h>
++void Delay_Ms(uint32_t n);
++void Delay_Us(uint32_t n);
+ 
+ /******************************** HOST DEVICE **********************************/
+ UINT8       UsbDevEndp0Size;

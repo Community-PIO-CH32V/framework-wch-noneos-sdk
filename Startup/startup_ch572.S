@@ -105,7 +105,7 @@ CMP_IRQHandler:
 I2C_IRQHandler:
 PWMX_IRQHandler:
 KEYSCAN_IRQHandler:
-ENDOCE_IRQHandler:
+ENCODER_IRQHandler:
 WDOG_BAT_IRQHandler: 
 1:  
 	j 1b
@@ -156,12 +156,12 @@ handle_reset:
 	addi a0, a0, 4
 	bltu a0, a1, 1b
 2:
-	/* ÓÃ»§Ä£Ê½ÖĞ¶ÏÊ¹ÄÜ */
-	/*Ô¤È¡Ê¹ÄÜ*/
+	/* ç”¨æˆ·æ¨¡å¼ä¸­æ–­ä½¿èƒ½ */
+	/*é¢„å–ä½¿èƒ½*/
 	li t0, 0x25
 	csrw 0xbc0, t0
-	/* ´ò¿ªÇ¶Ì×ÖĞ¶Ï¡¢Ó²¼şÑ¹Õ»¹¦ÄÜ */
-	li t0, 0x3
+	/* æ‰“å¼€åµŒå¥—ä¸­æ–­ã€ç¡¬ä»¶å‹æ ˆåŠŸèƒ½ */
+	li t0, 0x7
 	csrw 0x804, t0
 	li t0, 0x1
 	csrw 0xbc1, t0
@@ -170,9 +170,19 @@ handle_reset:
     csrw mstatus, t0
 	la t0, _vector_base
 
-	/* ÅäÖÃÏòÁ¿±íÄ£Ê½Îª¾ø¶ÔµØÖ·Ä£Ê½ */
+	/* é…ç½®å‘é‡è¡¨æ¨¡å¼ä¸ºç»å¯¹åœ°å€æ¨¡å¼ */
     ori t0, t0, 3
 	csrw mtvec, t0
+
+    #if defined(__PIO_CPP_SUPPORT__)
+    /* register fini (destructor array) call at exit if wanted (bloats up RAM+Flash) */
+    #if defined(__PIO_CPP_CALL_FINI__)
+    la a0,__libc_fini_array
+    call atexit
+    #endif
+    /* call into C++ constructors now */
+    call __libc_init_array
+    #endif
 
 	la t0, main
 	csrw mepc, t0

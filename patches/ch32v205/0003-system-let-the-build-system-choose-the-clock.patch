@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:31 +0100
+Subject: [PATCH 3/3] system: let the build system choose the clock
+
+WCH's system_*.c enables one SYSCLK_* define as its default clock. It is
+commented out so the platform can pass the clock as a define instead,
+chosen per board or with board_build.f_cpu and board_build.clock_source.
+
+diff --git a/System/ch32v205/system_ch32v205.c b/System/ch32v205/system_ch32v205.c
+index 33a1bfb..349ee46 100644
+--- a/System/ch32v205/system_ch32v205.c
++++ b/System/ch32v205/system_ch32v205.c
+@@ -18,7 +18,7 @@
+ */
+ // #define SYSCLK_FREQ_HSE    HSE_VALUE
+ // #define SYSCLK_FREQ_192MHz_HSE  192000000
+-#define SYSCLK_FREQ_160MHz_HSE  160000000
++// #define SYSCLK_FREQ_160MHz_HSE  160000000
+ // #define SYSCLK_FREQ_120MHz_HSE  120000000
+ // #define SYSCLK_FREQ_80MHz_HSE  80000000
+ // #define SYSCLK_FREQ_40MHz_HSE  40000000

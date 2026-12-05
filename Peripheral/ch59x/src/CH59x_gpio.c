@@ -15,10 +15,10 @@
 /*********************************************************************
  * @fn      GPIOA_ModeCfg
  *
- * @brief   GPIOA¶Ë¿ÚÒý½ÅÄ£Ê½ÅäÖÃ
+ * @brief   GPIOAç«¯å£å¼•è„šæ¨¡å¼é…ç½®
  *
- * @param   pin     - PA0-PA15
- * @param   mode    - ÊäÈëÊä³öÀàÐÍ
+ * @param   pin     - PA4-PA15,å¯¹åº”èŠ¯ç‰‡12ä¸ªGPIOå¼•è„š
+ * @param   mode    - è¾“å…¥è¾“å‡ºç±»åž‹
  *
  * @return  none
  */
@@ -62,10 +62,10 @@ void GPIOA_ModeCfg(uint32_t pin, GPIOModeTypeDef mode)
 /*********************************************************************
  * @fn      GPIOB_ModeCfg
  *
- * @brief   GPIOB¶Ë¿ÚÒý½ÅÄ£Ê½ÅäÖÃ
+ * @brief   GPIOBç«¯å£å¼•è„šæ¨¡å¼é…ç½®
  *
- * @param   pin     - PB0-PB23
- * @param   mode    - ÊäÈëÊä³öÀàÐÍ
+ * @param   pin     - PB0,PB4,PB6-PB7,PB10-PB15,PB22-PB23,å¯¹åº”èŠ¯ç‰‡12ä¸ªGPIOå¼•è„š
+ * @param   mode    - è¾“å…¥è¾“å‡ºç±»åž‹
  *
  * @return  none
  */
@@ -109,10 +109,10 @@ void GPIOB_ModeCfg(uint32_t pin, GPIOModeTypeDef mode)
 /*********************************************************************
  * @fn      GPIOA_ITModeCfg
  *
- * @brief   GPIOAÒý½ÅÖÐ¶ÏÄ£Ê½ÅäÖÃ
+ * @brief   GPIOAå¼•è„šä¸­æ–­æ¨¡å¼é…ç½®
  *
- * @param   pin     - PA0-PA15
- * @param   mode    - ´¥·¢ÀàÐÍ
+ * @param   pin     - PA4-PA15,å¯¹åº”èŠ¯ç‰‡12ä¸ªGPIOå¼•è„š
+ * @param   mode    - è§¦å‘ç±»åž‹
  *
  * @return  none
  */
@@ -120,22 +120,22 @@ void GPIOA_ITModeCfg(uint32_t pin, GPIOITModeTpDef mode)
 {
     switch(mode)
     {
-        case GPIO_ITMode_LowLevel: // µÍµçÆ½´¥·¢
+        case GPIO_ITMode_LowLevel: // ä½Žç”µå¹³è§¦å‘
             R16_PA_INT_MODE &= ~pin;
             R32_PA_CLR |= pin;
             break;
 
-        case GPIO_ITMode_HighLevel: // ¸ßµçÆ½´¥·¢
+        case GPIO_ITMode_HighLevel: // é«˜ç”µå¹³è§¦å‘
             R16_PA_INT_MODE &= ~pin;
             R32_PA_OUT |= pin;
             break;
 
-        case GPIO_ITMode_FallEdge: // ÏÂ½µÑØ´¥·¢
+        case GPIO_ITMode_FallEdge: // ä¸‹é™æ²¿è§¦å‘
             R16_PA_INT_MODE |= pin;
             R32_PA_CLR |= pin;
             break;
 
-        case GPIO_ITMode_RiseEdge: // ÉÏÉýÑØ´¥·¢
+        case GPIO_ITMode_RiseEdge: // ä¸Šå‡æ²¿è§¦å‘
             R16_PA_INT_MODE |= pin;
             R32_PA_OUT |= pin;
             break;
@@ -148,12 +148,35 @@ void GPIOA_ITModeCfg(uint32_t pin, GPIOITModeTpDef mode)
 }
 
 /*********************************************************************
+ * @fn      GPIOA_ITEdgeTypeCfg
+ *
+ * @brief   GPIOAå¼•è„šä¸­æ–­è¾¹æ²¿ç±»åž‹é…ç½®
+ *
+ * @param   pin     -   PA4-PA15,å¯¹åº”èŠ¯ç‰‡12ä¸ªGPIOå¼•è„š
+ * @param   s       -   ENABLE  - æ‰“å¼€ä»»æ„æ²¿æ¨¡å¼
+ *                      DISABLE - å…³é—­ä»»æ„æ²¿ï¼Œéµç…§æžæ€§
+ *
+ * @return  none
+ */
+void GPIOA_ITEdgeTypeCfg(uint32_t pin, FunctionalState s)
+{
+    if(s)
+    {
+        R16_PA_INT_EDGE_TYPE |= pin;
+    }
+    else
+    {
+        R16_PA_INT_EDGE_TYPE &= ~pin;
+    }
+}
+
+/*********************************************************************
  * @fn      GPIOB_ITModeCfg
  *
- * @brief   GPIOBÒý½ÅÖÐ¶ÏÄ£Ê½ÅäÖÃ
+ * @brief   GPIOBå¼•è„šä¸­æ–­æ¨¡å¼é…ç½®
  *
- * @param   pin     - PB0-PB23
- * @param   mode    - ´¥·¢ÀàÐÍ
+ * @param   pin     - PB0,PB4,PB6-PB7,PB10-PB15,PB22-PB23,å¯¹åº”èŠ¯ç‰‡12ä¸ªGPIOå¼•è„š
+ * @param   mode    - è§¦å‘ç±»åž‹
  *
  * @return  none
  */
@@ -162,22 +185,22 @@ void GPIOB_ITModeCfg(uint32_t pin, GPIOITModeTpDef mode)
     uint32_t Pin = pin | ((pin & (GPIO_Pin_22 | GPIO_Pin_23)) >> 14);
     switch(mode)
     {
-        case GPIO_ITMode_LowLevel: // µÍµçÆ½´¥·¢
+        case GPIO_ITMode_LowLevel: // ä½Žç”µå¹³è§¦å‘
             R16_PB_INT_MODE &= ~Pin;
             R32_PB_CLR |= pin;
             break;
 
-        case GPIO_ITMode_HighLevel: // ¸ßµçÆ½´¥·¢
+        case GPIO_ITMode_HighLevel: // é«˜ç”µå¹³è§¦å‘
             R16_PB_INT_MODE &= ~Pin;
             R32_PB_OUT |= pin;
             break;
 
-        case GPIO_ITMode_FallEdge: // ÏÂ½µÑØ´¥·¢
+        case GPIO_ITMode_FallEdge: // ä¸‹é™æ²¿è§¦å‘
             R16_PB_INT_MODE |= Pin;
             R32_PB_CLR |= pin;
             break;
 
-        case GPIO_ITMode_RiseEdge: // ÉÏÉýÑØ´¥·¢
+        case GPIO_ITMode_RiseEdge: // ä¸Šå‡æ²¿è§¦å‘
             R16_PB_INT_MODE |= Pin;
             R32_PB_OUT |= pin;
             break;
@@ -190,23 +213,42 @@ void GPIOB_ITModeCfg(uint32_t pin, GPIOITModeTpDef mode)
 }
 
 /*********************************************************************
+ * @fn      GPIOB_ITEdgeTypeCfg
+ *
+ * @brief   GPIOBå¼•è„šä¸­æ–­è¾¹æ²¿ç±»åž‹é…ç½®
+ *
+ * @param   pin     -   PB0,PB4,PB6-PB7,PB10-PB15,PB22-PB23,å¯¹åº”èŠ¯ç‰‡12ä¸ªGPIOå¼•è„š
+ * @param   s       -   ENABLE  - æ‰“å¼€ä»»æ„æ²¿æ¨¡å¼
+ *                      DISABLE - å…³é—­ä»»æ„æ²¿ï¼Œéµç…§æžæ€§
+ *
+ * @return  none
+ */
+void GPIOB_ITEdgeTypeCfg(uint32_t pin, FunctionalState s)
+{
+    uint32_t Pin = pin | ((pin & (GPIO_Pin_22 | GPIO_Pin_23)) >> 14);
+    if(s)
+    {
+        R16_PB_INT_EDGE_TYPE |= Pin;
+    }
+    else
+    {
+        R16_PB_INT_EDGE_TYPE &= ~Pin;
+    }
+}
+
+/*********************************************************************
  * @fn      GPIOPinRemap
  *
- * @brief   ÍâÉè¹¦ÄÜÒý½ÅÓ³Éä
+ * @brief   å¤–è®¾åŠŸèƒ½å¼•è„šæ˜ å°„
  *
- * @param   s       - ÊÇ·ñÊ¹ÄÜÓ³Éä
+ * @param   s       - æ˜¯å¦ä½¿èƒ½æ˜ å°„
  * @param   perph   - RB_RF_ANT_SW_EN -  RF antenna switch control output on PA4/PA5/PA12/PA13/PA14/PA15
- *                    RB_PIN_U0_INV -  RXD0/RXD0_/TXD0/TXD0_ invert input/output
- *                    RB_PIN_INTX   -  INTX: INT24/INT25 PB8/PB9 -> INT24_/INT25_ PB22/PB23
  *                    RB_PIN_MODEM  -  MODEM: PA6/PA7 -> PB12/PB13
- *                    RB_PIN_I2C    -  I2C: PB14/PB15 -> PB14/PB15
  *                    RB_PIN_PWMX   -  PWMX: PA12/PA13 -> PA6/PA7
  *                    RB_PIN_SPI0   -  SPI0:  PA12/PA13/PA14/PA15 -> PB12/PB13/PB14/PB15
- *                    RB_PIN_UART3  -  UART3: PA4/PA5 ->  PA4/PA5
  *                    RB_PIN_UART2  -  UART2: PB22/PB23 ->  PA6/PA7
  *                    RB_PIN_UART1  -  UART1: PA8/PA9 ->  PB12/PB13
  *                    RB_PIN_UART0  -  UART0: PB4/PB7 ->  PA15/PA14
- *                    RB_PIN_TMR3   -  TMR2:  PB22 ->  PB22
  *                    RB_PIN_TMR2   -  TMR2:  PA11 ->  PB11
  *                    RB_PIN_TMR1   -  TMR1:  PA10 ->  PB10
  *                    RB_PIN_TMR0   -  TMR0:  PA9 ->  PB23
@@ -228,12 +270,12 @@ void GPIOPinRemap(FunctionalState s, uint16_t perph)
 /*********************************************************************
  * @fn      GPIOAGPPCfg
  *
- * @brief   Ä£ÄâÍâÉèGPIOÒý½Å¹¦ÄÜ¿ØÖÆ
+ * @brief   æ¨¡æ‹Ÿå¤–è®¾GPIOå¼•è„šåŠŸèƒ½æŽ§åˆ¶
  *
- * @param   s       -   ENABLE  - ´ò¿ªÄ£ÄâÍâÉè¹¦ÄÜ£¬¹Ø±ÕÊý×Ö¹¦ÄÜ
- *                      DISABLE - ÆôÓÃÊý×Ö¹¦ÄÜ£¬¹Ø±ÕÄ£ÄâÍâÉè¹¦ÄÜ
- * @param   perph   -   RB_PIN_USB_DP_PU  - USB UD+Òý½ÅÄÚ²¿ÉÏÀ­µç×è
- *                      RB_PIN_USB_IE     - USB Òý½Å
+ * @param   s       -   ENABLE  - æ‰“å¼€æ¨¡æ‹Ÿå¤–è®¾åŠŸèƒ½ï¼Œå…³é—­æ•°å­—åŠŸèƒ½
+ *                      DISABLE - å¯ç”¨æ•°å­—åŠŸèƒ½ï¼Œå…³é—­æ¨¡æ‹Ÿå¤–è®¾åŠŸèƒ½
+ * @param   perph   -   RB_PIN_USB_DP_PU  - USB UD+å¼•è„šå†…éƒ¨ä¸Šæ‹‰ç”µé˜»
+ *                      RB_PIN_USB_IE     - USB å¼•è„š
  *
  * @return  none
  */
@@ -246,5 +288,53 @@ void GPIOAGPPCfg(FunctionalState s, uint16_t perph)
     else
     {
         R16_PIN_ANALOG_IE &= ~perph;
+    }
+}
+
+/*********************************************************************
+ * @fn      GPIOA_PinCfg
+ *
+ * @brief   GPIOA ç®¡è„šæ•°å­—è¾“å…¥åŠŸèƒ½é…ç½®
+ *
+ * @param   pin     -   PA4-PA15,å¯¹åº”èŠ¯ç‰‡12ä¸ªGPIOå¼•è„š
+ * @param   s       -   ENABLE  - æ‰“å¼€æ•°å­—è¾“å…¥åŠŸèƒ½
+ *                      DISABLE - å…³é—­æ•°å­—è¾“å…¥ï¼Œå¯èŠ‚çº¦åŠŸè€—
+ *
+ * @return  none
+ */
+void GPIOA_PinCfg(uint32_t pin, FunctionalState s)
+{
+    if(s)
+    {
+        R32_PIN_CONFIG2 &= ~pin;
+    }
+    else
+    {
+        R32_PIN_CONFIG2 |= pin;
+    }
+}
+
+/*********************************************************************
+ * @fn      GPIOB_PinCfg
+ *
+ * @brief   GPIOB ç®¡è„šæ•°å­—è¾“å…¥åŠŸèƒ½é…ç½®
+ *
+ * @param   pin     -   PA4-PA15,å¯¹åº”èŠ¯ç‰‡12ä¸ªGPIOå¼•è„š
+ * @param   s       -   ENABLE  - æ‰“å¼€æ•°å­—è¾“å…¥åŠŸèƒ½
+ *                      DISABLE - å…³é—­æ•°å­—è¾“å…¥ï¼Œå¯èŠ‚çº¦åŠŸè€—
+ *
+ * @return  none
+ */
+void GPIOB_PinCfg(uint32_t pin, FunctionalState s)
+{
+    uint32_t Pin = pin | ((pin & (GPIO_Pin_22 | GPIO_Pin_23)) >> 14);
+    Pin <<= 16;
+    if(s)
+    {
+        R32_PIN_CONFIG2 &= ~Pin;
+    }
+    else
+    {
+        R32_PIN_CONFIG2 |= Pin;
     }
 }

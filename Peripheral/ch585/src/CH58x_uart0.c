@@ -2,7 +2,7 @@
  * File Name          : CH58x_uart0.c
  * Author             : WCH
  * Version            : V1.2
- * Date               : 2021/11/17
+ * Date               : 2024/08/22
  * Description        : source file(ch585/ch584)
  *********************************************************************************
  * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
@@ -15,7 +15,7 @@
 /*********************************************************************
  * @fn      UART0_DefInit
  *
- * @brief   ¥Æø⁄ƒ¨»œ≥ı ºªØ≈‰÷√
+ * @brief   ‰∏≤Âè£ÈªòËÆ§ÂàùÂßãÂåñÈÖçÁΩÆ
  *
  * @param   none
  *
@@ -24,7 +24,7 @@
 void UART0_DefInit(void)
 {
     UART0_BaudRateCfg(115200);
-    R8_UART0_FCR = (2 << 6) | RB_FCR_TX_FIFO_CLR | RB_FCR_RX_FIFO_CLR | RB_FCR_FIFO_EN; // FIFO¥Úø™£¨¥•∑¢µ„4◊÷Ω⁄
+    R8_UART0_FCR = (2 << 6) | RB_FCR_TX_FIFO_CLR | RB_FCR_RX_FIFO_CLR | RB_FCR_FIFO_EN; // FIFOÊâìÂºÄÔºåËß¶ÂèëÁÇπ4Â≠óËäÇ
     R8_UART0_LCR = RB_LCR_WORD_SZ;
     R8_UART0_IER = RB_IER_TXD_EN;
     R8_UART0_DIV = 1;
@@ -33,9 +33,9 @@ void UART0_DefInit(void)
 /*********************************************************************
  * @fn      UART0_BaudRateCfg
  *
- * @brief   ¥Æø⁄≤®Ãÿ¬ ≈‰÷√
+ * @brief   ‰∏≤Âè£Ê≥¢ÁâπÁéáÈÖçÁΩÆ
  *
- * @param   baudrate    - ≤®Ãÿ¬ 
+ * @param   baudrate    - Ê≥¢ÁâπÁéá
  *
  * @return  none
  */
@@ -51,9 +51,9 @@ void UART0_BaudRateCfg(uint32_t baudrate)
 /*********************************************************************
  * @fn      UART0_ByteTrigCfg
  *
- * @brief   ¥Æø⁄◊÷Ω⁄¥•∑¢÷–∂œ≈‰÷√
+ * @brief   ‰∏≤Âè£Â≠óËäÇËß¶Âèë‰∏≠Êñ≠ÈÖçÁΩÆ
  *
- * @param   b       - ¥•∑¢◊÷Ω⁄ ˝ refer to UARTByteTRIGTypeDef
+ * @param   b       - Ëß¶ÂèëÂ≠óËäÇÊï∞ refer to UARTByteTRIGTypeDef
  *
  * @return  none
  */
@@ -65,14 +65,14 @@ void UART0_ByteTrigCfg(UARTByteTRIGTypeDef b)
 /*********************************************************************
  * @fn      UART0_INTCfg
  *
- * @brief   ¥Æø⁄÷–∂œ≈‰÷√
+ * @brief   ‰∏≤Âè£‰∏≠Êñ≠ÈÖçÁΩÆ
  *
- * @param   s       - ÷–∂œøÿ÷∆◊¥Ã¨£¨ «∑Ò πƒ‹œ‡”¶÷–∂œ
- * @param   i       - ÷–∂œ¿‡–Õ
- *                    RB_IER_MODEM_CHG  - µ˜÷∆Ω‚µ˜∆˜ ‰»Î◊¥Ã¨±‰ªØ÷–∂œ πƒ‹Œª£®Ωˆ UART0 ÷ß≥÷£©
- *                    RB_IER_LINE_STAT  - Ω” ’œﬂ¬∑◊¥Ã¨÷–∂œ
- *                    RB_IER_THR_EMPTY  - ∑¢ÀÕ±£≥÷ºƒ¥Ê∆˜ø’÷–∂œ
- *                    RB_IER_RECV_RDY   - Ω” ’ ˝æ›÷–∂œ
+ * @param   s       - ‰∏≠Êñ≠ÊéßÂà∂Áä∂ÊÄÅÔºåÊòØÂê¶‰ΩøËÉΩÁõ∏Â∫î‰∏≠Êñ≠
+ * @param   i       - ‰∏≠Êñ≠Á±ªÂûã
+ *                    RB_IER_MODEM_CHG  - Ë∞ÉÂà∂Ëß£Ë∞ÉÂô®ËæìÂÖ•Áä∂ÊÄÅÂèòÂåñ‰∏≠Êñ≠‰ΩøËÉΩ‰ΩçÔºà‰ªÖ UART0 ÊîØÊåÅÔºâ
+ *                    RB_IER_LINE_STAT  - Êé•Êî∂Á∫øË∑ØÁä∂ÊÄÅ‰∏≠Êñ≠
+ *                    RB_IER_THR_EMPTY  - ÂèëÈÄÅ‰øùÊåÅÂØÑÂ≠òÂô®Á©∫‰∏≠Êñ≠
+ *                    RB_IER_RECV_RDY   - Êé•Êî∂Êï∞ÊçÆ‰∏≠Êñ≠
  *
  * @return  none
  */
@@ -92,7 +92,7 @@ void UART0_INTCfg(FunctionalState s, uint8_t i)
 /*********************************************************************
  * @fn      UART0_Reset
  *
- * @brief   ¥Æø⁄»Ìº˛∏¥Œª
+ * @brief   ‰∏≤Âè£ËΩØ‰ª∂Â§ç‰Ωç
  *
  * @param   none
  *
@@ -106,10 +106,10 @@ void UART0_Reset(void)
 /*********************************************************************
  * @fn      UART0_SendString
  *
- * @brief   ¥Æø⁄∂‡◊÷Ω⁄∑¢ÀÕ
+ * @brief   ‰∏≤Âè£Â§öÂ≠óËäÇÂèëÈÄÅ
  *
- * @param   buf     - ¥˝∑¢ÀÕµƒ ˝æ›ƒ⁄»› ◊µÿ÷∑
- * @param   l       - ¥˝∑¢ÀÕµƒ ˝æ›≥§∂»
+ * @param   buf     - ÂæÖÂèëÈÄÅÁöÑÊï∞ÊçÆÂÜÖÂÆπÈ¶ñÂú∞ÂùÄ
+ * @param   l       - ÂæÖÂèëÈÄÅÁöÑÊï∞ÊçÆÈïøÂ∫¶
  *
  * @return  none
  */
@@ -130,11 +130,11 @@ void UART0_SendString(uint8_t *buf, uint16_t l)
 /*********************************************************************
  * @fn      UART0_RecvString
  *
- * @brief   ¥Æø⁄∂¡»°∂‡◊÷Ω⁄
+ * @brief   ‰∏≤Âè£ËØªÂèñÂ§öÂ≠óËäÇ
  *
- * @param   buf     - ∂¡»° ˝æ›¥Ê∑≈ª∫¥Ê«¯ ◊µÿ÷∑
+ * @param   buf     - ËØªÂèñÊï∞ÊçÆÂ≠òÊîæÁºìÂ≠òÂå∫È¶ñÂú∞ÂùÄ
  *
- * @return  ∂¡»° ˝æ›≥§∂»
+ * @return  ËØªÂèñÊï∞ÊçÆÈïøÂ∫¶
  */
 uint16_t UART0_RecvString(uint8_t *buf)
 {

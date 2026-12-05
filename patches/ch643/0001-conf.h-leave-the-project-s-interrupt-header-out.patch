@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:52 +0100
+Subject: [PATCH 1/4] conf.h: leave the project's interrupt header out
+
+WCH's ch643_conf.h ends with #include "ch643_it.h", a header that lives
+in each example project (User/) and only includes debug.h. In a library
+that header does not exist, and pulling in debug.h makes the optional
+debug code (board_build.use_builtin_debug_code) mandatory.
+
+diff --git a/Peripheral/ch643/inc/ch643_conf.h b/Peripheral/ch643/inc/ch643_conf.h
+index 704d5ca..4e991ff 100644
+--- a/Peripheral/ch643/inc/ch643_conf.h
++++ b/Peripheral/ch643/inc/ch643_conf.h
+@@ -27,7 +27,6 @@
+ #include "ch643_tim.h"
+ #include "ch643_usart.h"
+ #include "ch643_wwdg.h"
+-#include "ch643_it.h"
+ #include "ch643_misc.h"
+ 
+ 

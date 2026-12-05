@@ -1,5 +1,5 @@
 /* Define for CH592         */
-/* Website:  http://wch.cn  */
+/* Website:  https://wch.cn  */
 /* Email:    tech@wch.cn    */
 /* Author:   W.ch 2023.02   */
 /* V0.2 SpecialFunctionRegister */
@@ -203,12 +203,12 @@ extern "C" {
 /* ********************************************************************************************************************* */
 
 /* Independent watch-dog register */
-#define R32_IWDG_KR         (*((PUINT32V)0x40001000)) // WO, watch-dog key register
+#define R32_IWDG_KR         (*((PUINT32V)0x40001000)) // WO, watch-dog key register, must enable LSI
 #define R32_IWDG_CFG        (*((PUINT32V)0x40001004)) // RW, watch-dog configuration
 #define  RB_RLR             0x0FFF                    // RW, watch-dog counter reload (write protect)
 #define  RB_PR              0x7000                    // PR, prescale (write protect)
 #define  RB_PVU             0x8000                    // RO, register update flag (write protect)
-#define  RB_COUNT           0xFF0000                  // RO, watch-dog down counter
+#define  RB_COUNT           0xFFF0000                 // RO, watch-dog down counter
 #define  RB_STOP_EN         0x20000000                // RW, watch-dog stop enable (write protect)
 #define  RB_WR_PROTECT      0x40000000                // RO, write protect
 #define  RB_IWDG_EN         0x80000000                // RO, watch-dog enable
@@ -315,9 +315,8 @@ extern "C" {
 #define  RB_SLP_CLK_RAMX    0x10                      // RWA, close main SRAM clock
 #define  RB_SLP_CLK_RAM2K   0x20                      // RWA, close retention 2KB SRAM clock
 #define  RB_RAM_RET_LV      0x40                      // RWA, SRAM retention voltage selection: 0=normal, 1=low voltage for low power
-#define R32_SLEEP_CTRL2     (*((PUINT32V)0x40001010)) // RWA, touchkey wake up enable
-#define  RB_TKEY0_5_WAKE_EN    0x003F                 // RWA, touchkey wake up enable channel 0-5
-#define  RB_TKEY8_13_WAKE_EN   0x3F00                 // RWA, touchkey wake up enable channel 8-13
+#define R32_SLEEP_CTRL3     (*((PUINT32V)0x40001014)) // RWA, sleep control3
+#define  RB_SLP_GPIO_EDGE_MODE    0x0001                 // RWA, when RB_GPIO_WAKE_MODE=1,GPIO waking edge select:1=all edge,0=pos edge
 
 /* System: I/O pin configuration register */
 #define R32_PIN_CONFIG      (*((PUINT32V)0x40001018)) // RW, I/O pin configuration
@@ -331,7 +330,7 @@ extern "C" {
 #define  RB_PIN_UART2       0x40                      // RW, RXD2/TXD2 alternate pin enable: 0=RXD2/TXD2 on PA[6]/PA[7], 1=RXD2_/TXD2_ on PB[22]/PB[23]
 #define  RB_PIN_UART3       0x80                      // RW, RXD3/TXD3 alternate pin enable: 0=RXD3/TXD3 on PA[4]/PA[5], 1=RXD3_/TXD3_ on PB[20]/PB[21]
 #define  RB_PIN_SPI0        0x100                     // RW, SCS/SCK0/MOSI/MISO alternate pin enable: 0=SCS/SCK0/MOSI/MISO on PA[12]/PA[13]/PA[14]/PA[15], 1=SCS_/SCK0_/MOSI_/MISO_ on PB[12]/PB[13]/PB[14]/PB[15]
-#define  RB_PIN_PWMX        0x400                     // RW, PWM4/PWM5/PWM7/PWM8/PWM9 alternate pin enable: 0=PWM4/5/7/8/9 on PA[12]/PA[13]/PB[4]/PB[6]/PB[7], 1=PWM4/5/7/8/9 on PA[6]/PA[7]/PB[1]/PB[2]/P[3]
+#define  RB_PIN_PWMX        0x400                     // RW, PWM4/PWM5 alternate pin enable: 0=PWM4/5 on PA[12]/PA[13], 1=PWM4/5 on PA[6]/PA[7]
 #define  RB_PIN_I2C         0x800                     // RW, SCL/SDA alternate pin enable: 0=SCL/SDA on PB[13]/PB[12], 1=SCL_/SDA_ on PB[21]/PB[20]
 #define  RB_PIN_MODEM       0x1000                    // RW, DSR/DTR alternate pin enable: 0=DSR/DTR on PB[1]/PB[5], 1=DSR_/DTR_ on PB[14]/PB[15]
 #define  RB_DEBUG_EN        0x2000                    // RW, Debug interface disable control bit: 0=enable debug, 1=disable debug
@@ -361,13 +360,13 @@ extern "C" {
 #define  RB_PWR_DCDC_EN     0x0200                    // RWA, DC/DC converter enable: 0=DC/DC disable and bypass, 1=DC/DC enable
 #define  RB_PWR_DCDC_PRE    0x0400                    // RWA, DC/DC converter pre-enable
 #define  RB_XT_PRE_CFG      0x1800                    // RWA, extern 32MHz HSE early wake up time configuration
-#define  RB_PWR_MUST_0      0x2000                    // RWA, must write 0
+#define  RB_PWR_MUST_1      0x2000                    // RWA, must write 1
+#define  RB_PWR_MUST_0      0x2000                    // RWA, must write 1 (reserved)
 #define  RB_XT_PRE_EN       0x4000                    // RWA, extern 32MHz HSE early wake up enable, must be used with LSI/LSE
 #define  RB_PWR_PLAN_EN     0x8000                    // RWA/WZ, power plan enable, auto clear after sleep executed
 #define R16_AUX_POWER_ADJ   (*((PUINT16V)0x40001022))  // RWA, aux power adjust control, SAM
 #define  RB_ULPLDO_ADJ      0x0007                    // RWA, Ultra-Low-Power LDO voltage adjust
 #define  RB_DCDC_CHARGE     0x0080                    // RWA, DC/DC aux charge enable
-#define  RB_IPU_TKEY_SEL    0xC000                    // RWA, TouchKey wakeup
 
 /* System: battery detector register */
 #define R32_BATTERY_CTRL    (*((PUINT32V)0x40001024)) // RWA, battery voltage detector, SAM
@@ -537,6 +536,9 @@ extern "C" {
 #define R32_GPIO_INT_MODE   (*((PUINT32V)0x40001094)) // RW, GPIO interrupt mode: 0=level action, 1=edge action
 #define R16_PA_INT_MODE     (*((PUINT16V)0x40001094)) // RW, GPIO PA interrupt mode: 0=level action, 1=edge action
 #define R16_PB_INT_MODE     (*((PUINT16V)0x40001096)) // RW, GPIO PB interrupt mode: 0=level action, 1=edge action
+#define R32_GPIO_INT_EDGE_TYPE (*((PUINT32V)0x40001098)) // RW, GPIO interrupt edge selection
+#define R16_PA_INT_EDGE_TYPE (*((PUINT16V)0x40001098)) // RW, GPIO PA interrupt edge selection
+#define R16_PB_INT_EDGE_TYPE (*((PUINT16V)0x4000109A)) // RW, GPIO PB interrupt edge selection
 #define R32_GPIO_INT_IF     (*((PUINT32V)0x4000109C)) // RW1, GPIO interrupt flag
 #define R16_PA_INT_IF       (*((PUINT16V)0x4000109C)) // RW1, GPIO PA interrupt flag
 #define R16_PB_INT_IF       (*((PUINT16V)0x4000109E)) // RW1, GPIO PB interrupt flag
@@ -721,6 +723,7 @@ extern "C" {
 #define R8_TMR0_CTRL_MOD    (*((PUINT8V)0x40002000))  // RW, TMR0 mode control
 #define R8_TMR0_INTER_EN    (*((PUINT8V)0x40002002))  // RW, TMR0 interrupt enable
 // #define R32_TMR0_STATUS     (*((PUINT32V)0x40002004)) // RW, TMR0 status
+#define R8_TMR0_PWM_MOD     (*((PUINT8V)0x40002004))  // RW, TMR0 PWM repeat mode
 #define R8_TMR0_INT_FLAG    (*((PUINT8V)0x40002006))  // RW1, TMR0 interrupt flag
 #define R8_TMR0_FIFO_COUNT  (*((PUINT8V)0x40002007))  // RO, TMR0 FIFO count status
 #define R32_TMR0_COUNT      (*((PUINT32V)0x40002008)) // RO, TMR0 current count
@@ -737,6 +740,7 @@ extern "C" {
 #define R8_TMR1_CTRL_DMA    (*((PUINT8V)0x40002401))  // RW, TMR1 DMA control
 #define R8_TMR1_INTER_EN    (*((PUINT8V)0x40002402))  // RW, TMR1 interrupt enable
 // #define R32_TMR1_STATUS     (*((PUINT32V)0x40002404)) // RW, TMR1 status
+#define R8_TMR1_PWM_MOD     (*((PUINT8V)0x40002404))  // RW, TMR1 PWM repeat mode
 #define R8_TMR1_INT_FLAG    (*((PUINT8V)0x40002406))  // RW1, TMR1 interrupt flag
 #define R8_TMR1_FIFO_COUNT  (*((PUINT8V)0x40002407))  // RO, TMR1 FIFO count status
 #define R32_TMR1_COUNT      (*((PUINT32V)0x40002408)) // RO, TMR1 current count
@@ -759,6 +763,7 @@ extern "C" {
 #define R8_TMR2_CTRL_DMA    (*((PUINT8V)0x40002801))  // RW, TMR2 DMA control
 #define R8_TMR2_INTER_EN    (*((PUINT8V)0x40002802))  // RW, TMR2 interrupt enable
 // #define R32_TMR2_STATUS     (*((PUINT32V)0x40002804)) // RW, TMR2 status
+#define R8_TMR2_PWM_MOD     (*((PUINT8V)0x40002804))  // RW, TMR2 PWM repeat mode
 #define R8_TMR2_INT_FLAG    (*((PUINT8V)0x40002806))  // RW1, TMR2 interrupt flag
 #define R8_TMR2_FIFO_COUNT  (*((PUINT8V)0x40002807))  // RO, TMR2 FIFO count status
 #define R32_TMR2_COUNT      (*((PUINT32V)0x40002808)) // RO, TMR2 current count
@@ -780,6 +785,7 @@ extern "C" {
 #define R8_TMR3_CTRL_MOD    (*((PUINT8V)0x40002C00))  // RW, TMR3 mode control
 #define R8_TMR3_INTER_EN    (*((PUINT8V)0x40002C02))  // RW, TMR3 interrupt enable
 // #define R32_TMR3_STATUS     (*((PUINT32V)0x40002C04)) // RW, TMR3 status
+#define R8_TMR3_PWM_MOD     (*((PUINT8V)0x40002C04))  // RW, TMR3 PWM repeat mode
 #define R8_TMR3_INT_FLAG    (*((PUINT8V)0x40002C06))  // RW1, TMR3 interrupt flag
 #define R8_TMR3_FIFO_COUNT  (*((PUINT8V)0x40002C07))  // RO, TMR3 FIFO count status
 #define R32_TMR3_COUNT      (*((PUINT32V)0x40002C08)) // RO, TMR3 current count
@@ -814,6 +820,8 @@ extern "C" {
 #define  RB_TMR_IE_FIFO_HF  0x04                      // RW, enable interrupt for timer FIFO half (capture fifo >=4 or PWM fifo <=3)
 #define  RB_TMR_IE_DMA_END  0x08                      // RW, enable interrupt for timer1/2 DMA completion
 #define  RB_TMR_IE_FIFO_OV  0x10                      // RW, enable interrupt for timer FIFO overflow
+#define TMR_PWM_MOD         4
+#define RB_TMR_PWM_MOD      0x01	                  // RW, timer PWM mode, the first data repetition is controlled by RB_TMR_PWM_REPEAT bit 
 #define TMR_INT_FLAG        6
 #define  RB_TMR_IF_CYC_END  0x01                      // RW1, interrupt flag for timer capture count timeout or PWM cycle end
 #define  RB_TMR_IF_DATA_ACT 0x02                      // RW1, interrupt flag for timer capture input action or PWM trigger
@@ -1001,6 +1009,8 @@ extern "C" {
 #define R8_SPI0_RUN_FLAG    (*((PUINT8V)0x40004005))  // RO, SPI0 work flag
 #define R8_SPI0_INT_FLAG    (*((PUINT8V)0x40004006))  // RW1, SPI0 interrupt flag
 #define R8_SPI0_FIFO_COUNT  (*((PUINT8V)0x40004007))  // RO, SPI0 FIFO count status
+#define R8_SPI0_CTRL_MOD1   (*((PUINT8V)0x40004008))  // RW, SPI0 mode control1
+#define R8_SPI0_CTRL_MOD2   (*((PUINT8V)0x40004009))  // RW, SPI0 mode control2
 #define R32_SPI0_TOTAL_CNT  (*((PUINT32V)0x4000400C)) // RW, SPI0 total byte count, only low 12 bit
 #define R16_SPI0_TOTAL_CNT  (*((PUINT16V)0x4000400C)) // RW, SPI0 total byte count, only low 12 bit
 #define R32_SPI0_FIFO       (*((PUINT32V)0x40004010)) // RW, SPI0 FIFO register
@@ -1057,6 +1067,10 @@ extern "C" {
 #define  RB_SPI_IF_FST_BYTE 0x80                      // RW1, interrupt flag for SPI0 slave mode first byte received
 #define SPI_FIFO_COUNT      7
 #define SPI_TOTAL_CNT       0x0C
+#define SPI_CTRL_MOD1	8
+#define  RB_MST_CLK_SEL  0x01
+#define SPI_CTRL_MOD2	9
+#define  RB_SLV_FAST_MOD  0x01
 #define SPI_FIFO            0x10
 #define SPI_DMA_NOW         0x14
 #define SPI_DMA_BEG         0x18
@@ -1210,7 +1224,7 @@ extern "C" {
 #define  RB_LCD_BIAS        0x04                      // RW, LCD bias select:  0=1/2 bias,  1=1/3 bias
 #define  RB_LCD_DUTY        0x18                      // RW, LCD duty select:  00=1/2 duty,  01=1/3 duty,  10=1/4 duty
 #define  RB_LCD_SCAN_CLK    0x60                      // RW, LCD scan clock select: 00=256Hz, 01=512Hz, 10=1KHz, 11=128Hz
-#define  RB_LCD_VLCD_SEL    0x80                      // RW, LCD drive voltage£º0=VIO33*100%(3.3V),1=VIO33*76%(2.5V)
+#define  RB_LCD_VLCD_SEL    0x80                      // RW, LCD drive voltageï¼š0=VIO33*100%(3.3V),1=VIO33*76%(2.5V)
 #define  RB_LCD_SEG0_7_EN   0xFF00                    // RW, SEG0-SEG7 enable
 #define  RB_LCD_SEG8_15_EN  0xFF0000                  // RW, SEG8-SEG15 enable
 #define  RB_LCD_SEG16_19_EN 0xF000000                 // RW, SEG16-SEG19 enable
@@ -1729,7 +1743,7 @@ extern "C" {
 #endif
 
 #ifndef USB_DEVICE_ADDR
-#define USB_DEVICE_ADDR         0x02    /* Ä¬ÈÏµÄUSBÉè±¸µØÖ· */
+#define USB_DEVICE_ADDR         0x02    /* é»˜è®¤çš„USBè®¾å¤‡åœ°å€ */
 #endif
 #ifndef DEFAULT_ENDP0_SIZE
 #define DEFAULT_ENDP0_SIZE      8       /* default maximum packet size for endpoint 0 */
@@ -1738,12 +1752,12 @@ extern "C" {
 #define MAX_PACKET_SIZE         64      /* maximum packet size */
 #endif
 #ifndef USB_BO_CBW_SIZE
-#define USB_BO_CBW_SIZE         0x1F    /* ÃüÁî¿éCBWµÄ×Ü³¤¶È */
-#define USB_BO_CSW_SIZE         0x0D    /* ÃüÁî×´Ì¬¿éCSWµÄ×Ü³¤¶È */
+#define USB_BO_CBW_SIZE         0x1F    /* å‘½ä»¤å—CBWçš„æ€»é•¿åº¦ */
+#define USB_BO_CSW_SIZE         0x0D    /* å‘½ä»¤çŠ¶æ€å—CSWçš„æ€»é•¿åº¦ */
 #endif
 #ifndef USB_BO_CBW_SIG
-#define USB_BO_CBW_SIG          0x43425355    /* ÃüÁî¿éCBWÊ¶±ð±êÖ¾'USBC' */
-#define USB_BO_CSW_SIG          0x53425355    /* ÃüÁî×´Ì¬¿éCSWÊ¶±ð±êÖ¾'USBS' */
+#define USB_BO_CBW_SIG          0x43425355    /* å‘½ä»¤å—CBWè¯†åˆ«æ ‡å¿—'USBC' */
+#define USB_BO_CSW_SIG          0x53425355    /* å‘½ä»¤çŠ¶æ€å—CSWè¯†åˆ«æ ‡å¿—'USBS' */
 #endif
 
 #ifndef __PACKED

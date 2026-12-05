@@ -2,7 +2,7 @@
  * File Name          : CH58x_lcd.c
  * Author             : WCH
  * Version            : V1.0
- * Date               : 2018/12/15
+ * Date               : 2026/10/16
  * Description        : source file(ch585/ch584)
  *********************************************************************************
  * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
@@ -14,17 +14,17 @@
 #include "CH58x_lcd.h"
 
 /*******************************************************************************
-* Function Name  : LCD_DefInit
-* Description    : LCD¶ÎÊ½ÆÁÇı¶¯³õÊ¼»¯ÅäÖÃ
-* Input          : duty Õ¼¿Õ±È
-*                  bias Æ«Ñ¹±È
+* Function Name  : LCD_Init
+* Description    : LCDæ®µå¼å±é©±åŠ¨åˆå§‹åŒ–é…ç½®
+* Input          : duty å ç©ºæ¯”
+*                  bias åå‹æ¯”
 * Return         : None
 *******************************************************************************/
 void LCD_Init(LCDDutyTypeDef duty, LCDBiasTypeDef bias)
 {
-    R32_PIN_IN_DIS |= 0x0000238F; // ¹Ø±ÕÊı×ÖÊäÈë
-    R32_PIN_IN_DIS |= RB_PBLx_IN_DIS; // ¹Ø±ÕÊı×ÖÊäÈë
-    R16_PIN_CONFIG |= RB_PBHx_IN_DIS; // ²Ù×÷LCDÊ±£¬Ğè¹Ø±Õdebug
+    R32_PIN_IN_DIS |= 0x0000238F; // å…³é—­æ•°å­—è¾“å…¥
+    R32_PIN_IN_DIS |= RB_PBLx_IN_DIS; // å…³é—­æ•°å­—è¾“å…¥
+    R16_PIN_CONFIG |= RB_PBHx_IN_DIS; // æ“ä½œLCDæ—¶ï¼Œéœ€å…³é—­debug
     R32_LCD_SEG_EN = 0x0FFFFFFF;
     R8_LCD_CMD = RB_LCD_SYS_EN | RB_LCD_ON |
                    (LCD_CLK_128 << 5)  |

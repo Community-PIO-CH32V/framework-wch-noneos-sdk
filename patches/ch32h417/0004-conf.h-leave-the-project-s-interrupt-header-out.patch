@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 01:34:27 +0100
+Subject: [PATCH 4/5] conf.h: leave the project's interrupt header out
+
+WCH's ch32h417_conf.h includes "ch32h417_it.h", a header that lives in
+each example project (User/) and only includes debug.h. In a library
+that header does not exist, and pulling in debug.h makes the optional
+debug code (board_build.use_builtin_debug_code) mandatory.
+
+Replaces our earlier patch, which included debug.h in its place.
+
+diff --git a/Peripheral/ch32h417/inc/ch32h417_conf.h b/Peripheral/ch32h417/inc/ch32h417_conf.h
+index de614a6..0d2de41 100644
+--- a/Peripheral/ch32h417/inc/ch32h417_conf.h
++++ b/Peripheral/ch32h417/inc/ch32h417_conf.h
+@@ -31,7 +31,6 @@
+ #include "ch32h417_hsem.h"
+ #include "ch32h417_i2c.h"
+ #include "ch32h417_i3c.h"
+-#include "ch32h417_it.h"
+ #include "ch32h417_ipc.h"
+ #include "ch32h417_iwdg.h"
+ #include "ch32h417_lptim.h"

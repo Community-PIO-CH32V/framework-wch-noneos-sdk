@@ -1,0 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:53 +0100
+Subject: [PATCH] core_riscv.h: include CH56xSFR.h with the file's real name
+
+WCH includes "CH56xSFR.H" but the file is CH56xSFR.h. That only works on
+case-insensitive file systems; on Linux the build fails.
+
+diff --git a/Core/ch56x/core_riscv.h b/Core/ch56x/core_riscv.h
+index 65175c0..e2f484d 100644
+--- a/Core/ch56x/core_riscv.h
++++ b/Core/ch56x/core_riscv.h
+@@ -17,7 +17,7 @@
+ #endif
+ 
+ #include <stdint.h>
+-#include "CH56xSFR.H"
++#include "CH56xSFR.h"
+ 
+ /* IO definitions */
+ #ifdef __cplusplus

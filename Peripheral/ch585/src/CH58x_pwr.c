@@ -2,7 +2,7 @@
  * File Name          : CH58x_pwr.c
  * Author             : WCH
  * Version            : V1.2
- * Date               : 2021/11/17
+ * Date               : 2026/10/16
  * Description        : source file(ch585/ch584)
  *********************************************************************************
  * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
@@ -15,9 +15,9 @@
 /*********************************************************************
  * @fn      PWR_DCDCCfg
  *
- * @brief   ÆôÓÃÄÚ²¿DC/DCµçÔ´£¬ÓÃÓÚ½ÚÔ¼ÏµÍ³¹¦ºÄ
+ * @brief   å¯ç”¨å†…éƒ¨DC/DCç”µæºï¼Œç”¨äºŽèŠ‚çº¦ç³»ç»ŸåŠŸè€—
  *
- * @param   s       - ÊÇ·ñ´ò¿ªDCDCµçÔ´
+ * @param   s       - æ˜¯å¦æ‰“å¼€DCDCç”µæº
  *
  * @return  none
  */
@@ -30,7 +30,7 @@ void PWR_DCDCCfg(FunctionalState s)
     {
         
         adj &= ~RB_DCDC_CHARGE;
-        plan &= ~(RB_PWR_DCDC_EN | RB_PWR_DCDC_PRE); // ÅÔÂ· DC/DC
+        plan &= ~(RB_PWR_DCDC_EN | RB_PWR_DCDC_PRE); // æ—è·¯ DC/DC
         sys_safe_access_enable();
         R16_AUX_POWER_ADJ = adj;
         R16_POWER_PLAN = plan;
@@ -60,9 +60,9 @@ void PWR_DCDCCfg(FunctionalState s)
 /*********************************************************************
  * @fn      PWR_UnitModCfg
  *
- * @brief   ¿É¿Øµ¥ÔªÄ£¿éµÄµçÔ´¿ØÖÆ
+ * @brief   å¯æŽ§å•å…ƒæ¨¡å—çš„ç”µæºæŽ§åˆ¶
  *
- * @param   s       - ÊÇ·ñ´ò¿ªµçÔ´
+ * @param   s       - æ˜¯å¦æ‰“å¼€ç”µæº
  * @param   unit    - please refer to unit of controllable power supply
  *
  * @return  none
@@ -71,11 +71,11 @@ void PWR_UnitModCfg(FunctionalState s, uint8_t unit)
 {
     uint8_t ck32k_cfg = R8_CK32K_CONFIG;
 
-    if(s == DISABLE) //¹Ø±Õ
+    if(s == DISABLE) //å…³é—­
     {
         ck32k_cfg &= ~(unit & 0x03);
     }
-    else //´ò¿ª
+    else //æ‰“å¼€
     {
         ck32k_cfg |= (unit & 0x03);
     }
@@ -88,9 +88,9 @@ void PWR_UnitModCfg(FunctionalState s, uint8_t unit)
 /*********************************************************************
  * @fn      PWR_SafeClkCfg
  *
- * @brief   °²È«·ÃÎÊÊ±ÖÓ¿ØÖÆÎ»
+ * @brief   å®‰å…¨è®¿é—®æ—¶é’ŸæŽ§åˆ¶ä½
  *
- * @param   s       - ÊÇ·ñ´ò¿ª¶ÔÓ¦ÍâÉèÊ±ÖÓ
+ * @param   s       - æ˜¯å¦æ‰“å¼€å¯¹åº”å¤–è®¾æ—¶é’Ÿ
  * @param   perph   - please refer to SAFE CLK control bit define
  *
  * @return  none
@@ -116,9 +116,9 @@ void PWR_SafeClkCfg(FunctionalState s, uint16_t perph)
 /*********************************************************************
  * @fn      PWR_PeriphClkCfg
  *
- * @brief   ÍâÉèÊ±ÖÓ¿ØÖÆÎ»£¬×¢Òâ£ºÈç¹ûÒª¹Ø±ÕÍâÉèÊ±ÖÓ£¬±ØÐëÒªÏÈ¹Ø±Õ¶ÔÓ¦ÍâÉèµÄÖÐ¶Ï
+ * @brief   å¤–è®¾æ—¶é’ŸæŽ§åˆ¶ä½ï¼Œæ³¨æ„ï¼šå¦‚æžœè¦å…³é—­å¤–è®¾æ—¶é’Ÿï¼Œå¿…é¡»è¦å…ˆå…³é—­å¯¹åº”å¤–è®¾çš„ä¸­æ–­
  *
- * @param   s       - ÊÇ·ñ´ò¿ª¶ÔÓ¦ÍâÉèÊ±ÖÓ
+ * @param   s       - æ˜¯å¦æ‰“å¼€å¯¹åº”å¤–è®¾æ—¶é’Ÿ
  * @param   perph   - please refer to Peripher CLK control bit define
  *
  * @return  none
@@ -144,21 +144,21 @@ void PWR_PeriphClkCfg(FunctionalState s, uint16_t perph)
 /*********************************************************************
  * @fn      PWR_PeriphWakeUpCfg
  *
- * @brief   Ë¯Ãß»½ÐÑÔ´ÅäÖÃ
+ * @brief   ç¡çœ å”¤é†’æºé…ç½®
  *
- * @param   s       - ÊÇ·ñ´ò¿ª´ËÍâÉèË¯Ãß»½ÐÑ¹¦ÄÜ
- * @param   perph   - ÐèÒªÉèÖÃµÄ»½ÐÑÔ´
- *                    RB_SLP_USB_WAKE   -  USBFS Îª»½ÐÑÔ´
- *                    RB_SLP_USB2_WAKE  -  USBHS Îª»½ÐÑÔ´
- *                    RB_SLP_RTC_WAKE   -  RTC Îª»½ÐÑÔ´
- *                    RB_SLP_GPIO_WAKE  -  GPIO Îª»½ÐÑÔ´
- *                    RB_SLP_BAT_WAKE   -  BAT Îª»½ÐÑÔ´
- *                    RB_GPIO_EDGE_WAKE -  GPIO²»ÂÛÉÏÑØ»¹ÊÇÏÂÑØ¶¼ÄÜ»½ÐÑ
- * @param   mode    - refer to WakeUP_ModeypeDef
+ * @param   s       - æ˜¯å¦æ‰“å¼€æ­¤å¤–è®¾ç¡çœ å”¤é†’åŠŸèƒ½
+ * @param   perph   - éœ€è¦è®¾ç½®çš„å”¤é†’æº
+ *                    RB_SLP_USB_WAKE   -  USBFS ä¸ºå”¤é†’æº
+ *                    RB_SLP_USB2_WAKE  -  USBHS ä¸ºå”¤é†’æº
+ *                    RB_SLP_RTC_WAKE   -  RTC ä¸ºå”¤é†’æº
+ *                    RB_SLP_GPIO_WAKE  -  GPIO ä¸ºå”¤é†’æº
+ *                    RB_SLP_BAT_WAKE   -  BAT ä¸ºå”¤é†’æº
+ *                    RB_GPIO_EDGE_WAKE -  GPIOä¸è®ºä¸Šæ²¿è¿˜æ˜¯ä¸‹æ²¿éƒ½èƒ½å”¤é†’
+ * @param   mode    - refer to WakeUP_ModeTypeDef
  *
  * @return  none
  */
-void PWR_PeriphWakeUpCfg(FunctionalState s, uint8_t perph, WakeUP_ModeypeDef mode)
+void PWR_PeriphWakeUpCfg(FunctionalState s, uint8_t perph, WakeUP_ModeTypeDef mode)
 {
     uint8_t m;
 
@@ -200,14 +200,14 @@ void PWR_PeriphWakeUpCfg(FunctionalState s, uint8_t perph, WakeUP_ModeypeDef mod
 /*********************************************************************
  * @fn      PowerMonitor
  *
- * @brief   µçÔ´¼à¿Ø
+ * @brief   ç”µæºç›‘æŽ§
  *
- * @param   s       - ÊÇ·ñ´ò¿ª´Ë¹¦ÄÜ
- * @param   vl      - refer to VolM_LevelypeDef
+ * @param   s       - æ˜¯å¦æ‰“å¼€æ­¤åŠŸèƒ½
+ * @param   vl      - refer to VolM_LevelTypeDef
  *
  * @return  none
  */
-void PowerMonitor(FunctionalState s, VolM_LevelypeDef vl)
+void PowerMonitor(FunctionalState s, VolM_LevelTypeDef vl)
 {
     uint8_t ctrl = R8_BAT_DET_CTRL;
     uint8_t cfg = R8_BAT_DET_CFG;
@@ -246,7 +246,7 @@ void PowerMonitor(FunctionalState s, VolM_LevelypeDef vl)
 /*********************************************************************
  * @fn      LowPower_Idle
  *
- * @brief   µÍ¹¦ºÄ-IdleÄ£Ê½
+ * @brief   ä½ŽåŠŸè€—-Idleæ¨¡å¼
  *
  * @param   none
  *
@@ -256,7 +256,7 @@ __HIGH_CODE
 void LowPower_Idle(void)
 {
     FLASH_ROM_SW_RESET();
-    R8_FLASH_CTRL = 0x04; //flash¹Ø±Õ
+    R8_FLASH_CTRL = 0x04; //flashå…³é—­
 
     PFIC->SCTLR &= ~(1 << 2); // sleep
     __WFI();
@@ -267,7 +267,7 @@ void LowPower_Idle(void)
 /*********************************************************************
  * @fn      LowPower_Halt
  *
- * @brief   µÍ¹¦ºÄ-HaltÄ£Ê½£¬´ËµÍ¹¦ºÄÇÐµ½HSI/5Ê±ÖÓÔËÐÐ£¬»½ÐÑºóÐèÒªÓÃ»§×Ô¼ºÖØÐÂÑ¡ÔñÏµÍ³Ê±ÖÓÔ´
+ * @brief   ä½ŽåŠŸè€—-Haltæ¨¡å¼ï¼Œæ­¤ä½ŽåŠŸè€—åˆ‡åˆ°HSI/5æ—¶é’Ÿè¿è¡Œï¼Œå”¤é†’åŽéœ€è¦ç”¨æˆ·è‡ªå·±é‡æ–°é€‰æ‹©ç³»ç»Ÿæ—¶é’Ÿæº
  *
  * @param   none
  *
@@ -285,15 +285,15 @@ void LowPower_Halt(void)
     flash_cfg = R8_FLASH_CFG;
     flash_sck = R8_FLASH_SCK;
     FLASH_ROM_SW_RESET();
-    R8_FLASH_CTRL = 0x04; //flash¹Ø±Õ
+    R8_FLASH_CTRL = 0x04; //flashå…³é—­
     x32Mpw = R8_XT32M_TUNE;
     if(!(R8_HFCK_PWR_CTRL&RB_CLK_XT32M_KEEP))
     {
-        x32Mpw = (x32Mpw & 0xfc) | 0x03; // 150%¶î¶¨µçÁ÷
+        x32Mpw = (x32Mpw & 0xfc) | 0x03; // 150%é¢å®šç”µæµ
     }
 
     sys_safe_access_enable();
-    R8_BAT_DET_CTRL = 0; // ¹Ø±ÕµçÑ¹¼à¿Ø
+    R8_BAT_DET_CTRL = 0; // å…³é—­ç”µåŽ‹ç›‘æŽ§
     sys_safe_access_disable();
     sys_safe_access_enable();
     R8_XT32M_TUNE = x32Mpw;
@@ -302,7 +302,7 @@ void LowPower_Halt(void)
 //    R8_PLL_CONFIG |= (1 << 5);
 //    sys_safe_access_disable();
 
-    if(R16_CLK_SYS_CFG & RB_OSC32M_SEL) //Ê¹ÓÃÍâ²¿32M
+    if(R16_CLK_SYS_CFG & RB_OSC32M_SEL) //ä½¿ç”¨å¤–éƒ¨32M
     {
         sys_safe_access_enable();
         R8_SLP_POWER_CTRL &= ~(RB_WAKE_DLY_MOD);
@@ -312,7 +312,7 @@ void LowPower_Halt(void)
         R16_CLK_SYS_CFG = CLK_SOURCE_HSE_4MHz;
         sys_safe_access_disable();
     }
-    else//Ê¹ÓÃÄÚ²¿16M
+    else//ä½¿ç”¨å†…éƒ¨16M
     {
       sys_safe_access_enable();
       R8_SLP_POWER_CTRL &= ~(RB_WAKE_DLY_MOD);
@@ -328,7 +328,7 @@ void LowPower_Halt(void)
     __nop();
     __nop();
 
-    if((!(clk_sys_cfg & RB_OSC32M_SEL)) && (clk_sys_cfg & 0x100)) //Ê¹ÓÃÄÚ²¿16M
+    if((!(clk_sys_cfg & RB_OSC32M_SEL)) && (clk_sys_cfg & 0x100)) //ä½¿ç”¨å†…éƒ¨16M
     {
       i = 40;
       do
@@ -350,13 +350,13 @@ void LowPower_Halt(void)
 
 /*******************************************************************************
 * Function Name  : LowPower_Sleep
-* Description    : µÍ¹¦ºÄ-SleepÄ£Ê½£¬×¢Òâ»½ÐÑºóµ½flashÎÈ¶¨»¹ÐèÒª300us
+* Description    : ä½ŽåŠŸè€—-Sleepæ¨¡å¼ï¼Œæ³¨æ„å”¤é†’åŽåˆ°flashç¨³å®šè¿˜éœ€è¦300us
 * Input          : rm:
-                    RB_PWR_RAM32K	-	32K retention SRAM ¹©µç
-                    RB_PWR_RAM96K	-	96K main SRAM ¹©µç
-                    RB_PWR_EXTEND	-	USB ºÍ BLE µ¥Ôª±£ÁôÇøÓò¹©µç
-                    RB_PWR_XROM   - FlashROM ¹©µç
-                   NULL	-	ÒÔÉÏµ¥Ôª¶¼¶Ïµç
+                    RB_PWR_RAM32K	-	32K retention SRAM ä¾›ç”µ
+                    RB_PWR_RAM96K	-	96K main SRAM ä¾›ç”µ
+                    RB_PWR_EXTEND	-	USB å’Œ BLE å•å…ƒä¿ç•™åŒºåŸŸä¾›ç”µ
+                    RB_PWR_XROM   - FlashROM ä¾›ç”µ
+                   NULL	-	ä»¥ä¸Šå•å…ƒéƒ½æ–­ç”µ
 * Return         : None
 *******************************************************************************/
 __HIGH_CODE
@@ -372,12 +372,12 @@ void LowPower_Sleep(uint16_t rm)
     clk_sys_cfg = R16_CLK_SYS_CFG;
     hfck_pwr_ctrl = R8_HFCK_PWR_CTRL;
     x32Mpw = R8_XT32M_TUNE;
-    x32Mpw = (x32Mpw & 0xfc) | 0x03; // 150%¶î¶¨µçÁ÷
+    x32Mpw = (x32Mpw & 0xfc) | 0x03; // 150%é¢å®šç”µæµ
     flash_cfg = R8_FLASH_CFG;
     flash_sck = R8_FLASH_SCK;
 
     sys_safe_access_enable();
-    R8_BAT_DET_CTRL = 0; // ¹Ø±ÕµçÑ¹¼à¿Ø
+    R8_BAT_DET_CTRL = 0; // å…³é—­ç”µåŽ‹ç›‘æŽ§
     sys_safe_access_disable();
     sys_safe_access_enable();
     R8_XT32M_TUNE = x32Mpw;
@@ -387,16 +387,16 @@ void LowPower_Sleep(uint16_t rm)
 
     power_plan = R16_POWER_PLAN & (RB_PWR_DCDC_EN | RB_PWR_DCDC_PRE);
     power_plan |= RB_PWR_PLAN_EN | RB_PWR_CORE | rm | (2<<11);
-    if(chip_info&0x800000)
+    if(!(chip_info&0x0F000000))
     {
-        power_plan &= ~RB_XT_PRE_EN;  //²»Ö§³ÖRB_XT_PRE_EN¹¦ÄÜ
+        power_plan &= ~RB_XT_PRE_EN;
     }
 
     sys_safe_access_enable();
     R16_POWER_PLAN = power_plan;
-    R8_HFCK_PWR_CTRL |= RB_CLK_RC16M_PON;   //Ë¯ÃßÐèÒª´ò¿ªÄÚ²¿HSI
+    R8_HFCK_PWR_CTRL |= RB_CLK_RC16M_PON;   //ç¡çœ éœ€è¦æ‰“å¼€å†…éƒ¨HSI
     sys_safe_access_disable();
-    if(R16_CLK_SYS_CFG & RB_OSC32M_SEL) //Ê¹ÓÃÍâ²¿32M
+    if(R16_CLK_SYS_CFG & RB_OSC32M_SEL) //ä½¿ç”¨å¤–éƒ¨32M
     {
         sys_safe_access_enable();
         R8_SLP_POWER_CTRL &= ~(RB_WAKE_DLY_MOD);
@@ -406,7 +406,7 @@ void LowPower_Sleep(uint16_t rm)
         R16_CLK_SYS_CFG = CLK_SOURCE_HSE_4MHz;
         sys_safe_access_disable();
     }
-    else//Ê¹ÓÃÄÚ²¿16M
+    else//ä½¿ç”¨å†…éƒ¨16M
     {
       sys_safe_access_enable();
       R8_SLP_POWER_CTRL &= ~(RB_WAKE_DLY_MOD);
@@ -423,11 +423,11 @@ void LowPower_Sleep(uint16_t rm)
 
     if(rm & RB_PWR_EXTEND)
     {
-        // ×¢Òâ£ºÈç¹ûÊ¹ÓÃÁË¸ßËÙUSB£¬ÇÒË¯ÃßÊ¹ÄÜRB_PWR_EXTEND£¬»½ÐÑºóÐèÒª½«ËùÓÐ¸ßËÙUSB¼Ä´æÆ÷¸´Î»
+        // æ³¨æ„ï¼šå¦‚æžœä½¿ç”¨äº†é«˜é€ŸUSBï¼Œä¸”ç¡çœ ä½¿èƒ½RB_PWR_EXTENDï¼Œå”¤é†’åŽéœ€è¦å°†æ‰€æœ‰é«˜é€ŸUSBå¯„å­˜å™¨å¤ä½
         R32_U2H_BC_CTRL = 0;
         (*((PUINT32V)0x4000C254)) = 0;
     }
-    if((!(clk_sys_cfg & RB_OSC32M_SEL)) && (clk_sys_cfg & 0x100)) //Ê¹ÓÃÄÚ²¿16M
+    if((!(clk_sys_cfg & RB_OSC32M_SEL)) && (clk_sys_cfg & 0x100)) //ä½¿ç”¨å†…éƒ¨16M
     {
       i = 40;
       do
@@ -443,23 +443,24 @@ void LowPower_Sleep(uint16_t rm)
     R8_HFCK_PWR_CTRL = hfck_pwr_ctrl;
     sys_safe_access_disable();
     sys_safe_access_enable();
+    R16_POWER_PLAN &= ~RB_XT_PRE_EN;
     R16_POWER_PLAN &= ~RB_PWR_PLAN_EN;
     sys_safe_access_disable();
 
-//    DelayUs(300); //Èç¹ûÍË³öº¯ÊýºóÔËÐÐflash´úÂë£¬ÔòÐèÒªÑÓÊ±300usºóÍË³ö
+//    DelayUs(300); //å¦‚æžœé€€å‡ºå‡½æ•°åŽè¿è¡Œflashä»£ç ï¼Œåˆ™éœ€è¦å»¶æ—¶300usåŽé€€å‡º
 }
 
 /*********************************************************************
  * @fn      LowPower_Shutdown
  *
- * @brief   µÍ¹¦ºÄ-ShutdownÄ£Ê½£¬´ËµÍ¹¦ºÄÇÐµ½HSI/5Ê±ÖÓÔËÐÐ£¬»½ÐÑºóÐèÒªÓÃ»§×Ô¼ºÖØÐÂÑ¡ÔñÏµÍ³Ê±ÖÓÔ´
- *          @note ×¢Òâµ÷ÓÃ´Ëº¯Êý£¬DCDC¹¦ÄÜÇ¿ÖÆ¹Ø±Õ£¬»½ÐÑºó¿ÉÒÔÊÖ¶¯ÔÙ´Î´ò¿ª
+ * @brief   ä½ŽåŠŸè€—-Shutdownæ¨¡å¼ï¼Œæ­¤ä½ŽåŠŸè€—åˆ‡åˆ°HSE/5æ—¶é’Ÿè¿è¡Œï¼Œå”¤é†’åŽéœ€è¦ç”¨æˆ·è‡ªå·±é‡æ–°é€‰æ‹©ç³»ç»Ÿæ—¶é’Ÿæº
+ *          @note æ³¨æ„è°ƒç”¨æ­¤å‡½æ•°ï¼ŒDCDCåŠŸèƒ½å¼ºåˆ¶å…³é—­ï¼Œå”¤é†’åŽå¯ä»¥æ‰‹åŠ¨å†æ¬¡æ‰“å¼€
  *
- * @param   rm      - ¹©µçÄ£¿éÑ¡Ôñ
- *                    RB_PWR_RAM32K   -   32K retention SRAM ¹©µç
- *                    RB_PWR_RAM96K   -   96K main SRAM ¹©µç
- *                    RB_PWR_EXTEND   -   USB ºÍ BLE µ¥Ôª±£ÁôÇøÓò¹©µç
- *                    NULL          -   ÒÔÉÏµ¥Ôª¶¼¶Ïµç
+ * @param   rm      - ä¾›ç”µæ¨¡å—é€‰æ‹©
+ *                    RB_PWR_RAM32K   -   32K retention SRAM ä¾›ç”µ
+ *                    RB_PWR_RAM96K   -   96K main SRAM ä¾›ç”µ
+ *                    RB_PWR_EXTEND   -   USB å’Œ BLE å•å…ƒä¿ç•™åŒºåŸŸä¾›ç”µ
+ *                    NULL          -   ä»¥ä¸Šå•å…ƒéƒ½æ–­ç”µ
  *
  * @return  none
  */
@@ -470,11 +471,11 @@ void LowPower_Shutdown(uint16_t rm)
 
     FLASH_ROM_SW_RESET();
     x32Kpw = R8_XT32K_TUNE;
-    x32Kpw = (x32Kpw & 0xfc) | 0x01; // LSEÇý¶¯µçÁ÷½µµÍµ½¶î¶¨µçÁ÷
+    x32Kpw = (x32Kpw & 0xfc) | 0x01; // LSEé©±åŠ¨ç”µæµé™ä½Žåˆ°é¢å®šç”µæµ
 
-    SetSysClock(CLK_SOURCE_HSI_PLL_13MHz);
+    SetSysClock(CLK_SOURCE_HSE_PLL_13MHz);
     sys_safe_access_enable();
-    R8_BAT_DET_CTRL = 0; // ¹Ø±ÕµçÑ¹¼à¿Ø
+    R8_BAT_DET_CTRL = 0; // å…³é—­ç”µåŽ‹ç›‘æŽ§
     sys_safe_access_disable();
     sys_safe_access_enable();
     R8_XT32K_TUNE = x32Kpw;
@@ -500,7 +501,7 @@ void LowPower_Shutdown(uint16_t rm)
 /*********************************************************************
  * @fn      LowPower_Halt_WFE
  *
- * @brief   Ê¹ÓÃWFE»½ÐÑµÄµÍ¹¦ºÄ-HaltÄ£Ê½£¬ÇÐ»»µ½ÄÚ²¿4M
+ * @brief   ä½¿ç”¨WFEå”¤é†’çš„ä½ŽåŠŸè€—-Haltæ¨¡å¼ï¼Œåˆ‡æ¢åˆ°å†…éƒ¨4M
  *
  * @param   none
  *
@@ -509,19 +510,18 @@ void LowPower_Shutdown(uint16_t rm)
 __HIGH_CODE
 void LowPower_Halt_WFE(void)
 {
-    uint32_t i;
     uint8_t x32Mpw;
 
     FLASH_ROM_SW_RESET();
-    R8_FLASH_CTRL = 0x04; //flash¹Ø±Õ
+    R8_FLASH_CTRL = 0x04; //flashå…³é—­
     x32Mpw = R8_XT32M_TUNE;
     if(!(R8_HFCK_PWR_CTRL&RB_CLK_XT32M_KEEP))
     {
-        x32Mpw = (x32Mpw & 0xfc) | 0x03; // 150%¶î¶¨µçÁ÷
+        x32Mpw = (x32Mpw & 0xfc) | 0x03; // 150%é¢å®šç”µæµ
     }
 
     sys_safe_access_enable();
-    R8_BAT_DET_CTRL = 0; // ¹Ø±ÕµçÑ¹¼à¿Ø
+    R8_BAT_DET_CTRL = 0; // å…³é—­ç”µåŽ‹ç›‘æŽ§
     sys_safe_access_disable();
     sys_safe_access_enable();
     R8_XT32M_TUNE = x32Mpw;
@@ -544,13 +544,13 @@ void LowPower_Halt_WFE(void)
 
 /*******************************************************************************
 * Function Name  : LowPower_Sleep_WFE
-* Description    : Ê¹ÓÃWFE»½ÐÑµÄµÍ¹¦ºÄ-SleepÄ£Ê½£¬ÇÐ»»µ½ÄÚ²¿4M
+* Description    : ä½¿ç”¨WFEå”¤é†’çš„ä½ŽåŠŸè€—-Sleepæ¨¡å¼ï¼Œåˆ‡æ¢åˆ°å†…éƒ¨4M
 * Input          : rm:
-                    RB_PWR_RAM32K   -   32K retention SRAM ¹©µç
-                    RB_PWR_RAM96K   -   96K main SRAM ¹©µç
-                    RB_PWR_EXTEND   -   USB ºÍ BLE µ¥Ôª±£ÁôÇøÓò¹©µç
-                    RB_PWR_XROM   - FlashROM ¹©µç
-                   NULL -   ÒÔÉÏµ¥Ôª¶¼¶Ïµç
+                    RB_PWR_RAM32K   -   32K retention SRAM ä¾›ç”µ
+                    RB_PWR_RAM96K   -   96K main SRAM ä¾›ç”µ
+                    RB_PWR_EXTEND   -   USB å’Œ BLE å•å…ƒä¿ç•™åŒºåŸŸä¾›ç”µ
+                    RB_PWR_XROM   - FlashROM ä¾›ç”µ
+                   NULL -   ä»¥ä¸Šå•å…ƒéƒ½æ–­ç”µ
 * Return         : None
 *******************************************************************************/
 __HIGH_CODE
@@ -559,17 +559,20 @@ void LowPower_Sleep_WFE(uint16_t rm)
     uint16_t power_plan;
 
     sys_safe_access_enable();
-    R8_BAT_DET_CTRL = 0; // ¹Ø±ÕµçÑ¹¼à¿Ø
+    R8_BAT_DET_CTRL = 0; // å…³é—­ç”µåŽ‹ç›‘æŽ§
     sys_safe_access_disable();
 
     PFIC->SCTLR |= (1 << 2); //deep sleep
     power_plan = R16_POWER_PLAN & (RB_PWR_DCDC_EN | RB_PWR_DCDC_PRE);
     power_plan |= RB_PWR_PLAN_EN | RB_PWR_CORE | rm | (2<<11);
-    power_plan &= ~0x4000;  //²»Ö§³ÖRB_XT_PRE_EN¹¦ÄÜ
+    if(!(chip_info&0x0F000000))
+    {
+        power_plan &= ~RB_XT_PRE_EN;
+    }
 
     sys_safe_access_enable();
     R16_POWER_PLAN = power_plan;
-    R8_HFCK_PWR_CTRL |= RB_CLK_RC16M_PON;   //Ë¯ÃßÐèÒª´ò¿ªÄÚ²¿HSI
+    R8_HFCK_PWR_CTRL |= RB_CLK_RC16M_PON;   //ç¡çœ éœ€è¦æ‰“å¼€å†…éƒ¨HSI
     sys_safe_access_disable();
 
     sys_safe_access_enable();
@@ -586,15 +589,16 @@ void LowPower_Sleep_WFE(uint16_t rm)
 
     if(rm & RB_PWR_EXTEND)
     {
-        // ×¢Òâ£ºÈç¹ûÊ¹ÓÃÁË¸ßËÙUSB£¬ÇÒË¯ÃßÊ¹ÄÜRB_PWR_EXTEND£¬»½ÐÑºóÐèÒª½«ËùÓÐ¸ßËÙUSB¼Ä´æÆ÷¸´Î»
+        // æ³¨æ„ï¼šå¦‚æžœä½¿ç”¨äº†é«˜é€ŸUSBï¼Œä¸”ç¡çœ ä½¿èƒ½RB_PWR_EXTENDï¼Œå”¤é†’åŽéœ€è¦å°†æ‰€æœ‰é«˜é€ŸUSBå¯„å­˜å™¨å¤ä½
         R32_U2H_BC_CTRL = 0;
         (*((PUINT32V)0x4000C254)) = 0;
     }
 
     sys_safe_access_enable();
     R16_POWER_PLAN &= ~RB_PWR_PLAN_EN;
+    R16_POWER_PLAN &= ~RB_XT_PRE_EN;
     sys_safe_access_disable();
 
-//    DelayUs(100); //Èç¹ûÍË³öº¯ÊýºóÔËÐÐflash´úÂë£¬ÔòÐèÒªÑÓÊ±100usºóÍË³ö
+//    DelayUs(100); //å¦‚æžœé€€å‡ºå‡½æ•°åŽè¿è¡Œflashä»£ç ï¼Œåˆ™éœ€è¦å»¶æ—¶100usåŽé€€å‡º
 }
 

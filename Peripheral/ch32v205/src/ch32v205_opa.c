@@ -374,7 +374,7 @@ void OPA_CMP_FILT_Cmd(CMP_Num_TypeDef CMP_NUM, FunctionalState NewState)
  *
  * @param   CMP_NUM - Select CMP
  *          FILT_Len - The length of digital filtering.
- *            This parameter must range from 0 to 0x1F¡£
+ *            This parameter must range from 0 to 0x1Fã€‚
  *
  * @return  none
  */

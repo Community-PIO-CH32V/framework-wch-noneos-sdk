@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:23 +0100
+Subject: [PATCH 2/4] conf.h: leave the project's interrupt header out
+
+WCH's ch32v00x_conf.h ends with #include "ch32v00x_it.h", a header that
+lives in each example project (User/) and only includes debug.h. In a
+library that header does not exist, and pulling in debug.h makes the
+optional debug code (board_build.use_builtin_debug_code) mandatory.
+
+diff --git a/Peripheral/ch32v00x/inc/ch32v00x_conf.h b/Peripheral/ch32v00x/inc/ch32v00x_conf.h
+index 1d4a287..0aa59aa 100644
+--- a/Peripheral/ch32v00x/inc/ch32v00x_conf.h
++++ b/Peripheral/ch32v00x/inc/ch32v00x_conf.h
+@@ -19,7 +19,6 @@
+ #include <ch32v00x_flash.h>
+ #include <ch32v00x_gpio.h>
+ #include <ch32v00x_i2c.h>
+-#include <ch32v00x_it.h>
+ #include <ch32v00x_iwdg.h>
+ #include <ch32v00x_misc.h>
+ #include <ch32v00x_pwr.h>

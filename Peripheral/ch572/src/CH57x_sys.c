@@ -15,9 +15,9 @@
 /*********************************************************************
  * @fn      SetSysClock
  *
- * @brief   ÅäÖÃÏµÍ³ÔËĞĞÊ±ÖÓ
+ * @brief   é…ç½®ç³»ç»Ÿè¿è¡Œæ—¶é’Ÿ
  *
- * @param   sc      - ÏµÍ³Ê±ÖÓÔ´Ñ¡Ôñ refer to SYS_CLKTypeDef
+ * @param   sc      - ç³»ç»Ÿæ—¶é’Ÿæºé€‰æ‹© refer to SYS_CLKTypeDef
  *
  * @return  none
  */
@@ -85,6 +85,7 @@ void SetSysClock(SYS_CLKTypeDef sc)
         sys_safe_access_enable();
         R8_SLP_POWER_CTRL |= 0x40;
         R8_CLK_SYS_CFG = sc;
+        R32_MISC_CTRL |= (5<<3)|(5<<6)|(3<<25);
         sys_safe_access_disable();
     }
 }
@@ -92,7 +93,7 @@ void SetSysClock(SYS_CLKTypeDef sc)
 /*********************************************************************
  * @fn      GetSysClock
  *
- * @brief   »ñÈ¡µ±Ç°ÏµÍ³Ê±ÖÓ
+ * @brief   è·å–å½“å‰ç³»ç»Ÿæ—¶é’Ÿ
  *
  * @param   none
  *
@@ -101,7 +102,7 @@ void SetSysClock(SYS_CLKTypeDef sc)
 uint32_t GetSysClock(void)
 {
     if((R8_CLK_SYS_CFG & RB_CLK_SYS_MOD) == RB_CLK_SYS_MOD)
-    { // 32K×öÖ÷Æµ
+    { // 32Kåšä¸»é¢‘
         return (Freq_LSI);
     }
     else if((R8_CLK_SYS_CFG & RB_CLK_SYS_MOD) == 0x40)
@@ -109,7 +110,7 @@ uint32_t GetSysClock(void)
         return (600000000 / ((R8_CLK_SYS_CFG & 0x1f)?(R8_CLK_SYS_CFG & 0x1f):32));
     }
     else
-    { // 32M½øĞĞ·ÖÆµ
+    { // 32Mè¿›è¡Œåˆ†é¢‘
         return (32000000 / ((R8_CLK_SYS_CFG & 0x1f)?(R8_CLK_SYS_CFG & 0x1f):32));
     }
 }
@@ -117,11 +118,11 @@ uint32_t GetSysClock(void)
 /*********************************************************************
  * @fn      SYS_GetInfoSta
  *
- * @brief   »ñÈ¡µ±Ç°ÏµÍ³ĞÅÏ¢×´Ì¬
+ * @brief   è·å–å½“å‰ç³»ç»Ÿä¿¡æ¯çŠ¶æ€
  *
  * @param   i       - refer to SYS_InfoStaTypeDef
  *
- * @return  ÊÇ·ñ¿ªÆô
+ * @return  æ˜¯å¦å¼€å¯
  */
 uint8_t SYS_GetInfoSta(SYS_InfoStaTypeDef i)
 {
@@ -131,14 +132,14 @@ uint8_t SYS_GetInfoSta(SYS_InfoStaTypeDef i)
     }
     else
     {
-        return (R8_GLOB_CFG_INFO & (1 << i));
+        return (R8_GLOB_CFG_INFO & i); 
     }
 }
 
 /*********************************************************************
  * @fn      SYS_ResetExecute
  *
- * @brief   Ö´ĞĞÏµÍ³Èí¼ş¸´Î»
+ * @brief   æ‰§è¡Œç³»ç»Ÿè½¯ä»¶å¤ä½
  *
  * @param   none
  *
@@ -156,9 +157,9 @@ void SYS_ResetExecute(void)
 /*********************************************************************
  * @fn      SYS_DisableAllIrq
  *
- * @brief   ¹Ø±ÕËùÓĞÖĞ¶Ï£¬²¢±£Áôµ±Ç°ÖĞ¶ÏÖµ
+ * @brief   å…³é—­æ‰€æœ‰ä¸­æ–­ï¼Œå¹¶ä¿ç•™å½“å‰ä¸­æ–­å€¼
  *
- * @param   pirqv   - µ±Ç°±£ÁôÖĞ¶ÏÖµ
+ * @param   pirqv   - å½“å‰ä¿ç•™ä¸­æ–­å€¼
  *
  * @return  none
  */
@@ -173,9 +174,9 @@ void SYS_DisableAllIrq(uint32_t *pirqv)
 /*********************************************************************
  * @fn      SYS_RecoverIrq
  *
- * @brief   »Ö¸´Ö®Ç°¹Ø±ÕµÄÖĞ¶ÏÖµ
+ * @brief   æ¢å¤ä¹‹å‰å…³é—­çš„ä¸­æ–­å€¼
  *
- * @param   irq_status  - µ±Ç°±£ÁôÖĞ¶ÏÖµ
+ * @param   irq_status  - å½“å‰ä¿ç•™ä¸­æ–­å€¼
  *
  * @return  none
  */
@@ -188,11 +189,11 @@ void SYS_RecoverIrq(uint32_t irq_status)
 /*********************************************************************
  * @fn      SYS_GetSysTickCnt
  *
- * @brief   »ñÈ¡µ±Ç°ÏµÍ³(SYSTICK)¼ÆÊıÖµ
+ * @brief   è·å–å½“å‰ç³»ç»Ÿ(SYSTICK)è®¡æ•°å€¼
  *
  * @param   none
  *
- * @return  µ±Ç°¼ÆÊıÖµ
+ * @return  å½“å‰è®¡æ•°å€¼
  */
 uint32_t SYS_GetSysTickCnt(void)
 {
@@ -202,9 +203,9 @@ uint32_t SYS_GetSysTickCnt(void)
 /*********************************************************************
  * @fn      WWDG_ITCfg
  *
- * @brief   ¿´ÃÅ¹·¶¨Ê±Æ÷Òç³öÖĞ¶ÏÊ¹ÄÜ
+ * @brief   çœ‹é—¨ç‹—å®šæ—¶å™¨æº¢å‡ºä¸­æ–­ä½¿èƒ½
  *
- * @param   s       - Òç³öÊÇ·ñÖĞ¶Ï
+ * @param   s       - æº¢å‡ºæ˜¯å¦ä¸­æ–­
  *
  * @return  none
  */
@@ -229,9 +230,9 @@ void WWDG_ITCfg(FunctionalState s)
 /*********************************************************************
  * @fn      WWDG_ResetCfg
  *
- * @brief   ¿´ÃÅ¹·¶¨Ê±Æ÷¸´Î»¹¦ÄÜ
+ * @brief   çœ‹é—¨ç‹—å®šæ—¶å™¨å¤ä½åŠŸèƒ½
  *
- * @param   s       - Òç³öÊÇ·ñ¸´Î»
+ * @param   s       - æº¢å‡ºæ˜¯å¦å¤ä½
  *
  * @return  none
  */
@@ -256,7 +257,7 @@ void WWDG_ResetCfg(FunctionalState s)
 /*********************************************************************
  * @fn      WWDG_ClearFlag
  *
- * @brief   Çå³ı¿´ÃÅ¹·ÖĞ¶Ï±êÖ¾£¬ÖØĞÂ¼ÓÔØ¼ÆÊıÖµÒ²¿ÉÇå³ı
+ * @brief   æ¸…é™¤çœ‹é—¨ç‹—ä¸­æ–­æ ‡å¿—ï¼Œé‡æ–°åŠ è½½è®¡æ•°å€¼ä¹Ÿå¯æ¸…é™¤
  *
  * @param   none
  *
@@ -272,7 +273,7 @@ void WWDG_ClearFlag(void)
 /*********************************************************************
  * @fn      HardFault_Handler
  *
- * @brief   Ó²¼ş´íÎóÖĞ¶Ï£¬½øÈëºóÖ´ĞĞ¸´Î»£¬¸´Î»ÀàĞÍÎªÉÏµç¸´Î»
+ * @brief   ç¡¬ä»¶é”™è¯¯ä¸­æ–­ï¼Œè¿›å…¥åæ‰§è¡Œå¤ä½ï¼Œå¤ä½ç±»å‹ä¸ºä¸Šç”µå¤ä½
  *
  * @param   none
  *
@@ -296,7 +297,7 @@ void HardFault_Handler(void)
 /*********************************************************************
  * @fn      NMI_Handler
  *
- * @brief   ²»¿ÉÆÁ±ÎÖĞ¶Ï£¬µçÑ¹¼à¿ØÉúĞ§Ê±½øÈë
+ * @brief   ä¸å¯å±è”½ä¸­æ–­ï¼Œç”µå‹ç›‘æ§ç”Ÿæ•ˆæ—¶è¿›å…¥
  *
  * @param   none
  *
@@ -313,15 +314,17 @@ void NMI_Handler(void)
 /*********************************************************************
  * @fn      mDelayuS
  *
- * @brief   uS ÑÓÊ±
+ * @brief   uS å»¶æ—¶
  *
- * @param   t       - Ê±¼ä²ÎÊı
+ * @param   t       - æ—¶é—´å‚æ•°
  *
  * @return  none
  */
 __HIGH_CODE
 void mDelayuS(uint16_t t)
 {
+    if(t == 0)   return;
+
     uint32_t i;
 #if(FREQ_SYS == 100000000)
     i = t * 25;
@@ -375,15 +378,17 @@ void mDelayuS(uint16_t t)
 /*********************************************************************
  * @fn      mDelaymS
  *
- * @brief   mS ÑÓÊ±
+ * @brief   mS å»¶æ—¶
  *
- * @param   t       - Ê±¼ä²ÎÊı
+ * @param   t       - æ—¶é—´å‚æ•°
  *
  * @return  none
  */
 __HIGH_CODE
 void mDelaymS(uint16_t t)
 {
+    if(t == 0)   return;
+
     do
     {
         mDelayuS(1000);
@@ -391,13 +396,24 @@ void mDelaymS(uint16_t t)
 }
 
 #ifdef DEBUG
+/*********************************************************************
+ * @fn      _write
+ *
+ * @brief   Write data to UART, used by printf for debug output
+ *
+ * @param   fd      - file descriptor, unused
+ * @param   buf     - data buffer to send
+ * @param   size    - data length
+ *
+ * @return  data length written
+ */
 int _write(int fd, char *buf, int size)
 {
     int i;
     for(i = 0; i < size; i++)
     {
-        while(R8_UART_TFC == UART_FIFO_SIZE);                  /* µÈ´ıÊı¾İ·¢ËÍ */
-            R8_UART_THR = *buf++; /* ·¢ËÍÊı¾İ */
+        while(R8_UART_TFC == UART_FIFO_SIZE);                  /* ç­‰å¾…æ•°æ®å‘é€ */
+            R8_UART_THR = *buf++; /* å‘é€æ•°æ® */
     }
     return size;
 }
@@ -437,3 +453,124 @@ void *__wrap_memcpy(void *dst, void *src, size_t size)
     __MCPY(dst, src, (void *)((uint32_t)src+size));
     return dst;
 }
+
+/*********************************************************************
+ * @fn      IWDG_KR_Set
+ *
+ * @brief   å¯åŠ¨çœ‹é—¨ç‹—/è§£é™¤è¯»ä¿æŠ¤/å–‚ç‹—/é‡è£…è½½è®¡æ•°å€¼
+ *
+ * @param   kr     - IWDG_PR
+ *
+ * @return  none
+ */
+void IWDG_KR_Set(IWDG_KR_Key kr)
+{
+    R32_IWDG_KR = kr;
+}
+
+/*********************************************************************
+ * @fn      IWDG_PR_Set
+ *
+ * @brief   é…ç½®é¢„åˆ†é¢‘ï¼Œå…³é—­å†™ä¿æŠ¤ä½ç”Ÿæ•ˆ
+ *
+ * @param   pr
+ *
+ * @return  none
+ */
+uint8_t IWDG_PR_Set(IWDG_32K_PR pr)
+{
+    if(IWDG_WR_Protect())   return 1;
+    else
+    {
+        R32_IWDG_CFG = (R32_IWDG_CFG & ~(0x7 << 12)) | ((uint32_t)pr << 12); 
+    }
+    return 0;
+}
+
+/*********************************************************************
+ * @fn      IWDG_RLR_Set
+ *
+ * @brief   é…ç½®è®¡æ•°å™¨é‡è£…è½½å€¼ï¼Œå…³é—­å†™ä¿æŠ¤ä½ç”Ÿæ•ˆ
+ *
+ * @param   rlr
+ *
+ * @return  none
+ */
+uint8_t IWDG_RLR_Set(uint16_t rlr)
+{
+    uint32_t cfg;
+
+    if(IWDG_WR_Protect())   return 1;
+    else
+    {
+        cfg = R32_IWDG_CFG;
+        cfg = (R32_IWDG_CFG & ~0xFFF) | (rlr & 0xFFF);
+        R32_IWDG_CFG = cfg;
+    }
+    return 0;
+}
+
+/*********************************************************************
+ * @fn      IWDG_FollowCoreStop
+ *
+ * @brief   ç‹¬ç«‹çœ‹é—¨ç‹—è®¡æ•°è·Ÿéšå†…æ ¸åœæ­¢ä½¿èƒ½ï¼Œä»…åœ¨è°ƒè¯•æ¨¡å¼ä¸‹ç”Ÿæ•ˆ
+ *
+ * @param   s       - æ˜¯å¦ä½¿èƒ½
+ *
+ * @return  none
+ */
+uint8_t IWDG_FollowCoreStop(FunctionalState s)
+{
+    if(IWDG_WR_Protect())   return 1;
+    else
+    {
+        if(s == DISABLE)
+        {
+            R32_IWDG_CFG &= ~(1<<29);
+        }
+        else
+        {
+            R32_IWDG_CFG |= (1<<29);
+        }
+    }
+    return 0;
+}
+
+/*********************************************************************
+ * @fn      IWDG_Enable
+ *
+ * @brief   ç‹¬ç«‹çœ‹é—¨ç‹—ä½¿èƒ½
+ *
+ * @param   pr     - é¢„åˆ†é¢‘
+ *          rlr    - è®¡æ•°å™¨é‡è£…è½½å€¼ï¼Œæœ€å¤§å€¼ä¸º0xFFF
+ *
+ * @return  none
+ */
+uint8_t IWDG_Enable(IWDG_32K_PR pr, uint16_t rlr)
+{
+    uint8_t state;
+
+    IWDG_KR_Set(KEY_UNPROTECT);
+    state = IWDG_PR_Set(pr);
+    if(state)  return 1;
+    state = IWDG_RLR_Set(rlr);
+    if(state)  return 1;
+
+    IWDG_KR_Set(KEY_START_IWDG);
+    return 0;
+}
+
+/*********************************************************************
+ * @fn      IWDG_Feed
+ *
+ * @brief   ç³»ç»Ÿå¿…é¡»å®šæœŸé‡è£…è½½çœ‹é—¨ç‹—è®¡æ•°å€¼ä»¥é˜²æ­¢å¤ä½
+ *
+ * @param   none
+ *
+ * @return  none
+ */
+void IWDG_Feed(void)
+{
+    IWDG_KR_Set(KEY_RELOADING_COUNT);
+}
+

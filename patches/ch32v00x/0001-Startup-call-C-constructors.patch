@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:22 +0100
+Subject: [PATCH 1/4] Startup: call C++ constructors
+
+With __PIO_CPP_SUPPORT__ (on by default, board_build.cpp_support) the
+startup code calls __libc_init_array so global C++ objects get
+constructed, and with __PIO_CPP_CALL_FINI__ also registers
+__libc_fini_array with atexit. CPP_Support/cpp_support.c provides weak
+_init/_fini for it. The CH32V003 has no RTOS support, so there are no
+RTOS hooks here.
+
+diff --git a/Startup/startup_ch32v00x.S b/Startup/startup_ch32v00x.S
+index 94a52c1..d83a7f5 100644
+--- a/Startup/startup_ch32v00x.S
++++ b/Startup/startup_ch32v00x.S
+@@ -172,6 +172,16 @@ handle_reset:
+     ori t0, t0, 3
+     csrw mtvec, t0
+   
++    #if defined(__PIO_CPP_SUPPORT__)
++    /* register fini (destructor array) call at exit if wanted (bloats up RAM+Flash) */
++    #if defined(__PIO_CPP_CALL_FINI__)
++    la a0,__libc_fini_array
++    call atexit
++    #endif
++    /* call into C++ constructors now */
++    call __libc_init_array
++    #endif
++
+     jal   SystemInit
+     la t0, main
+     csrw mepc, t0

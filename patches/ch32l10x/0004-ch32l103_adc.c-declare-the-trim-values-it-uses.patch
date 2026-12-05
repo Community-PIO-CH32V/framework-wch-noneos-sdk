@@ -1,0 +1,24 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:39 +0100
+Subject: [PATCH 4/6] ch32l103_adc.c: declare the trim values it uses
+
+ADC_Trim and TS_Val are defined in ch32l103_gpio.c but WCH declares them
+only in debug.h. Declared here, so the driver compiles with
+board_build.use_builtin_debug_code = no.
+
+diff --git a/Peripheral/ch32l10x/src/ch32l103_adc.c b/Peripheral/ch32l10x/src/ch32l103_adc.c
+index cda926b..5ea064b 100644
+--- a/Peripheral/ch32l10x/src/ch32l103_adc.c
++++ b/Peripheral/ch32l10x/src/ch32l103_adc.c
+@@ -12,6 +12,10 @@
+ #include "ch32l103_adc.h"
+ #include "ch32l103_rcc.h"
+ 
++/* from ch32l103_gpio.c */
++extern uint16_t ADC_Trim;
++extern uint32_t TS_Val;
++
+ /* CFG Keys */
+ #define CFG_KEY1                         ((uint32_t)0x45670123)
+ #define CFG_KEY2                         ((uint32_t)0xCDEF89AB)
