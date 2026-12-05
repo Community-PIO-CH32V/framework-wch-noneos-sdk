@@ -2328,15 +2328,15 @@
     },
     "ch32x3x5": {
       "package": "CH32X315EVT.ZIP",
-      "version": "V1.1",
+      "version": "V1.2",
       "page": "https://www.wch.cn/downloads/CH32X315EVT_ZIP.html",
       "page_en": "https://www.wch-ic.com/downloads/CH32X315EVT_ZIP.html",
       "source": {
         "kind": "openwch",
         "repo": "https://github.com/openwch/ch32x315",
-        "commit": "31fd9f3626040eef08b615b5836e8513c91d9dc7"
+        "commit": "9870dc52130e42f017ea33b63eb3119c13ed05eb"
       },
-      "tag": "wch/ch32x3x5/V1.1",
+      "tag": "wch/ch32x3x5/V1.2",
       "files": [
         {
           "path": "Core/ch32x3x5/core_riscv.c",
