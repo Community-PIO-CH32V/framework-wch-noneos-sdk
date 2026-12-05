@@ -3490,15 +3490,15 @@
     },
     "ch585": {
       "package": "CH585EVT.ZIP",
-      "version": "V1.6",
+      "version": "V1.9",
       "page": "https://www.wch.cn/downloads/CH585EVT_ZIP.html",
       "page_en": "https://www.wch-ic.com/downloads/CH585EVT_ZIP.html",
       "source": {
         "kind": "openwch",
         "repo": "https://github.com/openwch/ch585",
-        "commit": "3ce60157a22b8c2ad54f52bec009211d07fe0cfe"
+        "commit": "bd4cc37d2089bad2ca132a433755ecb0b0d1438e"
       },
-      "tag": "wch/ch585/V1.6",
+      "tag": "wch/ch585/V1.9",
       "files": [
         {
           "path": "Core/ch585/core_riscv.h",
@@ -3666,9 +3666,7 @@
         },
         {
           "path": "Startup/startup_ch585.S",
-          "from": "EVT/EXAM/SRC/Startup/startup_CH585.S",
-          "commit": "1e39272080dbc52c6e3dc2f84dcebd75e38aa873",
-          "note": "held back at v1.4"
+          "from": "EVT/EXAM/SRC/Startup/startup_CH585.S"
         }
       ]
     },
