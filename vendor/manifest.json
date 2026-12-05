@@ -1240,15 +1240,15 @@
     },
     "ch32x035": {
       "package": "CH32X035EVT.ZIP",
-      "version": "V1.9",
+      "version": "V2.2",
       "page": "https://www.wch.cn/downloads/CH32X035EVT_ZIP.html",
       "page_en": "https://www.wch-ic.com/downloads/CH32X035EVT_ZIP.html",
       "source": {
         "kind": "openwch",
         "repo": "https://github.com/openwch/ch32x035",
-        "commit": "844883adb3b82b6764d9eddb415e5f46695a2571"
+        "commit": "63c94c32dc28e7c90ec8c02a5f7144279edda0da"
       },
-      "tag": "wch/ch32x035/V1.9",
+      "tag": "wch/ch32x035/V2.2",
       "files": [
         {
           "path": "Core/ch32x035/core_riscv.c",
@@ -1424,9 +1424,7 @@
         },
         {
           "path": "Startup/startup_ch32x035.S",
-          "from": "EVT/EXAM/SRC/Startup/startup_ch32x035.S",
-          "commit": "2c9fe954cb2fac159487446243d2dff102cb1c7e",
-          "note": "held back at V1.6"
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32x035.S"
         },
         {
           "path": "System/ch32x035/system_ch32x035.c",

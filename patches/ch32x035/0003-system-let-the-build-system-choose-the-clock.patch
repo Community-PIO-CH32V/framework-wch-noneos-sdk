@@ -8,7 +8,7 @@ commented out so the platform can pass the clock as a define instead,
 chosen per board or with board_build.f_cpu and board_build.clock_source.
 
 diff --git a/System/ch32x035/system_ch32x035.c b/System/ch32x035/system_ch32x035.c
-index f6c364b..82d0c6e 100644
+index 221c812..cd55108 100644
 --- a/System/ch32x035/system_ch32x035.c
 +++ b/System/ch32x035/system_ch32x035.c
 @@ -20,7 +20,7 @@

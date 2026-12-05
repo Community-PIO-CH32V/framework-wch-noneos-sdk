@@ -24,7 +24,7 @@ _init/_fini for it.
 Without these defines the code is WCH's own.
 
 diff --git a/Startup/startup_ch32x035.S b/Startup/startup_ch32x035.S
-index 3883a4a..8970150 100644
+index 1808563..210dc6a 100644
 --- a/Startup/startup_ch32x035.S
 +++ b/Startup/startup_ch32x035.S
 @@ -208,19 +208,45 @@ handle_reset:
