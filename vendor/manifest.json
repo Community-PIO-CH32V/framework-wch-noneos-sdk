@@ -569,15 +569,15 @@
     },
     "ch32v20x": {
       "package": "CH32V20xEVT.ZIP",
-      "version": "V2.2",
+      "version": "V2.5",
       "page": "https://www.wch.cn/downloads/CH32V20xEVT_ZIP.html",
       "page_en": "https://www.wch-ic.com/downloads/CH32V20xEVT_ZIP.html",
       "source": {
         "kind": "openwch",
         "repo": "https://github.com/openwch/ch32v20x",
-        "commit": "961943f623cfceea8536398ff5de2a68779f43c6"
+        "commit": "284c2574e0381b3df424a47a7ad7c22eb6fbc296"
       },
-      "tag": "wch/ch32v20x/V2.2",
+      "tag": "wch/ch32v20x/V2.5",
       "files": [
         {
           "path": "Core/ch32v20x/core_riscv.c",
@@ -769,21 +769,15 @@
         },
         {
           "path": "Startup/startup_ch32v20x_D6.S",
-          "from": "EVT/EXAM/SRC/Startup/startup_ch32v20x_D6.S",
-          "commit": "9596a13c17504c6a03d1e405b7448b658b2ea031",
-          "note": "held back at V2.0"
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32v20x_D6.S"
         },
         {
           "path": "Startup/startup_ch32v20x_D8.S",
-          "from": "EVT/EXAM/SRC/Startup/startup_ch32v20x_D8.S",
-          "commit": "9596a13c17504c6a03d1e405b7448b658b2ea031",
-          "note": "held back at V2.0"
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32v20x_D8.S"
         },
         {
           "path": "Startup/startup_ch32v20x_D8W.S",
-          "from": "EVT/EXAM/SRC/Startup/startup_ch32v20x_D8W.S",
-          "commit": "9596a13c17504c6a03d1e405b7448b658b2ea031",
-          "note": "held back at V2.0"
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32v20x_D8W.S"
         },
         {
           "path": "System/ch32v20x/system_ch32v20x.c",
