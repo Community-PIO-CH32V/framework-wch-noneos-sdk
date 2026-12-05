@@ -1664,15 +1664,15 @@
     },
     "ch32h417": {
       "package": "CH32H417EVT.ZIP",
-      "version": "V1.4",
+      "version": "V1.8",
       "page": "https://www.wch.cn/downloads/CH32H417EVT_ZIP.html",
       "page_en": "https://www.wch-ic.com/downloads/CH32H417EVT_ZIP.html",
       "source": {
         "kind": "openwch",
         "repo": "https://github.com/openwch/ch32h417",
-        "commit": "3924a05c513a36a57cfa20eecbb0913fc62532b7"
+        "commit": "44155a4b4dfda9e85cfd0b6b8dcddf95dd1c99b2"
       },
-      "tag": "wch/ch32h417/V1.4",
+      "tag": "wch/ch32h417/V1.8",
       "files": [
         {
           "path": "Core/ch32h417/core_riscv.c",

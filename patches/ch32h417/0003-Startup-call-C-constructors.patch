@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Community-PIO-CH32V <noreply@github.com>
 Date: Sat, 5 Dec 2026 01:29:21 +0100
-Subject: [PATCH] Startup: call C++ constructors
+Subject: [PATCH 3/5] Startup: call C++ constructors
 
 Global C++ objects were never constructed on this chip: the startup code
 went straight to main() and left them zero-initialised. Most other

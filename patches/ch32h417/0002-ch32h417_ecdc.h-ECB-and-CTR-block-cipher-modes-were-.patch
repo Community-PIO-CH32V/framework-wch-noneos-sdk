@@ -1,14 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Community-PIO-CH32V <noreply@github.com>
 Date: Sat, 5 Dec 2026 00:54:43 +0100
-Subject: [PATCH 3/3] ch32h417_ecdc.h: ECB and CTR block cipher modes were
+Subject: [PATCH 2/5] ch32h417_ecdc.h: ECB and CTR block cipher modes were
  swapped
 
 WCH's enum gave ECB and CTR each other's register value, so asking the
 ECDC for one block cipher mode ran the other.
 
 diff --git a/Peripheral/ch32h417/inc/ch32h417_ecdc.h b/Peripheral/ch32h417/inc/ch32h417_ecdc.h
-index 6b7d015..b84479d 100644
+index 0ad4bc1..026c4e9 100644
 --- a/Peripheral/ch32h417/inc/ch32h417_ecdc.h
 +++ b/Peripheral/ch32h417/inc/ch32h417_ecdc.h
 @@ -30,8 +30,8 @@ typedef enum
