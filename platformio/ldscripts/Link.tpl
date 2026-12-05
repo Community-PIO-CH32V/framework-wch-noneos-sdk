@@ -1,16 +1,17 @@
 /*
  * Linker script template for every single-core series (all but CH32H41x).
  *
- * Filled in by the platform (builder/frameworks/noneos_sdk.py): the MEMORY
- * regions, from the board's "upload" section (flash, RAM, RAMX) with
- * reservations subtracted; the stack size; and the "@if <expr>" / "@else" /
- * "@endif" lines, decided per series from the
- * switches below. They reproduce WCH's own linker scripts for each family:
+ * A bottle SimpleTemplate (bottle ships with PlatformIO), rendered by the
+ * platform (builder/frameworks/noneos_sdk.py). Lines starting with % are
+ * template code, a name in double braces inserts its value. It gets the
+ * MEMORY regions, from the board's "upload" section (flash, RAM, RAMX) with
+ * reservations subtracted; the stack size; and the switches below, set per
+ * series. They reproduce WCH's own linker scripts for each family:
  *
  *   stack_sized          .stack of __stack_size at the end of RAM (else:
  *                        only _eusrstack at the end of RAM, CH57x/CH572)
  *   heap_end             _heap_end at the start of the stack
- *   freertos_symbol      "plain" or "provide": __freertos_irq_stack_top
+ *   freertos_irq_stack   __freertos_irq_stack_top at the top of the stack
  *   vector_section       vector table in its own flash section (CH32, CH56x)
  *   highcode_init        .highcode_init: vector table + code copied to RAM
  *   highcode_init_lma    only the _highcode_init_lma marker (CH572)
@@ -30,15 +31,17 @@
  */
 ENTRY( _start )
 
-@if stack_sized
-__stack_size = #stack_size;
+% if stack_sized:
+__stack_size = {{stack_size}};
 
 PROVIDE( _stack_size = __stack_size );
-@endif
+% end
 
 MEMORY
 {
-#memory
+% for name, attrs, origin, length in regions:
+	{{name}} ({{attrs}}) : ORIGIN = {{origin}}, LENGTH = {{length}}
+% end
 }
 
 SECTIONS
@@ -52,23 +55,23 @@ SECTIONS
 		_einit = .;
 	} >FLASH AT>FLASH
 
-@if vector_section
+% if vector_section:
 	.vector :
 	{
 		*(.vector);
 		. = ALIGN(64);
 	} >FLASH AT>FLASH
-@endif
+% end
 
-@if highcode_init or highcode_init_lma
+% if highcode_init or highcode_init_lma:
 	.highcode_initlalign :
 	{
 		. = ALIGN(4);
 		PROVIDE(_highcode_init_lma = .);
 	} >FLASH AT>FLASH
-@endif
+% end
 
-@if highcode_init
+% if highcode_init:
 	.highcode_init :
 	{
 		PROVIDE(_highcode_init_vma_start = .);
@@ -80,9 +83,9 @@ SECTIONS
 		. = ALIGN(4);
 		PROVIDE(_highcode_init_vma_end = .);
 	} >RAM AT>FLASH
-@endif
+% end
 
-@if highcode
+% if highcode:
 	.highcodelalign :
 	{
 		. = ALIGN(4);
@@ -93,49 +96,49 @@ SECTIONS
 	{
 		. = ALIGN(4);
 		PROVIDE(_highcode_vma_start = .);
-@if vector_in_highcode
+% if vector_in_highcode:
 		*(.vector);
 		KEEP(*(SORT_NONE(.vector_handler)))
-@endif
-@if vector_in_highcode_1k
+% end
+% if vector_in_highcode_1k:
 		. = ALIGN(1024);
 		*(.vector);
-@endif
-@if wch_user_vectors
+% end
+% if wch_user_vectors:
 		. = ALIGN(4);
 		KEEP(*(wch_user_vectors))
 		. = ALIGN(4);
-@endif
+% end
 		*(.highcode);
 		*(.highcode.*);
-@if highcode_lp
+% if highcode_lp:
 		*(.highcode_lp);
 		*(.highcode_lp.*);
-@endif
+% end
 		. = ALIGN(4);
 		PROVIDE(_highcode_vma_end = .);
 	} >RAM AT>FLASH
-@endif
+% end
 
 	.text :
 	{
 		. = ALIGN(4);
-@if text_handle_reset
+% if text_handle_reset:
 		KEEP(*(SORT_NONE(.handle_reset)))
-@endif
+% end
 		*(.text)
 		*(.text.*)
 		*(.rodata)
 		*(.rodata*)
-@if text_sdata2
+% if text_sdata2:
 		*(.sdata2.*)
-@endif
-@if text_sdata2 or text_glue
+% end
+% if text_sdata2 or text_glue:
 		*(.glue_7)
 		*(.glue_7t)
-@endif
+% end
 		*(.gnu.linkonce.t.*)
-@if rt_symtab
+% if rt_symtab:
 		/* RT-Thread's tables; empty and free for other frameworks. */
 		. = ALIGN(4);
 		__fsymtab_start = .;
@@ -153,7 +156,7 @@ SECTIONS
 		__rtmsymtab_start = .;
 		KEEP(*(RTMSymTab))
 		__rtmsymtab_end = .;
-@endif
+% end
 		. = ALIGN(4);
 	} >FLASH AT>FLASH
 
@@ -208,19 +211,19 @@ SECTIONS
 		KEEP (*(.dtors))
 	} >FLASH AT>FLASH
 
-@if dalign
+% if dalign:
 	.dalign :
 	{
 		. = ALIGN(4);
 		PROVIDE(_data_vma = .);
 	} >RAM AT>FLASH
-@endif
-@if dalign_highcode
+% end
+% if dalign_highcode:
 	.dalign :
 	{
 		. = ORIGIN(RAM) + MAX(0x800, SIZEOF(.highcode));
 	} >RAM AT>FLASH
-@endif
+% end
 
 	.dlalign :
 	{
@@ -230,19 +233,19 @@ SECTIONS
 
 	.data :
 	{
-@if not dalign
+% if not dalign:
 		. = ALIGN(4);
 		PROVIDE(_data_vma = .);
-@endif
+% end
 		*(.gnu.linkonce.r.*)
 		*(.data .data.*)
 		*(.gnu.linkonce.d.*)
 		. = ALIGN(8);
 		PROVIDE( __global_pointer$ = . + 0x800 );
 		*(.sdata .sdata.*)
-@if not text_sdata2
+% if not text_sdata2:
 		*(.sdata2.*)
-@endif
+% end
 		*(.gnu.linkonce.s.*)
 		. = ALIGN(8);
 		*(.srodata.cst16)
@@ -270,7 +273,7 @@ SECTIONS
 	PROVIDE( _end = _ebss);
 	PROVIDE( end = . );
 
-@if dmadata
+% if dmadata:
 	.DMADATA :
 	{
 		. = ALIGN(16);
@@ -280,31 +283,27 @@ SECTIONS
 		. = ALIGN(16);
 		PROVIDE( _dmadata_end = .);
 	} >RAMX AT>FLASH
-@endif
+% end
 
-@if stack_sized
+% if stack_sized:
 	.stack ORIGIN(RAM) + LENGTH(RAM) - __stack_size :
 	{
-@if heap_end
+% if heap_end:
 		PROVIDE( _heap_end = . );
-@endif
+% end
 		. = ALIGN(4);
 		PROVIDE(_susrstack = . );
 		. = . + __stack_size;
 		PROVIDE( _eusrstack = .);
-@if freertos_symbol == "plain"
-		/* unused unless FreeRTOS is built */
-		__freertos_irq_stack_top = .;
-@endif
-@if freertos_symbol == "provide"
+% if freertos_irq_stack:
 		PROVIDE( __freertos_irq_stack_top = .);
-@endif
+% end
 	} >RAM
-@else
+% else:
 	.stack ORIGIN(RAM) + LENGTH(RAM) :
 	{
 		. = ALIGN(4);
 		PROVIDE(_eusrstack = . );
 	} >RAM
-@endif
+% end
 }

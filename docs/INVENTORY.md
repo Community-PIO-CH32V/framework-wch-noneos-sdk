@@ -214,13 +214,16 @@ reason; `docs/MAINTAINING.md` explains the tags, the manifest and the tool.
 
 ## Linker scripts (`platformio/ldscripts`)
 
-Every series except the CH32H41x uses `Link.tpl`. The platform fills in the
-memory from the board's `upload` section and resolves the template's `@if`
-switches per series (`LD_LAYOUTS` in the platform's
-`builder/frameworks/noneos_sdk.py`). Each layout reproduces WCH's own linker
+Every series except the CH32H41x uses `Link.tpl`, a bottle `SimpleTemplate`
+(bottle is a PlatformIO dependency). The platform renders it with the memory
+from the board's `upload` section and the switches of each series
+(`LD_LAYOUTS` in the platform's `builder/frameworks/noneos_sdk.py`). Each layout reproduces WCH's own linker
 script for that family; rendered with the old sizes, each is identical to the
-fixed script it replaced. The CH32V4x7 layout adds the RTOS symbols its
-FreeRTOS and RT-Thread ports need.
+fixed script it replaced, except that `__freertos_irq_stack_top` is always a
+`PROVIDE` (the CH32 scripts assigned it outright; nothing defines it, so the
+value is the same, and it only enters the ELF when FreeRTOS references it).
+The CH32V4x7 layout adds the RTOS symbols its FreeRTOS and RT-Thread ports
+need.
 
 Board keys (`upload`), one pair per real memory:
 
