@@ -11,7 +11,10 @@
 *******************************************************************************/
 #include "ch32v10x_pwr.h"
 #include "ch32v10x_rcc.h"
-#include "debug.h"
+/* From debug.c. Declared here so this driver also builds without the debug
+   code (board_build.use_builtin_debug_code = no). */
+void Delay_Init(void);
+void Delay_Us(uint32_t n);
 
 /* PWR registers bit mask */
 /* CTLR register bit mask */
