@@ -100,13 +100,15 @@ RTOS builders):
 * RT-Thread: `mepc` = `entry`, which calls `main` later.
 
 Files: ch32v10x, ch32v20x (D6, D8, D8W), ch32v30x (D8, D8C), ch32x035,
-ch32l103, ch32v4x7, ch32x3x5, ch585, ch58x (FreeRTOS and RT-Thread only).
+ch32l103, ch32v4x7, ch32x3x5, ch643, ch585, ch58x (FreeRTOS and RT-Thread only).
 Commits: `58c9191`, `4194309`, `afed32f`, `339cfc7`, `307882b`, `4ca1874`,
 `6772fdb`, `25bd981` (`csrs` → `csrw mstatus` on D8/D8W), `70b3822`,
 `06b3e57`, `eff5c89`, `55b8ddf`.
 
-FreeRTOS and RT-Thread bring their **own** startup files for CH58x, CH585 and
-CH59x (in their packages), so those chips have two copies to keep in step.
+FreeRTOS, RT-Thread and LiteOS bring WCH's **own** RTOS startup files for
+CH58x, CH585 and CH59x (in their packages), and the platform does not build
+the SDK's startup file for them. LiteOS on these chips needs WCH's file: it
+holds the interrupt dispatcher (`unified_interrupt_entry`).
 
 ### 2. C++ constructors
 
