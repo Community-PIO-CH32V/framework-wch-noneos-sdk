@@ -2522,15 +2522,15 @@
     },
     "ch641": {
       "package": "CH641EVT.ZIP",
-      "version": "V1.4",
+      "version": "V1.5",
       "page": "https://www.wch.cn/downloads/CH641EVT_ZIP.html",
       "page_en": "https://www.wch-ic.com/downloads/CH641EVT_ZIP.html",
       "source": {
         "kind": "openwch",
         "repo": "https://github.com/openwch/ch641",
-        "commit": "fcec5d1e9daac1c32f826ad3ca0de50483834d41"
+        "commit": "629360201190305cab51798219c8c3403b0569fc"
       },
-      "tag": "wch/ch641/V1.4",
+      "tag": "wch/ch641/V1.5",
       "files": [
         {
           "path": "Core/ch641/core_riscv.c",

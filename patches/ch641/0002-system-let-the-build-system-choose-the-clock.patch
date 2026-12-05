@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Community-PIO-CH32V <noreply@github.com>
 Date: Sat, 5 Dec 2026 00:54:50 +0100
-Subject: [PATCH 2/2] system: let the build system choose the clock
+Subject: [PATCH 2/3] system: let the build system choose the clock
 
 WCH's system_*.c enables one SYSCLK_* define as its default clock. It is
 commented out so the platform can pass the clock as a define instead,
