@@ -86,8 +86,9 @@ With `__PIO_CPP_SUPPORT__` (on by default) the startup file calls
 `__libc_fini_array` with `atexit`. `CPP_Support/cpp_support.c` provides weak
 `_init`/`_fini`. Commits: `6932c4d`, `9071e03` (CH58x), `366d3e9` (V4x7, X3x5).
 
-**Missing (bug):** h417 v3f and v5f, v00Xx, ch56x, ch572, ch57x, ch59x, ch641,
-ch643. Global C++ objects are never constructed on these chips.
+It was missing on h417 (v3f and v5f), v00Xx, ch56x, ch572, ch57x, ch59x, ch641
+and ch643, where global C++ objects were never constructed. Added there too
+(patches "Startup: call C++ constructors"), so every series now does it.
 
 ### 3. `*_conf.h`: no unconditional `*_it.h`
 
@@ -103,8 +104,9 @@ Other `conf.h` changes:
 * ch32v30x: also includes `ch32v30x_eth.h` (`887cd3e`).
 * ch32x035: leaves out `ch32x035_usbpd.h` under LiteOS, which does not compile with it (`82b481e`).
 * ch32v205: declares `extern TS_Val`, `extern CHIPID` (see 4).
-* ch32h417: includes `debug.h` in place of `ch32h417_it.h` (which only included
-  `debug.h`), so the debug code is still required on H417.
+* ch32h417: leaves `ch32h417_it.h` out without a replacement (no RTOS port
+  exists for it). Our first version included `debug.h` instead, which made the
+  debug code mandatory on H417.
 
 ### 4. Keeping `debug.c`/`debug.h` optional
 
@@ -115,10 +117,16 @@ entirely, but several drivers reach into it:
   declared in WCH's `debug.h` but used by ADC, OPA and DBGMCU. Declared in the
   drivers instead (`d059552`, `3abaa29`, `f17f8ef`).
 * ch32v205: same globals, declared in `conf.h`.
-* `*_pwr.c` calls `Delay_Us` from `debug.c`. ch32x035 declares the prototypes
-  locally (`ce988d6`); ch32v10x (`72cdef9`) and ch643 include `debug.h`,
-  which still fails without the debug code.
-* LiteOS on V4x7 and X3x5 includes `debug.h` directly (in the RTOS package).
+* `*_pwr.c` calls `Delay_Init`/`Delay_Us` from `debug.c`; ch32v10x's USB host
+  driver calls `Delay_Ms`/`Delay_Us`, and WCH's ch32v10x USB drivers include
+  `debug.h`. All of them declare the functions locally instead (ch32x035 since
+  `ce988d6`, ch32v10x and ch643 since this overhaul; before, they included
+  `debug.h` and still failed).
+* ch32h417's ECDC and SERDES drivers used `NULL` that only `debug.h`'s
+  `stdio.h` provided; they include `stddef.h` now.
+* Verified: every CH32 series builds with `use_builtin_debug_code = no`.
+* Still open: LiteOS on V4x7 and X3x5 includes `debug.h` directly (in the RTOS
+  package, not here).
 
 ### 5. Clock default moved to the build system
 
@@ -139,13 +147,15 @@ import commits of V205, V4x7, X3x5 and H417). The exception is H417 V5F, whose
 | ch57x | `CH57x_usbhostBase.c` | `int8_t *` casts that do not match the function | `454dde4` |
 | ch56x | `core_riscv.h` | `#include "CH56xSFR.H"` fails on case-sensitive file systems | `a0fa948` |
 | ch32v10x | `ch32v10x_misc.h` | `extern "C" {` never closed | `79997bd`, `88e3192` |
-| ch32l10x | `ch32l103_usb.h` | `extern "C" {` opened twice | `621a743` |
+| ch32h417 | `ch32h417_ecdc.c`, `ch32h417_serdes.c` | use `NULL` without including `stddef.h` | this overhaul |
+| ch32l10x | `ch32l103_usb.h` | `extern "C" {` opened twice; fixed by WCH since, no patch any more | `621a743` |
 
 ### 7. Unrecorded or accidental differences
 
-* ch32v30x `ch32v30x.h`: fallback variant `CH32V30x_D8` instead of WCH's
-  `CH32V30x_D8C`; ch32v00Xx `ch32v00X.h`: `CH32V002` instead of `CH32V006`.
-  Harmless (inside WCH's `#if !defined(...)`, boards always pass the variant).
+* ch32v30x `ch32v30x.h` had fallback variant `CH32V30x_D8` instead of WCH's
+  `CH32V30x_D8C`, ch32v00Xx `ch32v00X.h` `CH32V002` instead of `CH32V006`
+  (harmless: inside WCH's `#if !defined(...)`, boards always pass the variant).
+  Both back to WCH's.
 * ch32v20x `ch32v20x.h`: comment only.
 * ch59x startup: comments converted from GBK to UTF-8. All files are now
   UTF-8 with LF line endings (WCH ships GBK and CRLF); that is done on import,
@@ -165,7 +175,7 @@ release it really is, so its patch shows only our change:
 | ch32x035 | V1.9 | V1.6 |
 | ch56x | 2024-02-01 | 2022-03-18 (identical, no patch) |
 | ch58x | v2.1 | v1.2 (2022); magic word `0xF5F9BDA9` vs `0xF3F9BDA9` today |
-| ch59x | v1.4 | before v1.2: `csrs mstatus` where v1.2 and later have `csrw` |
+| ch59x | v1.4 | v1.2 (identical since). Our copy was from before v1.2, with `csrs mstatus`; now WCH's `csrw` |
 | ch585 | v1.6 | v1.4 |
 
 ## Where the patches are now

@@ -17,10 +17,10 @@ extern "C" {
 #endif
 
 #if !defined(CH32V002) && !defined(CH32V004) && !defined(CH32V005) && !defined(CH32V006)&& !defined(CH32V007_M007)
-#define CH32V002             /* CH32V002*/
+//#define CH32V002             /* CH32V002*/
 //#define CH32V004             /* CH32V004 */
 //#define CH32V005             /* CH32V005 */
-//#define CH32V006             /* CH32V006 */
+#define CH32V006             /* CH32V006 */
 //#define CH32V007_M007        /* CH32V007 - CH32M007*/
 #endif
 
