@@ -15,7 +15,7 @@ provides weak _init/_fini for it. Without __PIO_CPP_SUPPORT__ the code
 is WCH's own.
 
 diff --git a/Startup/startup_ch59x.S b/Startup/startup_ch59x.S
-index 2a87fb1..fda29f4 100644
+index dce8bd5..6307289 100644
 --- a/Startup/startup_ch59x.S
 +++ b/Startup/startup_ch59x.S
 @@ -179,6 +179,16 @@ handle_reset:
