@@ -2680,15 +2680,15 @@
     },
     "ch643": {
       "package": "CH643EVT.ZIP",
-      "version": "V1.9",
+      "version": "V2.2",
       "page": "https://www.wch.cn/downloads/CH643EVT_ZIP.html",
       "page_en": "https://www.wch-ic.com/downloads/CH643EVT_ZIP.html",
       "source": {
         "kind": "openwch",
         "repo": "https://github.com/openwch/ch643",
-        "commit": "4abba066acd8dd7fc83efe3d8a6cc328acdae2e2"
+        "commit": "6460fedceaeda43ad9472279253530bad69af8e6"
       },
-      "tag": "wch/ch643/V1.9",
+      "tag": "wch/ch643/V2.2",
       "files": [
         {
           "path": "Core/ch643/core_riscv.c",
