@@ -42,6 +42,35 @@ State of `main` at `4fcf972` (2026-10-12), surveyed 2026-12-05.
 | ch585 | CH585EVT.ZIP | **v1.6** | openwch/ch585 `3ce6015` | 41/42 | 1.9 (2026-11-17) |
 | ch59x | CH592EVT.ZIP | **v1.4** | openwch/ch592 `e843f18` | 41/42 | 1.9 (2026-10-17) |
 
+### Updates since the survey
+
+All series with history in WCH's GitHub mirror were moved to its latest
+release with `tools/wch_sdk.py update` (`vendor/manifest.json` has the commits):
+
+| Series | Was | Now | Notes |
+|---|---|---|---|
+| ch32v00x | V2.1 | V2.2 | |
+| ch32v00Xx | V1.4 | V1.6 | |
+| ch32v10x | V2.7 | V2.8 | WCH closed `extern "C"` in `ch32v10x_misc.h`; our patch dropped |
+| ch32v20x | V2.2 | V2.5 | comment-only patch dropped |
+| ch32v30x | V2.8 | V3.2 | WCH closed the `RB_DVP_*` macros; our patch dropped |
+| ch32x035 | V1.9 | V2.2 | |
+| ch32l10x | V1.9 | V2.1 | |
+| ch32h417 | V1.4 | V1.8 | |
+| ch32v4x7 | V1.2 | V1.5 | |
+| ch32x3x5 | V1.1 | V1.2 | |
+| ch641 | V1.4 | V1.5 | |
+| ch643 | V1.9 | V2.2 | |
+| ch572 | v1.3 | v1.5 | WCH replaced `libISP572.a`/`ISP572.h` with source (`CH57x_flash.c`); the platform links an ISP library only if present |
+| ch58x | v2.1 | v2.4 | startup moved from v1.2 to v2.4 (WCH added flash setup to it); our hooks re-applied |
+| ch585 | v1.6 | v1.9 | startup moved from v1.4 |
+| ch59x | v1.4 | v1.9 | startup moved from v1.2 |
+
+No file is held back at an older release any more. Not updated: ch56x
+(the GitHub mirror has nothing newer; WCH's site has 2.0), ch57x and
+ch32v205 (no history; newer releases only on WCH's site and in MounRiver).
+The GitHub mirror is sometimes behind the download page (e.g. CH32V20x 2.52).
+
 Download pages: `https://www.wch.cn/downloads/<NAME>_ZIP.html` and
 `https://www.wch-ic.com/downloads/<NAME>_ZIP.html`, with `<NAME>` from the
 "Upstream package" column (e.g. `CH32V003EVT_ZIP.html`).
@@ -142,11 +171,11 @@ import commits of V205, V4x7, X3x5 and H417). The exception is H417 V5F, whose
 | ch32h417 | `ch32h417_ecdc.h` | ECB/CTR enum values were swapped | `5e8ed2b` |
 | ch32h417 | `system_ch32h417.c` (V3F) | `#elif defined SYSCLK_480_…` typo for `SYSCLK_480M_…`, so the 480 MHz setting could never be chosen | `50a7766` (import) |
 | ch32v00x | `core_riscv.c` | `WFE()` used `a0` without telling the compiler; broke under LTO | `b1a9f0d` |
-| ch32v30x | `ch32v30x.h` | six `RB_DVP_*` macros missing their closing `)` | (in an import) |
+| ch32v30x | `ch32v30x.h` | six `RB_DVP_*` macros missing their closing `)`; fixed by WCH in V3.2 | (in an import) |
 | ch57x | `CH57x_clk.h` | `monthLength()` macro arguments not parenthesised | `f81070e` |
 | ch57x | `CH57x_usbhostBase.c` | `int8_t *` casts that do not match the function | `454dde4` |
 | ch56x | `core_riscv.h` | `#include "CH56xSFR.H"` fails on case-sensitive file systems | `a0fa948` |
-| ch32v10x | `ch32v10x_misc.h` | `extern "C" {` never closed | `79997bd`, `88e3192` |
+| ch32v10x | `ch32v10x_misc.h` | `extern "C" {` never closed; fixed by WCH in V2.8 | `79997bd`, `88e3192` |
 | ch32h417 | `ch32h417_ecdc.c`, `ch32h417_serdes.c` | use `NULL` without including `stddef.h` | this overhaul |
 | ch32l10x | `ch32l103_usb.h` | `extern "C" {` opened twice; fixed by WCH since, no patch any more | `621a743` |
 
