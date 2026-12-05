@@ -11,7 +11,7 @@ _init/_fini for it. The CH32V003 has no RTOS support, so there are no
 RTOS hooks here.
 
 diff --git a/Startup/startup_ch32v00x.S b/Startup/startup_ch32v00x.S
-index fae2a7b..6361dae 100644
+index 94a52c1..d83a7f5 100644
 --- a/Startup/startup_ch32v00x.S
 +++ b/Startup/startup_ch32v00x.S
 @@ -172,6 +172,16 @@ handle_reset:

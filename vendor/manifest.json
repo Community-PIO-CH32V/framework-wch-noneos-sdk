@@ -3,15 +3,15 @@
   "series": {
     "ch32v00x": {
       "package": "CH32V003EVT.ZIP",
-      "version": "V2.1",
+      "version": "V2.2",
       "page": "https://www.wch.cn/downloads/CH32V003EVT_ZIP.html",
       "page_en": "https://www.wch-ic.com/downloads/CH32V003EVT_ZIP.html",
       "source": {
         "kind": "openwch",
         "repo": "https://github.com/openwch/ch32v003",
-        "commit": "5fe0140ee9b0946e737a9ce6aea56332b5f45c02"
+        "commit": "b35b1e54a95f1f7d358a52d4431e52563b65aa47"
       },
-      "tag": "wch/ch32v00x/V2.1",
+      "tag": "wch/ch32v00x/V2.2",
       "files": [
         {
           "path": "Core/ch32v00x/core_riscv.c",
