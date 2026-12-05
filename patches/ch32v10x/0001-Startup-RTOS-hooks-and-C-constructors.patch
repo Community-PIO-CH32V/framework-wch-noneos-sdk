@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Community-PIO-CH32V <noreply@github.com>
 Date: Sat, 5 Dec 2026 00:54:27 +0100
-Subject: [PATCH 1/5] Startup: RTOS hooks and C++ constructors
+Subject: [PATCH 1/4] Startup: RTOS hooks and C++ constructors
 
 The platform's RTOS builders define one of __PIO_BUILD_FREERTOS__,
 __PIO_BUILD_HARMONY_LITEOS__, __PIO_BUILD_RT_THREAD__ or
@@ -24,7 +24,7 @@ _init/_fini for it.
 Without these defines the code is WCH's own.
 
 diff --git a/Startup/startup_ch32v10x.S b/Startup/startup_ch32v10x.S
-index b8ed2a0..34cc002 100644
+index e84449d..8f0d1fb 100644
 --- a/Startup/startup_ch32v10x.S
 +++ b/Startup/startup_ch32v10x.S
 @@ -221,16 +221,35 @@ handle_reset:

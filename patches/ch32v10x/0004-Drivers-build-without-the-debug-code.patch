@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Community-PIO-CH32V <noreply@github.com>
 Date: Sat, 5 Dec 2026 01:34:20 +0100
-Subject: [PATCH] Drivers: build without the debug code
+Subject: [PATCH 4/4] Drivers: build without the debug code
 
 ch32v10x_pwr.c and ch32v10x_usb_host.c call Delay_Init(), Delay_Us() and
 Delay_Ms() from debug.c, and WCH's ch32v10x_usb.c and
