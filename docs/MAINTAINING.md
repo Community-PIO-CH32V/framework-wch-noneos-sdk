@@ -1,0 +1,71 @@
+# Maintaining the SDKs
+
+Every chip series in `Core/`, `Debug/`, `Peripheral/`, `Startup/` and `System/`
+is **WCH's release plus our patches**, and the branch holds the result with
+the patches applied. PlatformIO uses this repository as it is; nothing has to
+run before a build.
+
+| What | Where |
+|---|---|
+| WCH's files, untouched apart from UTF-8 and LF | tag `wch/<series>/<version>` (one orphan commit per release, not on any branch) |
+| Our changes, one concern each, with the reason | `patches/<series>/NNNN-*.patch` (`git format-patch` format) |
+| Which WCH package and version each series is, and which WCH file each of ours is | `vendor/manifest.json` |
+| The tool | `tools/wch_sdk.py` |
+| What each patch is for, at a glance | `docs/INVENTORY.md` |
+
+Fetch the baseline tags once: `git fetch origin 'refs/tags/wch/*:refs/tags/wch/*'`.
+
+## Checking
+
+```
+python tools/wch_sdk.py check            # all series
+python tools/wch_sdk.py check ch32v30x   # one
+```
+
+`check` rebuilds each series from its tag plus its patches and compares with
+the working tree. It fails if any file was edited without a patch.
+
+## Changing a vendor file
+
+1. Edit the file.
+2. Turn the change into a patch with a message that says **why**, e.g.
+
+   ```
+   python tools/wch_sdk.py diff ch32v30x > /tmp/all.diff   # everything vs WCH
+   ```
+
+   Simplest is a scratch commit and `git format-patch -1 -o patches/ch32v30x`,
+   then renumber the file to follow the existing ones. One patch per concern;
+   a change that touches several series gets one patch per series.
+3. `python tools/wch_sdk.py check ch32v30x` must pass.
+4. Add the patch to `docs/INVENTORY.md`.
+
+## Updating a series to a new WCH release
+
+1. Find the release in WCH's GitHub mirror (`github.com/openwch/<chip>`,
+   commit messages name the release) and note the commit.
+2. In `vendor/manifest.json` set `version`, `tag` (`wch/<series>/<version>`)
+   and `source.commit`. Check the file list against the release: new files,
+   removed files, renames. Drop `commit`/`note` from files that were held back
+   if the new release should replace them too.
+3. `python tools/wch_sdk.py tag <series>` creates the new baseline tag.
+   `git diff wch/<series>/<old> wch/<series>/<new>` now shows exactly what WCH
+   changed.
+4. `python tools/wch_sdk.py apply <series>` writes the new release with our
+   patches. If a patch no longer applies, WCH changed that spot: redo the
+   change on the new file and regenerate the patch. If WCH fixed the problem
+   themselves, delete the patch.
+5. `check`, build the examples (also the RTOS ones), commit, and push the new
+   tag: `git push origin wch/<series>/<version>`.
+
+Where WCH publishes no history (CH573, CH32V205 V1.1), `source.kind` is
+`history`: the baseline is taken from a commit in this repository, with our
+patches reversed if they were already in it. A new release of those can come
+from WCH's download page or MounRiver Studio's project templates; switch
+`source` to whatever it is imported from and say so in the tag message.
+
+## Normalisation
+
+WCH ships GBK and CRLF. Baselines are converted to UTF-8 and LF before
+anything else, so patches never contain encoding or line-ending changes.
+`.gitattributes` keeps it that way.

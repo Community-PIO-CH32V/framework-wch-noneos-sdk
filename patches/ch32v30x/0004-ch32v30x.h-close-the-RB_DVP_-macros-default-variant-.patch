@@ -1,0 +1,56 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:34 +0100
+Subject: [PATCH 4/4] ch32v30x.h: close the RB_DVP_* macros, default variant D8
+
+Six RB_DVP_* register masks in WCH's header lack their closing
+parenthesis, e.g. '((uint16_t)0xFF'. Any use of them fails to compile.
+
+The fallback variant inside WCH's #if !defined(CH32V30x_D8) &&
+!defined(CH32V30x_D8C) block is CH32V30x_D8 here instead of D8C. Every
+board passes its variant with -D, so that does not change any build.
+
+diff --git a/Peripheral/ch32v30x/inc/ch32v30x.h b/Peripheral/ch32v30x/inc/ch32v30x.h
+index ec636a0..3e4e6a6 100644
+--- a/Peripheral/ch32v30x/inc/ch32v30x.h
++++ b/Peripheral/ch32v30x/inc/ch32v30x.h
+@@ -17,8 +17,8 @@
+ #endif 
+ 
+ #if !defined(CH32V30x_D8) && !defined(CH32V30x_D8C)
+-//#define CH32V30x_D8              /* CH32V303x */
+-#define CH32V30x_D8C             /* CH32V307x-CH32V305x-CH32V317x */
++#define CH32V30x_D8              /* CH32V303x */
++//#define CH32V30x_D8C             /* CH32V307x-CH32V305x-CH32V317x */
+ 
+ #endif
+   
+@@ -6554,22 +6554,22 @@ typedef struct
+ #define RB_DVP_MSK_FIFO_CNT		0x70					// RO, DVP receive fifo count
+ 
+ /*******************  Bit definition for DVP_ROW_CNT register  ********************/
+-#define RB_DVP_ROW_CNT			((uint16_t)0xFF					
++#define RB_DVP_ROW_CNT			((uint16_t)0xFF)					
+ 
+ /*******************  Bit definition for DVP_HOFFCNT register  ********************/
+-#define RB_DVP_HOFFCNT			((uint16_t)0xFF					
++#define RB_DVP_HOFFCNT			((uint16_t)0xFF)					
+ 
+ /*******************  Bit definition for DVP_VST register  ********************/
+-#define RB_DVP_VST     			((uint16_t)0xFF				
++#define RB_DVP_VST     			((uint16_t)0xFF)				
+ 
+ /*******************  Bit definition for DVP_CAPCNT register  ********************/
+-#define RB_DVP_CAPCNT     	((uint16_t)0xFF				
++#define RB_DVP_CAPCNT     	((uint16_t)0xFF)				
+ 
+ /*******************  Bit definition for DVP_VLINE register  ********************/
+-#define RB_DVP_VLINE       	((uint16_t)0xFF				
++#define RB_DVP_VLINE       	((uint16_t)0xFF)				
+ 
+ /*******************  Bit definition for DVP_DR register  ********************/
+-#define RB_DVP_DR         	((uint16_t)0xFF				
++#define RB_DVP_DR         	((uint16_t)0xFF)				
+ 
+ /******************************************************************************/
+ /*                                  TKEY                                       */

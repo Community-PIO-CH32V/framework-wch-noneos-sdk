@@ -1,0 +1,3882 @@
+{
+  "schema": 1,
+  "series": {
+    "ch32v00x": {
+      "package": "CH32V003EVT.ZIP",
+      "version": "V2.1",
+      "page": "https://www.wch.cn/downloads/CH32V003EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH32V003EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch32v003",
+        "commit": "5fe0140ee9b0946e737a9ce6aea56332b5f45c02"
+      },
+      "tag": "wch/ch32v00x/V2.1",
+      "files": [
+        {
+          "path": "Core/ch32v00x/core_riscv.c",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.c"
+        },
+        {
+          "path": "Core/ch32v00x/core_riscv.h",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.h"
+        },
+        {
+          "path": "Debug/ch32v00x/debug.c",
+          "from": "EVT/EXAM/SRC/Debug/debug.c"
+        },
+        {
+          "path": "Debug/ch32v00x/debug.h",
+          "from": "EVT/EXAM/SRC/Debug/debug.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_adc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_adc.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_conf.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/ch32v00x_conf.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_dbgmcu.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_dbgmcu.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_dma.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_dma.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_exti.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_exti.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_flash.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_flash.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_gpio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_i2c.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_iwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_iwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_misc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_misc.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_opa.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_opa.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_pwr.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_rcc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_rcc.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_spi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_spi.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_tim.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_tim.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_usart.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_usart.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/inc/ch32v00x_wwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00x_wwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_adc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_adc.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_dbgmcu.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_dbgmcu.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_dma.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_dma.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_exti.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_exti.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_flash.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_flash.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_gpio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_i2c.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_iwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_iwdg.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_misc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_misc.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_opa.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_opa.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_pwr.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_rcc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_rcc.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_spi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_spi.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_tim.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_tim.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_usart.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_usart.c"
+        },
+        {
+          "path": "Peripheral/ch32v00x/src/ch32v00x_wwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00x_wwdg.c"
+        },
+        {
+          "path": "Startup/startup_ch32v00x.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32v00x.S"
+        },
+        {
+          "path": "System/ch32v00x/system_ch32v00x.c",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32v00x.c"
+        },
+        {
+          "path": "System/ch32v00x/system_ch32v00x.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32v00x.h"
+        }
+      ]
+    },
+    "ch32v00Xx": {
+      "package": "CH32V006EVT.ZIP",
+      "version": "V1.4",
+      "page": "https://www.wch.cn/downloads/CH32V006EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH32V006EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch32v002_004_005_006_007",
+        "commit": "9c431b54cfc21ee942d63bf360654e2d1a1205fe"
+      },
+      "tag": "wch/ch32v00Xx/V1.4",
+      "files": [
+        {
+          "path": "Core/ch32v00Xx/core_riscv.c",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.c"
+        },
+        {
+          "path": "Core/ch32v00Xx/core_riscv.h",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.h"
+        },
+        {
+          "path": "Debug/ch32v00Xx/debug.c",
+          "from": "EVT/EXAM/SRC/Debug/debug.c"
+        },
+        {
+          "path": "Debug/ch32v00Xx/debug.h",
+          "from": "EVT/EXAM/SRC/Debug/debug.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_adc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_adc.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_conf.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/ch32v00X_conf.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_dbgmcu.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_dbgmcu.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_dma.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_dma.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_exti.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_exti.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_flash.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_flash.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_gpio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_i2c.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_iwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_iwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_misc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_misc.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_opa.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_opa.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_pwr.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_rcc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_rcc.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_spi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_spi.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_tim.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_tim.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_usart.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_usart.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/inc/ch32v00X_wwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v00X_wwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_adc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_adc.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_dbgmcu.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_dbgmcu.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_dma.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_dma.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_exti.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_exti.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_flash.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_flash.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_gpio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_i2c.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_iwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_iwdg.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_misc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_misc.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_opa.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_opa.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_pwr.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_rcc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_rcc.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_spi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_spi.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_tim.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_tim.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_usart.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_usart.c"
+        },
+        {
+          "path": "Peripheral/ch32v00Xx/src/ch32v00X_wwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v00X_wwdg.c"
+        },
+        {
+          "path": "Startup/startup_ch32v00Xx.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32v00X.S"
+        },
+        {
+          "path": "System/ch32v00Xx/system_ch32v00X.c",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32v00X.c"
+        },
+        {
+          "path": "System/ch32v00Xx/system_ch32v00X.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32v00X.h"
+        }
+      ]
+    },
+    "ch32v10x": {
+      "package": "CH32V103EVT.ZIP",
+      "version": "V2.7",
+      "page": "https://www.wch.cn/downloads/CH32V103EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH32V103EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch32v103",
+        "commit": "2e17b2aad985f095b906f80e275f1bdfcc80a621"
+      },
+      "tag": "wch/ch32v10x/V2.7",
+      "files": [
+        {
+          "path": "Core/ch32v10x/core_riscv.c",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.c"
+        },
+        {
+          "path": "Core/ch32v10x/core_riscv.h",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.h"
+        },
+        {
+          "path": "Debug/ch32v10x/debug.c",
+          "from": "EVT/EXAM/SRC/Debug/debug.c"
+        },
+        {
+          "path": "Debug/ch32v10x/debug.h",
+          "from": "EVT/EXAM/SRC/Debug/debug.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_adc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_adc.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_bkp.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_bkp.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_conf.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/ch32v10x_conf.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_crc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_crc.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_dbgmcu.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_dbgmcu.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_dma.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_dma.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_exti.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_exti.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_flash.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_flash.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_gpio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_i2c.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_iwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_iwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_misc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_misc.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_pwr.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_rcc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_rcc.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_rtc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_rtc.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_spi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_spi.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_tim.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_tim.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_usart.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_usart.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_usb.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_usb.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_usb_host.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_usb_host.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/inc/ch32v10x_wwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v10x_wwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_adc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_adc.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_bkp.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_bkp.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_crc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_crc.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_dbgmcu.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_dbgmcu.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_dma.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_dma.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_exti.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_exti.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_flash.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_flash.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_gpio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_i2c.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_iwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_iwdg.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_misc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_misc.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_pwr.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_rcc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_rcc.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_rtc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_rtc.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_spi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_spi.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_tim.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_tim.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_usart.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_usart.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_usb.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_usb.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_usb_host.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_usb_host.c"
+        },
+        {
+          "path": "Peripheral/ch32v10x/src/ch32v10x_wwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v10x_wwdg.c"
+        },
+        {
+          "path": "Startup/startup_ch32v10x.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32v10x.S",
+          "commit": "1668f716500e913781091a936385a8edec604a91",
+          "note": "held back at V2.4"
+        },
+        {
+          "path": "System/ch32v10x/system_ch32v10x.c",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32v10x.c"
+        },
+        {
+          "path": "System/ch32v10x/system_ch32v10x.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32v10x.h"
+        }
+      ]
+    },
+    "ch32v20x": {
+      "package": "CH32V20xEVT.ZIP",
+      "version": "V2.2",
+      "page": "https://www.wch.cn/downloads/CH32V20xEVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH32V20xEVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch32v20x",
+        "commit": "961943f623cfceea8536398ff5de2a68779f43c6"
+      },
+      "tag": "wch/ch32v20x/V2.2",
+      "files": [
+        {
+          "path": "Core/ch32v20x/core_riscv.c",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.c"
+        },
+        {
+          "path": "Core/ch32v20x/core_riscv.h",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.h"
+        },
+        {
+          "path": "Debug/ch32v20x/debug.c",
+          "from": "EVT/EXAM/SRC/Debug/debug.c"
+        },
+        {
+          "path": "Debug/ch32v20x/debug.h",
+          "from": "EVT/EXAM/SRC/Debug/debug.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_adc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_adc.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_bkp.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_bkp.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_can.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_can.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_conf.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/ch32v20x_conf.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_crc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_crc.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_dbgmcu.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_dbgmcu.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_dma.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_dma.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_exti.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_exti.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_flash.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_flash.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_gpio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_i2c.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_iwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_iwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_misc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_misc.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_opa.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_opa.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_pwr.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_rcc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_rcc.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_rtc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_rtc.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_spi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_spi.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_tim.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_tim.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_usart.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_usart.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_usb.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_usb.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/inc/ch32v20x_wwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v20x_wwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_adc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_adc.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_bkp.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_bkp.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_can.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_can.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_crc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_crc.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_dbgmcu.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_dbgmcu.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_dma.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_dma.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_exti.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_exti.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_flash.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_flash.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_gpio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_i2c.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_iwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_iwdg.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_misc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_misc.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_opa.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_opa.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_pwr.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_rcc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_rcc.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_rtc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_rtc.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_spi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_spi.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_tim.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_tim.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_usart.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_usart.c"
+        },
+        {
+          "path": "Peripheral/ch32v20x/src/ch32v20x_wwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v20x_wwdg.c"
+        },
+        {
+          "path": "Startup/startup_ch32v20x_D6.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32v20x_D6.S",
+          "commit": "9596a13c17504c6a03d1e405b7448b658b2ea031",
+          "note": "held back at V2.0"
+        },
+        {
+          "path": "Startup/startup_ch32v20x_D8.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32v20x_D8.S",
+          "commit": "9596a13c17504c6a03d1e405b7448b658b2ea031",
+          "note": "held back at V2.0"
+        },
+        {
+          "path": "Startup/startup_ch32v20x_D8W.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32v20x_D8W.S",
+          "commit": "9596a13c17504c6a03d1e405b7448b658b2ea031",
+          "note": "held back at V2.0"
+        },
+        {
+          "path": "System/ch32v20x/system_ch32v20x.c",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32v20x.c"
+        },
+        {
+          "path": "System/ch32v20x/system_ch32v20x.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32v20x.h"
+        }
+      ]
+    },
+    "ch32v205": {
+      "package": "CH32V205EVT.ZIP",
+      "version": "V1.1",
+      "page": "https://www.wch.cn/downloads/CH32V205EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH32V205EVT_ZIP.html",
+      "source": {
+        "kind": "history",
+        "commit": "34b1b78",
+        "reverse_patches": true,
+        "note": "Release V1.1 is no longer published and WCH has no GitHub history for CH32V205. The import commit already contained our patches; they are reversed here."
+      },
+      "tag": "wch/ch32v205/V1.1",
+      "files": [
+        {
+          "path": "Core/ch32v205/core_riscv.c"
+        },
+        {
+          "path": "Core/ch32v205/core_riscv.h"
+        },
+        {
+          "path": "Debug/ch32v205/debug.c"
+        },
+        {
+          "path": "Debug/ch32v205/debug.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_adc.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_bkp.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_can.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_conf.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_crc.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_dbgmcu.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_dma.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_exti.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_flash.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_fsmc.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_iwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_opa.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_pioc.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_qspi.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_rcc.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_rtc.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_spi.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_tim.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_tkey.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_usart.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_usb.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_usbpd.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/inc/ch32v205_wwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_adc.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_bkp.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_can.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_crc.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_dbgmcu.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_dma.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_exti.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_flash.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_fsmc.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_iwdg.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_opa.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_qspi.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_rcc.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_rtc.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_spi.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_tim.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_tkey.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_usart.c"
+        },
+        {
+          "path": "Peripheral/ch32v205/src/ch32v205_wwdg.c"
+        },
+        {
+          "path": "System/ch32v205/system_ch32v205.c"
+        },
+        {
+          "path": "System/ch32v205/system_ch32v205.h"
+        },
+        {
+          "path": "Startup/startup_ch32v205.S"
+        }
+      ]
+    },
+    "ch32v30x": {
+      "package": "CH32V307EVT.ZIP",
+      "version": "V2.8",
+      "page": "https://www.wch.cn/downloads/CH32V307EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH32V307EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch32v307",
+        "commit": "472d8fde6e6fc7cef5732031a8d975e7d9cd08f1"
+      },
+      "tag": "wch/ch32v30x/V2.8",
+      "files": [
+        {
+          "path": "Core/ch32v30x/core_riscv.c",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.c"
+        },
+        {
+          "path": "Core/ch32v30x/core_riscv.h",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.h"
+        },
+        {
+          "path": "Debug/ch32v30x/debug.c",
+          "from": "EVT/EXAM/SRC/Debug/debug.c"
+        },
+        {
+          "path": "Debug/ch32v30x/debug.h",
+          "from": "EVT/EXAM/SRC/Debug/debug.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_adc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_adc.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_bkp.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_bkp.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_can.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_can.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_conf.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/ch32v30x_conf.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_crc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_crc.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_dac.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_dac.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_dbgmcu.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_dbgmcu.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_dma.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_dma.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_dvp.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_dvp.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_eth.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_eth.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_exti.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_exti.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_flash.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_flash.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_fsmc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_fsmc.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_gpio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_i2c.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_iwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_iwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_misc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_misc.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_opa.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_opa.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_pwr.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_rcc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_rcc.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_rng.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_rng.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_rtc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_rtc.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_sdio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_sdio.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_spi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_spi.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_tim.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_tim.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_usart.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_usart.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_usb.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_usb.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/inc/ch32v30x_wwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v30x_wwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_adc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_adc.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_bkp.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_bkp.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_can.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_can.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_crc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_crc.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_dac.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_dac.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_dbgmcu.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_dbgmcu.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_dma.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_dma.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_dvp.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_dvp.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_eth.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_eth.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_exti.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_exti.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_flash.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_flash.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_fsmc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_fsmc.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_gpio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_i2c.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_iwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_iwdg.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_misc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_misc.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_opa.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_opa.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_pwr.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_rcc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_rcc.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_rng.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_rng.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_rtc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_rtc.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_sdio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_sdio.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_spi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_spi.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_tim.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_tim.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_usart.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_usart.c"
+        },
+        {
+          "path": "Peripheral/ch32v30x/src/ch32v30x_wwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v30x_wwdg.c"
+        },
+        {
+          "path": "Startup/startup_ch32v30x_D8.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32v30x_D8.S"
+        },
+        {
+          "path": "Startup/startup_ch32v30x_D8C.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32v30x_D8C.S"
+        },
+        {
+          "path": "System/ch32v30x/system_ch32v30x.c",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32v30x.c"
+        },
+        {
+          "path": "System/ch32v30x/system_ch32v30x.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32v30x.h"
+        }
+      ]
+    },
+    "ch32x035": {
+      "package": "CH32X035EVT.ZIP",
+      "version": "V1.9",
+      "page": "https://www.wch.cn/downloads/CH32X035EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH32X035EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch32x035",
+        "commit": "844883adb3b82b6764d9eddb415e5f46695a2571"
+      },
+      "tag": "wch/ch32x035/V1.9",
+      "files": [
+        {
+          "path": "Core/ch32x035/core_riscv.c",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.c"
+        },
+        {
+          "path": "Core/ch32x035/core_riscv.h",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.h"
+        },
+        {
+          "path": "Debug/ch32x035/debug.c",
+          "from": "EVT/EXAM/SRC/Debug/debug.c"
+        },
+        {
+          "path": "Debug/ch32x035/debug.h",
+          "from": "EVT/EXAM/SRC/Debug/debug.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_adc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_adc.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_awu.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_awu.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_conf.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/ch32x035_conf.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_dbgmcu.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_dbgmcu.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_dma.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_dma.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_exti.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_exti.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_flash.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_flash.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_gpio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_i2c.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_iwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_iwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_misc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_misc.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_opa.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_opa.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_pwr.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_rcc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_rcc.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_spi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_spi.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_tim.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_tim.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_usart.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_usart.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_usb.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_usb.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_usbpd.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_usbpd.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/ch32x035_wwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x035_wwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/inc/PIOC_SFR.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/PIOC_SFR.h"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_adc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_adc.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_awu.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_awu.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_dbgmcu.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_dbgmcu.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_dma.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_dma.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_exti.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_exti.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_flash.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_flash.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_gpio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_i2c.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_iwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_iwdg.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_misc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_misc.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_opa.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_opa.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_pwr.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_rcc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_rcc.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_spi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_spi.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_tim.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_tim.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_usart.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_usart.c"
+        },
+        {
+          "path": "Peripheral/ch32x035/src/ch32x035_wwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x035_wwdg.c"
+        },
+        {
+          "path": "Startup/startup_ch32x035.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32x035.S",
+          "commit": "2c9fe954cb2fac159487446243d2dff102cb1c7e",
+          "note": "held back at V1.6"
+        },
+        {
+          "path": "System/ch32x035/system_ch32x035.c",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32x035.c"
+        },
+        {
+          "path": "System/ch32x035/system_ch32x035.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32x035.h"
+        }
+      ]
+    },
+    "ch32l10x": {
+      "package": "CH32L103EVT.ZIP",
+      "version": "V1.9",
+      "page": "https://www.wch.cn/downloads/CH32L103EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH32L103EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch32l103",
+        "commit": "d55758e149a1f9098990275700165d82c6865d00"
+      },
+      "tag": "wch/ch32l10x/V1.9",
+      "files": [
+        {
+          "path": "Core/ch32l10x/core_riscv.c",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.c"
+        },
+        {
+          "path": "Core/ch32l10x/core_riscv.h",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.h"
+        },
+        {
+          "path": "Debug/ch32l10x/debug.c",
+          "from": "EVT/EXAM/SRC/Debug/debug.c"
+        },
+        {
+          "path": "Debug/ch32l10x/debug.h",
+          "from": "EVT/EXAM/SRC/Debug/debug.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_adc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_adc.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_bkp.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_bkp.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_can.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_can.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_conf.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/ch32l103_conf.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_crc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_crc.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_dbgmcu.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_dbgmcu.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_dma.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_dma.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_exti.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_exti.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_flash.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_flash.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_gpio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_i2c.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_iwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_iwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_lptim.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_lptim.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_misc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_misc.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_opa.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_opa.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_pwr.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_rcc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_rcc.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_rtc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_rtc.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_spi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_spi.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_tim.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_tim.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_usart.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_usart.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_usb.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_usb.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_usbpd.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_usbpd.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/inc/ch32l103_wwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32l103_wwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_adc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_adc.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_bkp.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_bkp.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_can.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_can.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_crc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_crc.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_dbgmcu.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_dbgmcu.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_dma.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_dma.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_exti.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_exti.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_flash.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_flash.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_gpio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_i2c.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_iwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_iwdg.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_lptim.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_lptim.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_misc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_misc.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_opa.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_opa.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_pwr.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_rcc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_rcc.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_rtc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_rtc.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_spi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_spi.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_tim.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_tim.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_usart.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_usart.c"
+        },
+        {
+          "path": "Peripheral/ch32l10x/src/ch32l103_wwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32l103_wwdg.c"
+        },
+        {
+          "path": "System/ch32l10x/system_ch32l103.c",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32l103.c"
+        },
+        {
+          "path": "System/ch32l10x/system_ch32l103.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32l103.h"
+        },
+        {
+          "path": "Startup/startup_ch32l103.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32l103.S",
+          "commit": "f47f64988d84a65db21571e7fb7788e7157cc2bc",
+          "note": "held back at V1.6"
+        }
+      ]
+    },
+    "ch32h417": {
+      "package": "CH32H417EVT.ZIP",
+      "version": "V1.4",
+      "page": "https://www.wch.cn/downloads/CH32H417EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH32H417EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch32h417",
+        "commit": "3924a05c513a36a57cfa20eecbb0913fc62532b7"
+      },
+      "tag": "wch/ch32h417/V1.4",
+      "files": [
+        {
+          "path": "Core/ch32h417/core_riscv.c",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.c"
+        },
+        {
+          "path": "Core/ch32h417/core_riscv.h",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.h"
+        },
+        {
+          "path": "Debug/ch32h417/debug.c",
+          "from": "EVT/EXAM/SRC/Debug/debug.c"
+        },
+        {
+          "path": "Debug/ch32h417/debug.h",
+          "from": "EVT/EXAM/SRC/Debug/debug.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_adc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_adc.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_can.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_can.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_conf.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/V3F/User/ch32h417_conf.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_crc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_crc.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_dac.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_dac.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_dbgmcu.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_dbgmcu.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_dfsdm.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_dfsdm.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_dma.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_dma.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_dvp.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_dvp.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_ecdc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_ecdc.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_eth.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_eth.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_exti.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_exti.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_flash.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_flash.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_fmc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_fmc.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_gpha.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_gpha.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_gpio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_hsadc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_hsadc.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_hsem.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_hsem.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_i2c.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_i3c.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_i3c.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_ipc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_ipc.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_iwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_iwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_lptim.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_lptim.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_ltdc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_ltdc.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_opa.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_opa.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_pioc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_pioc.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_pwr.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_qspi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_qspi.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_rcc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_rcc.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_rng.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_rng.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_rtc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_rtc.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_sai.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_sai.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_sdio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_sdio.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_sdmmc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_sdmmc.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_serdes.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_serdes.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_spi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_spi.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_swpmi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_swpmi.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_tim.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_tim.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_usart.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_usart.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_usb.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_usb.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_usbpd.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_usbpd.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/inc/ch32h417_wwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32h417_wwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_adc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_adc.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_can.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_can.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_crc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_crc.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_dac.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_dac.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_dbgmcu.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_dbgmcu.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_dfsdm.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_dfsdm.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_dma.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_dma.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_dvp.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_dvp.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_ecdc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_ecdc.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_eth.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_eth.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_exti.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_exti.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_flash.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_flash.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_fmc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_fmc.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_gpha.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_gpha.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_gpio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_hsadc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_hsadc.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_hsem.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_hsem.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_i2c.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_i3c.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_i3c.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_ipc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_ipc.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_iwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_iwdg.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_lptim.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_lptim.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_ltdc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_ltdc.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_opa.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_opa.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_pwr.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_qspi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_qspi.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_rcc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_rcc.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_rng.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_rng.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_rtc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_rtc.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_sai.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_sai.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_sdio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_sdio.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_sdmmc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_sdmmc.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_serdes.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_serdes.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_spi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_spi.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_swpmi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_swpmi.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_tim.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_tim.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_usart.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_usart.c"
+        },
+        {
+          "path": "Peripheral/ch32h417/src/ch32h417_wwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32h417_wwdg.c"
+        },
+        {
+          "path": "Startup/startup_ch32h417_v3f.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32h417_v3f.S"
+        },
+        {
+          "path": "Startup/startup_ch32h417_v5f.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32h417_v5f.S"
+        },
+        {
+          "path": "System/ch32h417/v3f/system_ch32h417.c",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/V3F/User/system_ch32h417.c"
+        },
+        {
+          "path": "System/ch32h417/v3f/system_ch32h417.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/V3F/User/system_ch32h417.h"
+        },
+        {
+          "path": "System/ch32h417/v5f/system_ch32h417.c",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/V5F/User/system_ch32h417.c"
+        },
+        {
+          "path": "System/ch32h417/v5f/system_ch32h417.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/V5F/User/system_ch32h417.h"
+        }
+      ]
+    },
+    "ch32v4x7": {
+      "package": "CH32V407EVT.ZIP",
+      "version": "V1.2",
+      "page": "https://www.wch.cn/downloads/CH32V407EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH32V407EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch32v407_ch32v467",
+        "commit": "c38e746a828b54090ca9b362dd640ccd4e74c86b"
+      },
+      "tag": "wch/ch32v4x7/V1.2",
+      "files": [
+        {
+          "path": "Core/ch32v4x7/core_riscv.c",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.c"
+        },
+        {
+          "path": "Core/ch32v4x7/core_riscv.h",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.h"
+        },
+        {
+          "path": "Debug/ch32v4x7/debug.c",
+          "from": "EVT/EXAM/SRC/Debug/debug.c"
+        },
+        {
+          "path": "Debug/ch32v4x7/debug.h",
+          "from": "EVT/EXAM/SRC/Debug/debug.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_adc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_adc.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_argb.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_argb.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_bkp.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_bkp.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_can.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_can.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_conf.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/ch32v4x7_conf.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_crc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_crc.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_dac.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_dac.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_dbgmcu.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_dbgmcu.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_dma.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_dma.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_dvp.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_dvp.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_eth.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_eth.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_exti.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_exti.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_flash.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_flash.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_fsmc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_fsmc.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_gpio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_i2c.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_i3c.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_i3c.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_iwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_iwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_ltdc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_ltdc.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_opa.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_opa.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_psram.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_psram.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_pwr.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_rcc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_rcc.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_rng.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_rng.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_rtc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_rtc.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_sdio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_sdio.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_spi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_spi.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_tim.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_tim.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_usart.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_usart.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_usb.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_usb.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/inc/ch32v4x7_wwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32v4x7_wwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_adc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_adc.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_argb.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_argb.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_bkp.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_bkp.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_can.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_can.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_crc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_crc.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_dac.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_dac.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_dbgmcu.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_dbgmcu.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_dma.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_dma.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_dvp.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_dvp.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_eth.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_eth.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_exti.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_exti.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_flash.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_flash.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_fsmc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_fsmc.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_gpio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_i2c.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_i3c.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_i3c.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_iwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_iwdg.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_ltdc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_ltdc.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_opa.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_opa.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_psram.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_psram.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_pwr.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_rcc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_rcc.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_rng.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_rng.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_rtc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_rtc.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_sdio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_sdio.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_spi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_spi.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_tim.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_tim.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_usart.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_usart.c"
+        },
+        {
+          "path": "Peripheral/ch32v4x7/src/ch32v4x7_wwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32v4x7_wwdg.c"
+        },
+        {
+          "path": "Startup/startup_ch32v4x7.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32v4x7.S"
+        },
+        {
+          "path": "System/ch32v4x7/system_ch32v4x7.c",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32v4x7.c"
+        },
+        {
+          "path": "System/ch32v4x7/system_ch32v4x7.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32v4x7.h"
+        }
+      ]
+    },
+    "ch32x3x5": {
+      "package": "CH32X315EVT.ZIP",
+      "version": "V1.1",
+      "page": "https://www.wch.cn/downloads/CH32X315EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH32X315EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch32x315",
+        "commit": "31fd9f3626040eef08b615b5836e8513c91d9dc7"
+      },
+      "tag": "wch/ch32x3x5/V1.1",
+      "files": [
+        {
+          "path": "Core/ch32x3x5/core_riscv.c",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.c"
+        },
+        {
+          "path": "Core/ch32x3x5/core_riscv.h",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.h"
+        },
+        {
+          "path": "Debug/ch32x3x5/debug.c",
+          "from": "EVT/EXAM/SRC/Debug/debug.c"
+        },
+        {
+          "path": "Debug/ch32x3x5/debug.h",
+          "from": "EVT/EXAM/SRC/Debug/debug.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_adc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_adc.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_argb.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_argb.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_conf.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/ch32x3x5_conf.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_crc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_crc.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_dbgmcu.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_dbgmcu.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_dma.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_dma.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_exti.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_exti.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_flash.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_flash.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_gpio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_i2c.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_iwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_iwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_pwr.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_rcc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_rcc.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_rtc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_rtc.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_spi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_spi.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_tim.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_tim.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_usart.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_usart.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_usb.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_usb.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_usbpd.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_usbpd.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/inc/ch32x3x5_wwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch32x3x5_wwdg.h"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_adc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_adc.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_argb.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_argb.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_crc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_crc.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_dbgmcu.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_dbgmcu.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_dma.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_dma.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_exti.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_exti.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_flash.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_flash.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_gpio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_i2c.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_iwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_iwdg.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_pwr.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_rcc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_rcc.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_rtc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_rtc.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_spi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_spi.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_tim.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_tim.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_usart.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_usart.c"
+        },
+        {
+          "path": "Peripheral/ch32x3x5/src/ch32x3x5_wwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch32x3x5_wwdg.c"
+        },
+        {
+          "path": "Startup/startup_ch32x3x5.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32x3x5.S"
+        },
+        {
+          "path": "System/ch32x3x5/system_ch32x3x5.c",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32x3x5.c"
+        },
+        {
+          "path": "System/ch32x3x5/system_ch32x3x5.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch32x3x5.h"
+        }
+      ]
+    },
+    "ch641": {
+      "package": "CH641EVT.ZIP",
+      "version": "V1.4",
+      "page": "https://www.wch.cn/downloads/CH641EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH641EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch641",
+        "commit": "fcec5d1e9daac1c32f826ad3ca0de50483834d41"
+      },
+      "tag": "wch/ch641/V1.4",
+      "files": [
+        {
+          "path": "Core/ch641/core_riscv.c",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.c"
+        },
+        {
+          "path": "Core/ch641/core_riscv.h",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.h"
+        },
+        {
+          "path": "Debug/ch641/debug.c",
+          "from": "EVT/EXAM/SRC/Debug/debug.c"
+        },
+        {
+          "path": "Debug/ch641/debug.h",
+          "from": "EVT/EXAM/SRC/Debug/debug.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_adc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641_adc.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_conf.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/ch641_conf.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_dbgmcu.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641_dbgmcu.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_dma.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641_dma.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_exti.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641_exti.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_flash.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641_flash.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_gpio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_i2c.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_misc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641_misc.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_pwr.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_rcc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641_rcc.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_tim.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641_tim.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_usart.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641_usart.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_usbpd.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641_usbpd.h"
+        },
+        {
+          "path": "Peripheral/ch641/inc/ch641_wwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch641_wwdg.h"
+        },
+        {
+          "path": "Peripheral/ch641/src/ch641_adc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch641_adc.c"
+        },
+        {
+          "path": "Peripheral/ch641/src/ch641_dbgmcu.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch641_dbgmcu.c"
+        },
+        {
+          "path": "Peripheral/ch641/src/ch641_dma.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch641_dma.c"
+        },
+        {
+          "path": "Peripheral/ch641/src/ch641_exti.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch641_exti.c"
+        },
+        {
+          "path": "Peripheral/ch641/src/ch641_flash.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch641_flash.c"
+        },
+        {
+          "path": "Peripheral/ch641/src/ch641_gpio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch641_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch641/src/ch641_i2c.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch641_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch641/src/ch641_misc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch641_misc.c"
+        },
+        {
+          "path": "Peripheral/ch641/src/ch641_pwr.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch641_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch641/src/ch641_rcc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch641_rcc.c"
+        },
+        {
+          "path": "Peripheral/ch641/src/ch641_tim.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch641_tim.c"
+        },
+        {
+          "path": "Peripheral/ch641/src/ch641_usart.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch641_usart.c"
+        },
+        {
+          "path": "Peripheral/ch641/src/ch641_wwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch641_wwdg.c"
+        },
+        {
+          "path": "Startup/startup_ch641.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch641.S"
+        },
+        {
+          "path": "System/ch641/system_ch641.c",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch641.c"
+        },
+        {
+          "path": "System/ch641/system_ch641.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch641.h"
+        }
+      ]
+    },
+    "ch643": {
+      "package": "CH643EVT.ZIP",
+      "version": "V1.9",
+      "page": "https://www.wch.cn/downloads/CH643EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH643EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch643",
+        "commit": "4abba066acd8dd7fc83efe3d8a6cc328acdae2e2"
+      },
+      "tag": "wch/ch643/V1.9",
+      "files": [
+        {
+          "path": "Core/ch643/core_riscv.c",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.c"
+        },
+        {
+          "path": "Core/ch643/core_riscv.h",
+          "from": "EVT/EXAM/SRC/Core/core_riscv.h"
+        },
+        {
+          "path": "Debug/ch643/debug.c",
+          "from": "EVT/EXAM/SRC/Debug/debug.c"
+        },
+        {
+          "path": "Debug/ch643/debug.h",
+          "from": "EVT/EXAM/SRC/Debug/debug.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_adc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_adc.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_awu.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_awu.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_conf.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/ch643_conf.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_dbgmcu.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_dbgmcu.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_dma.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_dma.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_exti.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_exti.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_flash.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_flash.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_gpio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_i2c.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_iwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_iwdg.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_misc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_misc.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_opa.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_opa.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_pwr.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_rcc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_rcc.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_spi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_spi.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_tim.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_tim.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_usart.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_usart.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_usb.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_usb.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_usbpd.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_usbpd.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/ch643_wwdg.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/ch643_wwdg.h"
+        },
+        {
+          "path": "Peripheral/ch643/inc/PIOC_SFR.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/PIOC_SFR.h"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_adc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_adc.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_awu.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_awu.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_dbgmcu.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_dbgmcu.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_dma.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_dma.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_exti.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_exti.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_flash.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_flash.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_gpio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_i2c.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_iwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_iwdg.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_misc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_misc.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_opa.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_opa.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_pwr.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_rcc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_rcc.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_spi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_spi.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_tim.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_tim.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_usart.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_usart.c"
+        },
+        {
+          "path": "Peripheral/ch643/src/ch643_wwdg.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/ch643_wwdg.c"
+        },
+        {
+          "path": "Startup/startup_ch643.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_ch643.S"
+        },
+        {
+          "path": "System/ch643/system_ch643.c",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch643.c"
+        },
+        {
+          "path": "System/ch643/system_ch643.h",
+          "from": "EVT/EXAM/GPIO/GPIO_Toggle/User/system_ch643.h"
+        }
+      ]
+    },
+    "ch56x": {
+      "package": "CH569EVT.ZIP",
+      "version": "2024-02-01",
+      "page": "https://www.wch.cn/downloads/CH569EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH569EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch569",
+        "commit": "d4340262be4dc3a5f57af9ec38f20f37147994cf"
+      },
+      "tag": "wch/ch56x/2024-02-01",
+      "files": [
+        {
+          "path": "Core/ch56x/core_riscv.c",
+          "from": "EVT/EXAM/SRC/RVMSIS/core_riscv.c"
+        },
+        {
+          "path": "Core/ch56x/core_riscv.h",
+          "from": "EVT/EXAM/SRC/RVMSIS/core_riscv.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_bus8.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_bus8.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_clk.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_clk.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_common.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_common.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_dvp.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_dvp.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_ecdc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_ecdc.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_emmc.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_emmc.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_eth.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_eth.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_gpio.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_hspi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_hspi.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_pwm.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_pwm.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_pwr.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_spi.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_spi.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_sys.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_sys.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_timer.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_timer.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56x_uart.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56x_uart.h"
+        },
+        {
+          "path": "Peripheral/ch56x/inc/CH56xSFR.h",
+          "from": "EVT/EXAM/SRC/Peripheral/inc/CH56xSFR.h"
+        },
+        {
+          "path": "Peripheral/ch56x/src/CH56x_bus8.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/CH56x_bus8.c"
+        },
+        {
+          "path": "Peripheral/ch56x/src/CH56x_clk.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/CH56x_clk.c"
+        },
+        {
+          "path": "Peripheral/ch56x/src/CH56x_dvp.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/CH56x_dvp.c"
+        },
+        {
+          "path": "Peripheral/ch56x/src/CH56x_ecdc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/CH56x_ecdc.c"
+        },
+        {
+          "path": "Peripheral/ch56x/src/CH56x_emmc.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/CH56x_emmc.c"
+        },
+        {
+          "path": "Peripheral/ch56x/src/CH56x_eth.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/CH56x_eth.c"
+        },
+        {
+          "path": "Peripheral/ch56x/src/CH56x_gpio.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/CH56x_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch56x/src/CH56x_hspi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/CH56x_hspi.c"
+        },
+        {
+          "path": "Peripheral/ch56x/src/CH56x_pwm.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/CH56x_pwm.c"
+        },
+        {
+          "path": "Peripheral/ch56x/src/CH56x_pwr.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/CH56x_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch56x/src/CH56x_spi.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/CH56x_spi.c"
+        },
+        {
+          "path": "Peripheral/ch56x/src/CH56x_sys.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/CH56x_sys.c"
+        },
+        {
+          "path": "Peripheral/ch56x/src/CH56x_timer.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/CH56x_timer.c"
+        },
+        {
+          "path": "Peripheral/ch56x/src/CH56x_uart.c",
+          "from": "EVT/EXAM/SRC/Peripheral/src/CH56x_uart.c"
+        },
+        {
+          "path": "Startup/startup_ch56x.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_CH56x.S",
+          "commit": "2ebdbece2f904a03d67d7eb3187e0e55d4de5694",
+          "note": "held back at the 2022-03-18 version"
+        }
+      ]
+    },
+    "ch572": {
+      "package": "CH572EVT.ZIP",
+      "version": "V1.3",
+      "page": "https://www.wch.cn/downloads/CH572EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH572EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch570",
+        "commit": "1e34c9450cd6df390153952c097cd09dd8a91aed"
+      },
+      "tag": "wch/ch572/V1.3",
+      "files": [
+        {
+          "path": "Core/ch572/core_riscv.h",
+          "from": "EVT/EXAM/SRC/RVMSIS/core_riscv.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH572SFR.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH572SFR.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_clk.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_clk.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_cmp.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_cmp.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_common.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_common.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_flash.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_flash.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_gpio.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_i2c.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_keyscan.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_keyscan.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_pwm.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_pwm.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_pwr.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_spi.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_spi.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_sys.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_sys.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_timer.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_timer.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_uart.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_uart.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_usbdev.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_usbdev.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/CH57x_usbhost.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_usbhost.h"
+        },
+        {
+          "path": "Peripheral/ch572/inc/ISP572.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/ISP572.h"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_clk.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_clk.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_cmp.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_cmp.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_flash.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_flash.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_gpio.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_i2c.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_keyscan.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_keyscan.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_pwm.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_pwm.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_pwr.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_spi.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_spi.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_sys.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_sys.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_timer.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_timer.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_uart.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_uart.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_usbdev.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_usbdev.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_usbhostBase.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_usbhostBase.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/CH57x_usbhostClass.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_usbhostClass.c"
+        },
+        {
+          "path": "Peripheral/ch572/src/libISP572.a",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/libISP572.a"
+        },
+        {
+          "path": "Startup/startup_ch572.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_CH572.S"
+        }
+      ]
+    },
+    "ch57x": {
+      "package": "CH573EVT.ZIP",
+      "version": "2021-11-17",
+      "page": "https://www.wch.cn/downloads/CH573EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH573EVT_ZIP.html",
+      "source": {
+        "kind": "history",
+        "commit": "2cafe78",
+        "note": "The CH573 release we use (file headers V1.2, 2021/11/17, Apache-2.0) is no longer published; WCH has no GitHub history for CH573. This is the files as first imported here."
+      },
+      "tag": "wch/ch57x/2021-11-17",
+      "files": [
+        {
+          "path": "Core/ch57x/core_riscv.c"
+        },
+        {
+          "path": "Core/ch57x/core_riscv.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/CH573SFR.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/CH57x_adc.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/CH57x_clk.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/CH57x_common.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/CH57x_flash.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/CH57x_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/CH57x_pwm.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/CH57x_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/CH57x_spi.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/CH57x_sys.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/CH57x_timer.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/CH57x_uart.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/CH57x_usbdev.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/CH57x_usbhost.h"
+        },
+        {
+          "path": "Peripheral/ch57x/inc/ISP573.h"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_adc.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_clk.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_flash.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_pwm.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_spi0.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_sys.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_timer0.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_timer1.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_timer2.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_timer3.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_uart0.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_uart1.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_uart2.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_uart3.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_usbdev.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_usbhostBase.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/CH57x_usbhostClass.c"
+        },
+        {
+          "path": "Peripheral/ch57x/src/libISP573.a"
+        },
+        {
+          "path": "Startup/startup_ch57x.S"
+        }
+      ]
+    },
+    "ch58x": {
+      "package": "CH583EVT.ZIP",
+      "version": "V2.1",
+      "page": "https://www.wch.cn/downloads/CH583EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH583EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch583",
+        "commit": "8c44e4d8ee2753bfb25c9d834dfa0b5c840d100d"
+      },
+      "tag": "wch/ch58x/V2.1",
+      "files": [
+        {
+          "path": "Core/ch58x/core_riscv.c",
+          "from": "EVT/EXAM/SRC/RVMSIS/core_riscv.c"
+        },
+        {
+          "path": "Core/ch58x/core_riscv.h",
+          "from": "EVT/EXAM/SRC/RVMSIS/core_riscv.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH583SFR.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH583SFR.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH58x_adc.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_adc.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH58x_clk.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_clk.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH58x_common.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_common.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH58x_flash.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_flash.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH58x_gpio.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH58x_i2c.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH58x_pwm.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_pwm.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH58x_pwr.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH58x_spi.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_spi.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH58x_sys.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_sys.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH58x_timer.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_timer.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH58x_uart.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_uart.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH58x_usbdev.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_usbdev.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/CH58x_usbhost.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_usbhost.h"
+        },
+        {
+          "path": "Peripheral/ch58x/inc/ISP583.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/ISP583.h"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_adc.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_adc.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_clk.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_clk.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_flash.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_flash.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_gpio.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_i2c.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_pwm.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_pwm.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_pwr.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_spi0.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_spi0.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_spi1.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_spi1.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_sys.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_sys.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_timer0.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_timer0.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_timer1.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_timer1.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_timer2.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_timer2.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_timer3.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_timer3.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_uart0.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_uart0.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_uart1.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_uart1.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_uart2.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_uart2.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_uart3.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_uart3.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_usb2dev.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_usb2dev.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_usb2hostBase.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_usb2hostBase.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_usb2hostClass.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_usb2hostClass.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_usbdev.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_usbdev.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_usbhostBase.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_usbhostBase.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/CH58x_usbhostClass.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_usbhostClass.c"
+        },
+        {
+          "path": "Peripheral/ch58x/src/libISP583.a",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/libISP583.a"
+        },
+        {
+          "path": "Startup/startup_ch58x.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_CH583.S",
+          "commit": "5e6105769bb2f2fc61a220427eebf111fdee9ad3",
+          "note": "held back at v1.2"
+        }
+      ]
+    },
+    "ch585": {
+      "package": "CH585EVT.ZIP",
+      "version": "V1.6",
+      "page": "https://www.wch.cn/downloads/CH585EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH585EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch585",
+        "commit": "3ce60157a22b8c2ad54f52bec009211d07fe0cfe"
+      },
+      "tag": "wch/ch585/V1.6",
+      "files": [
+        {
+          "path": "Core/ch585/core_riscv.h",
+          "from": "EVT/EXAM/SRC/RVMSIS/core_riscv.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH585SFR.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH585SFR.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_adc.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_adc.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_clk.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_clk.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_common.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_common.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_flash.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_flash.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_gpio.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_i2c.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_lcd.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_lcd.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_pwm.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_pwm.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_pwr.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_spi.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_spi.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_sys.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_sys.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_timer.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_timer.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_uart.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_uart.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_usbdev.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_usbdev.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/CH58x_usbhost.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH58x_usbhost.h"
+        },
+        {
+          "path": "Peripheral/ch585/inc/ISP585.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/ISP585.h"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_adc.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_adc.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_clk.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_clk.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_flash.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_flash.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_gpio.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_i2c.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_lcd.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_lcd.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_pwm.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_pwm.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_pwr.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_spi0.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_spi0.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_spi1.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_spi1.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_sys.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_sys.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_timer0.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_timer0.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_timer1.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_timer1.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_timer2.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_timer2.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_timer3.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_timer3.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_uart0.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_uart0.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_uart1.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_uart1.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_uart2.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_uart2.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_uart3.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_uart3.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_usbdev.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_usbdev.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_usbhostBase.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_usbhostBase.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/CH58x_usbhostClass.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH58x_usbhostClass.c"
+        },
+        {
+          "path": "Peripheral/ch585/src/libISP585.a",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/libISP585.a"
+        },
+        {
+          "path": "Startup/startup_ch585.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_CH585.S",
+          "commit": "1e39272080dbc52c6e3dc2f84dcebd75e38aa873",
+          "note": "held back at v1.4"
+        }
+      ]
+    },
+    "ch59x": {
+      "package": "CH592EVT.ZIP",
+      "version": "V1.4",
+      "page": "https://www.wch.cn/downloads/CH592EVT_ZIP.html",
+      "page_en": "https://www.wch-ic.com/downloads/CH592EVT_ZIP.html",
+      "source": {
+        "kind": "openwch",
+        "repo": "https://github.com/openwch/ch592",
+        "commit": "e843f18cd3c7415cc8456b9bb1fc88c557b900b9"
+      },
+      "tag": "wch/ch59x/V1.4",
+      "files": [
+        {
+          "path": "Core/ch59x/core_riscv.c",
+          "from": "EVT/EXAM/SRC/RVMSIS/core_riscv.c"
+        },
+        {
+          "path": "Core/ch59x/core_riscv.h",
+          "from": "EVT/EXAM/SRC/RVMSIS/core_riscv.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH592SFR.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH592SFR.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_adc.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_adc.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_clk.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_clk.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_common.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_common.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_flash.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_flash.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_gpio.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_gpio.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_i2c.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_i2c.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_lcd.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_lcd.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_pwm.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_pwm.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_pwr.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_pwr.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_spi.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_spi.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_sys.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_sys.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_timer.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_timer.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_uart.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_uart.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_usbdev.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_usbdev.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/CH59x_usbhost.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH59x_usbhost.h"
+        },
+        {
+          "path": "Peripheral/ch59x/inc/ISP592.h",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/ISP592.h"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_adc.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_adc.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_clk.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_clk.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_flash.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_flash.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_gpio.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_gpio.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_i2c.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_i2c.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_lcd.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_lcd.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_pwm.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_pwm.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_pwr.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_pwr.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_spi0.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_spi0.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_sys.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_sys.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_timer0.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_timer0.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_timer1.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_timer1.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_timer2.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_timer2.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_timer3.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_timer3.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_uart0.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_uart0.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_uart1.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_uart1.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_uart2.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_uart2.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_uart3.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_uart3.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_usbdev.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_usbdev.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_usbhostBase.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_usbhostBase.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/CH59x_usbhostClass.c",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/CH59x_usbhostClass.c"
+        },
+        {
+          "path": "Peripheral/ch59x/src/libISP592.a",
+          "from": "EVT/EXAM/SRC/StdPeriphDriver/libISP592.a"
+        },
+        {
+          "path": "Startup/startup_ch59x.S",
+          "from": "EVT/EXAM/SRC/Startup/startup_CH592.S",
+          "commit": "2bd0abeb56e12f30f53b7ccf543bafc3230d8e57",
+          "note": "held back at v1.2"
+        }
+      ]
+    }
+  }
+}

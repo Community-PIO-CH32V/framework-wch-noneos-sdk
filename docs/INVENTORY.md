@@ -147,20 +147,31 @@ import commits of V205, V4x7, X3x5 and H417). The exception is H417 V5F, whose
   `CH32V30x_D8C`; ch32v00Xx `ch32v00X.h`: `CH32V002` instead of `CH32V006`.
   Harmless (inside WCH's `#if !defined(...)`, boards always pass the variant).
 * ch32v20x `ch32v20x.h`: comment only.
-* ch59x startup: comments converted from GBK to UTF-8.
-* Startup files of v4x7 and x3x5 were converted with dos2unix on import.
+* ch59x startup: comments converted from GBK to UTF-8. All files are now
+  UTF-8 with LF line endings (WCH ships GBK and CRLF); that is done on import,
+  not as a patch.
 
 ### 8. Files left at an older release than the rest of their series
 
 Startup files were kept back when their series was updated, presumably to
-keep the patches above:
+keep the patches above. `vendor/manifest.json` records each of them with the
+release it really is, so its patch shows only our change:
 
-| Series | Rest of series | Startup file closest to |
+| Series | Rest of series | Startup file is WCH's |
 |---|---|---|
-| ch56x | 2024-02-01 | 2022-03-18 (identical) |
-| ch58x | v2.1 | v1.2 (2022), plus our hooks; different magic word `0xF5F9BDA9` vs `0xF3F9BDA9` |
-| ch59x | v1.4 | v1.2, with `csrs` where WCH now has `csrw mstatus` |
-| ch585 | v1.6 | v1.4, plus our hooks |
+| ch32v10x | V2.7 | V2.4 |
+| ch32v20x (D6, D8, D8W) | V2.2 | V2.0 |
+| ch32l10x | V1.9 | V1.6 |
+| ch32x035 | V1.9 | V1.6 |
+| ch56x | 2024-02-01 | 2022-03-18 (identical, no patch) |
+| ch58x | v2.1 | v1.2 (2022); magic word `0xF5F9BDA9` vs `0xF3F9BDA9` today |
+| ch59x | v1.4 | before v1.2: `csrs mstatus` where v1.2 and later have `csrw` |
+| ch585 | v1.6 | v1.4 |
+
+## Where the patches are now
+
+Each change above is a file in `patches/<series>/` whose message is the
+reason; `docs/MAINTAINING.md` explains the tags, the manifest and the tool.
 
 ## Linker scripts (`platformio/ldscripts`)
 

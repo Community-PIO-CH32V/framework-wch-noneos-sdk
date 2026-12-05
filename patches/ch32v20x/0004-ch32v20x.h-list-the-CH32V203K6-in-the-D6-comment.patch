@@ -1,0 +1,20 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:30 +0100
+Subject: [PATCH 4/4] ch32v20x.h: list the CH32V203K6 in the D6 comment
+
+Comment only.
+
+diff --git a/Peripheral/ch32v20x/inc/ch32v20x.h b/Peripheral/ch32v20x/inc/ch32v20x.h
+index 0d41fc5..937aef2 100644
+--- a/Peripheral/ch32v20x/inc/ch32v20x.h
++++ b/Peripheral/ch32v20x/inc/ch32v20x.h
+@@ -17,7 +17,7 @@ extern "C" {
+ #endif
+ 
+ #if !defined(CH32V20x_D8W) && !defined(CH32V20x_D8) && !defined(CH32V20x_D6)
+-#define CH32V20x_D6              /* CH32V203F6-CH32V203F8-CH32V203G6-CH32V203G8-CH32V203K8-CH32V203C6-CH32V203C8-CH32V203G8*/
++#define CH32V20x_D6              /* CH32V203F6-CH32V203F8-CH32V203G6-CH32V203G8-CH32V203K6-CH32V203K8-CH32V203C6-CH32V203C8-CH32V203G8*/
+ //#define CH32V20x_D8              /* CH32V203RBT6 */
+ //#define CH32V20x_D8W             /* CH32V208 */
+ 

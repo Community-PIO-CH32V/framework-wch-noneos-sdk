@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:50 +0100
+Subject: [PATCH 1/2] conf.h: leave the project's interrupt header out
+
+WCH's ch641_conf.h ends with #include "ch641_it.h", a header that lives
+in each example project (User/) and only includes debug.h. In a library
+that header does not exist, and pulling in debug.h makes the optional
+debug code (board_build.use_builtin_debug_code) mandatory.
+
+diff --git a/Peripheral/ch641/inc/ch641_conf.h b/Peripheral/ch641/inc/ch641_conf.h
+index 4abba5d..93aefdf 100644
+--- a/Peripheral/ch641/inc/ch641_conf.h
++++ b/Peripheral/ch641/inc/ch641_conf.h
+@@ -19,7 +19,6 @@
+ #include <ch641_flash.h>
+ #include <ch641_gpio.h>
+ #include <ch641_i2c.h>
+-#include <ch641_it.h>
+ #include <ch641_misc.h>
+ #include <ch641_pwr.h>
+ #include <ch641_rcc.h>

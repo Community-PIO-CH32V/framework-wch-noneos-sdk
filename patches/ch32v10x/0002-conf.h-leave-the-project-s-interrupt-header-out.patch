@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:27 +0100
+Subject: [PATCH 2/5] conf.h: leave the project's interrupt header out
+
+WCH's ch32v10x_conf.h includes "ch32v10x_it.h", a header that lives in
+each example project (User/) and does nothing but include debug.h. In a
+library that header does not exist, and pulling in debug.h makes the
+optional debug code (board_build.use_builtin_debug_code) mandatory.
+
+It is left out. RT-Thread's port needs the project's interrupt header,
+so with __PIO_BUILD_RT_THREAD__ the project's ch32v_it.h (our common
+name) or ch32v10x_it.h is included when it exists.
+
+diff --git a/Peripheral/ch32v10x/inc/ch32v10x_conf.h b/Peripheral/ch32v10x/inc/ch32v10x_conf.h
+index 0ce9c92..7c51992 100644
+--- a/Peripheral/ch32v10x/inc/ch32v10x_conf.h
++++ b/Peripheral/ch32v10x/inc/ch32v10x_conf.h
+@@ -12,7 +12,6 @@
+ #ifndef __CH32V10x_CONF_H
+ #define __CH32V10x_CONF_H
+ 
+-#include "ch32v10x_it.h"
+ #include "ch32v10x_adc.h"
+ #include "ch32v10x_bkp.h"
+ #include "ch32v10x_crc.h"
+@@ -30,11 +29,24 @@
+ #include "ch32v10x_tim.h"
+ #include "ch32v10x_usart.h"
+ #include "ch32v10x_wwdg.h"
++/* Harmony OS has build error from types defined in USB headers, can't be used together for the moment. */
++#if !defined(__PIO_BUILD_HARMONY_LITEOS__)
+ #include "ch32v10x_usb.h"
+ #include "ch32v10x_usb_host.h"
++#endif
+ #include "ch32v10x_misc.h"
+ 
+ 
++/* RT Thread expects the interrupt header file from the project to be included */
++/* Support both our unified name and the old name */
++#if defined(__PIO_BUILD_RT_THREAD__)
++#if __has_include("ch32v_it.h")
++# include "ch32v_it.h"
++#elif __has_include("ch32v10x_it.h")
++# include "ch32v10x_it.h"
++#endif
++#endif
++
+ #endif /* __CH32V10x_CONF_H */
+ 
+ 

@@ -1,0 +1,99 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:56 +0100
+Subject: [PATCH 2/2] CH57x usbhost: drop casts that do not match the parameter
+ type
+
+The setup request tables were cast to (int8_t *) when passed to
+CopySetupReqPkg(), which takes a different pointer type; GCC warns about
+every call. The tables are passed as they are.
+
+diff --git a/Peripheral/ch57x/src/CH57x_usbhostBase.c b/Peripheral/ch57x/src/CH57x_usbhostBase.c
+index ce09bc5..9b64824 100644
+--- a/Peripheral/ch57x/src/CH57x_usbhostBase.c
++++ b/Peripheral/ch57x/src/CH57x_usbhostBase.c
+@@ -528,7 +528,7 @@ uint8_t CtrlGetDeviceDescr(void)
+     uint8_t len;
+ 
+     UsbDevEndp0Size = DEFAULT_ENDP0_SIZE;
+-    CopySetupReqPkg((int8_t *)SetupGetDevDescr);
++    CopySetupReqPkg(SetupGetDevDescr);
+     s = HostCtrlTransfer(Com_Buffer, &len); // 执行控制传输
+     if(s != ERR_SUCCESS)
+     {
+@@ -557,7 +557,7 @@ uint8_t CtrlGetConfigDescr(void)
+     uint8_t s;
+     uint8_t len;
+ 
+-    CopySetupReqPkg((int8_t *)SetupGetCfgDescr);
++    CopySetupReqPkg(SetupGetCfgDescr);
+     s = HostCtrlTransfer(Com_Buffer, &len); // 执行控制传输
+     if(s != ERR_SUCCESS)
+     {
+@@ -599,7 +599,7 @@ uint8_t CtrlSetUsbAddress(uint8_t addr)
+ {
+     uint8_t s;
+ 
+-    CopySetupReqPkg((int8_t *)SetupSetUsbAddr);
++    CopySetupReqPkg(SetupSetUsbAddr);
+     pSetupReq->wValue = addr;         // USB设备地址
+     s = HostCtrlTransfer(NULL, NULL); // 执行控制传输
+     if(s != ERR_SUCCESS)
+@@ -622,7 +622,7 @@ uint8_t CtrlSetUsbAddress(uint8_t addr)
+  */
+ uint8_t CtrlSetUsbConfig(uint8_t cfg)
+ {
+-    CopySetupReqPkg((int8_t *)SetupSetUsbConfig);
++    CopySetupReqPkg(SetupSetUsbConfig);
+     pSetupReq->wValue = cfg;               // USB设备配置
+     return (HostCtrlTransfer(NULL, NULL)); // 执行控制传输
+ }
+@@ -638,7 +638,7 @@ uint8_t CtrlSetUsbConfig(uint8_t cfg)
+  */
+ uint8_t CtrlClearEndpStall(uint8_t endp)
+ {
+-    CopySetupReqPkg((int8_t *)SetupClrEndpStall); // 清除端点的错误
++    CopySetupReqPkg(SetupClrEndpStall); // 清除端点的错误
+     pSetupReq->wIndex = endp;                     // 端点地址
+     return (HostCtrlTransfer(NULL, NULL));        // 执行控制传输
+ }
+@@ -654,7 +654,7 @@ uint8_t CtrlClearEndpStall(uint8_t endp)
+  */
+ uint8_t CtrlSetUsbIntercace(uint8_t cfg)
+ {
+-    CopySetupReqPkg((int8_t *)SetupSetUsbInterface);
++    CopySetupReqPkg(SetupSetUsbInterface);
+     pSetupReq->wValue = cfg;               // USB设备配置
+     return (HostCtrlTransfer(NULL, NULL)); // 执行控制传输
+ }
+diff --git a/Peripheral/ch57x/src/CH57x_usbhostClass.c b/Peripheral/ch57x/src/CH57x_usbhostClass.c
+index dc4cafb..ee95600 100644
+--- a/Peripheral/ch57x/src/CH57x_usbhostClass.c
++++ b/Peripheral/ch57x/src/CH57x_usbhostClass.c
+@@ -711,7 +711,7 @@ uint8_t CtrlGetHIDDeviceReport(uint8_t infc)
+     uint8_t s;
+     uint8_t len;
+ 
+-    CopySetupReqPkg((int8_t *)SetupSetHIDIdle);
++    CopySetupReqPkg(SetupSetHIDIdle);
+     pSetupReq->wIndex = infc;
+     s = HostCtrlTransfer(Com_Buffer, &len); // 执行控制传输
+     if(s != ERR_SUCCESS)
+@@ -719,7 +719,7 @@ uint8_t CtrlGetHIDDeviceReport(uint8_t infc)
+         return (s);
+     }
+ 
+-    CopySetupReqPkg((int8_t *)SetupGetHIDDevReport);
++    CopySetupReqPkg(SetupGetHIDDevReport);
+     pSetupReq->wIndex = infc;
+     s = HostCtrlTransfer(Com_Buffer, &len); // 执行控制传输
+     if(s != ERR_SUCCESS)
+@@ -744,7 +744,7 @@ uint8_t CtrlGetHubDescr(void)
+     uint8_t s;
+     uint8_t len;
+ 
+-    CopySetupReqPkg((int8_t *)SetupGetHubDescr);
++    CopySetupReqPkg(SetupGetHubDescr);
+     s = HostCtrlTransfer(Com_Buffer, &len); // 执行控制传输
+     if(s != ERR_SUCCESS)
+     {

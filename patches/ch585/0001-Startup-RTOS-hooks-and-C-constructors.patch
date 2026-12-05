@@ -1,0 +1,64 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:55:00 +0100
+Subject: [PATCH] Startup: RTOS hooks and C++ constructors
+
+The platform's RTOS builders define one of __PIO_BUILD_FREERTOS__,
+__PIO_BUILD_HARMONY_LITEOS__, __PIO_BUILD_RT_THREAD__ or
+__PIO_BUILD_TENCENT_OS__. The RTOS ports need a different start-up
+state than bare metal:
+
+- INTSYSCR (CSR 0x804): hardware stack and interrupt nesting as the
+  port's context switch expects them.
+- mstatus: stay in machine mode (MPP) so the ports' CSR instructions
+  work, FPU on where the core has one, and interrupts left off until
+  the scheduler starts.
+- RT-Thread: start at its 'entry', which calls main() later.
+
+With __PIO_CPP_SUPPORT__ (on by default, board_build.cpp_support) the
+startup code calls __libc_init_array so global C++ objects get
+constructed, and with __PIO_CPP_CALL_FINI__ also registers
+__libc_fini_array with atexit. CPP_Support/cpp_support.c provides weak
+_init/_fini for it.
+
+Without these defines the code is WCH's own.
+
+diff --git a/Startup/startup_ch585.S b/Startup/startup_ch585.S
+index e0fe74e..8aa723a 100644
+--- a/Startup/startup_ch585.S
++++ b/Startup/startup_ch585.S
+@@ -211,7 +211,11 @@ __highcode_init:
+ 	li t0, 0x1
+ 	csrw 0xbc1, t0
+ 	
++#if defined(__PIO_BUILD_FREERTOS__) || defined(__PIO_BUILD_HARMONY_LITEOS__) || defined(__PIO_BUILD_RT_THREAD__) || defined(__PIO_BUILD_TENCENT_OS__)
++    li t0, 0x1800
++#else
+     li t0, 0x88
++#endif
+     csrw mstatus, t0
+ 	la t0, _vector_base
+ 
+@@ -219,7 +223,22 @@ __highcode_init:
+     ori t0, t0, 3
+ 	csrw mtvec, t0
+ 
++  #if defined(__PIO_CPP_SUPPORT__)
++    /* register fini (destructor array) call at exit if wanted (bloats up RAM+Flash) */
++  #if defined(__PIO_CPP_CALL_FINI__)
++    la a0,__libc_fini_array
++    call atexit
++  #endif
++  /* call into C++ constructors now */
++    call __libc_init_array
++  #endif
++
++  #if defined(__PIO_BUILD_RT_THREAD__)
++  /* RT-Thread has special entry point, it will call our main() later */
++    la t0, entry
++  #else
+ 	la t0, main
++#endif
+ 	csrw mepc, t0
+ 	
+ 	mret

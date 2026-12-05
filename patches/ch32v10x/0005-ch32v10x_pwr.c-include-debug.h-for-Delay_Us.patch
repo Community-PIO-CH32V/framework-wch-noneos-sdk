@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 00:54:27 +0100
+Subject: [PATCH 5/5] ch32v10x_pwr.c: include debug.h for Delay_Us
+
+The PWR driver calls Delay_Init() and Delay_Us() from debug.c, but nothing
+declares it once conf.h no longer pulls in the project's interrupt
+header. Including debug.h still fails without the debug code
+(board_build.use_builtin_debug_code = no); ch32x035_pwr.c declares the
+prototypes instead, which is the better fix.
+
+diff --git a/Peripheral/ch32v10x/src/ch32v10x_pwr.c b/Peripheral/ch32v10x/src/ch32v10x_pwr.c
+index 17629a1..323556f 100644
+--- a/Peripheral/ch32v10x/src/ch32v10x_pwr.c
++++ b/Peripheral/ch32v10x/src/ch32v10x_pwr.c
+@@ -11,6 +11,7 @@
+ *******************************************************************************/
+ #include "ch32v10x_pwr.h"
+ #include "ch32v10x_rcc.h"
++#include "debug.h"
+ 
+ /* PWR registers bit mask */
+ /* CTLR register bit mask */
