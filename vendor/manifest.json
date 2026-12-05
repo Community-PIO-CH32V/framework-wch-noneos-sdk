@@ -1438,15 +1438,15 @@
     },
     "ch32l10x": {
       "package": "CH32L103EVT.ZIP",
-      "version": "V1.9",
+      "version": "V2.1",
       "page": "https://www.wch.cn/downloads/CH32L103EVT_ZIP.html",
       "page_en": "https://www.wch-ic.com/downloads/CH32L103EVT_ZIP.html",
       "source": {
         "kind": "openwch",
         "repo": "https://github.com/openwch/ch32l103",
-        "commit": "d55758e149a1f9098990275700165d82c6865d00"
+        "commit": "bcef80d0641a48218908bb0a5528c3e1aba546f9"
       },
-      "tag": "wch/ch32l10x/V1.9",
+      "tag": "wch/ch32l10x/V2.1",
       "files": [
         {
           "path": "Core/ch32l10x/core_riscv.c",
@@ -1658,9 +1658,7 @@
         },
         {
           "path": "Startup/startup_ch32l103.S",
-          "from": "EVT/EXAM/SRC/Startup/startup_ch32l103.S",
-          "commit": "f47f64988d84a65db21571e7fb7788e7157cc2bc",
-          "note": "held back at V1.6"
+          "from": "EVT/EXAM/SRC/Startup/startup_ch32l103.S"
         }
       ]
     },
