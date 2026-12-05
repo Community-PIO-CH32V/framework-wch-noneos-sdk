@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Sat, 5 Dec 2026 01:29:09 +0100
+Subject: [PATCH] Startup: call C++ constructors
+
+Global C++ objects were never constructed on this chip: the startup code
+went straight to main() and left them zero-initialised. Most other
+series have done this all along (it was added to CH32X3x5 and CH32V4x7
+in 366d3e9 and to CH58x in 9071e03 for the same reason).
+
+With __PIO_CPP_SUPPORT__ (on by default, board_build.cpp_support) the
+startup code now calls __libc_init_array, and with __PIO_CPP_CALL_FINI__
+also registers __libc_fini_array with atexit. CPP_Support/cpp_support.c
+provides weak _init/_fini for it. Without __PIO_CPP_SUPPORT__ the code
+is WCH's own.
+
+diff --git a/Startup/startup_ch643.S b/Startup/startup_ch643.S
+index 86c37a1..29de693 100644
+--- a/Startup/startup_ch643.S
++++ b/Startup/startup_ch643.S
+@@ -221,6 +221,16 @@ handle_reset:
+     ori t0, t0, 3           
+ 	csrw mtvec, t0
+ 
++    #if defined(__PIO_CPP_SUPPORT__)
++    /* register fini (destructor array) call at exit if wanted (bloats up RAM+Flash) */
++    #if defined(__PIO_CPP_CALL_FINI__)
++    la a0,__libc_fini_array
++    call atexit
++    #endif
++    /* call into C++ constructors now */
++    call __libc_init_array
++    #endif
++
+     jal  SystemInit
+ 	la t0, main
+ 	csrw mepc, t0
