@@ -185,11 +185,27 @@ reason; `docs/MAINTAINING.md` explains the tags, the manifest and the tool.
 
 ## Linker scripts (`platformio/ldscripts`)
 
-CH32V/X/L series use `Link.tpl`, filled in from the board's flash/RAM sizes.
-CH5xx, H417 and V4x7 have fixed scripts:
+Every series except the CH32H41x uses `Link.tpl`. The platform fills in the
+memory from the board's `upload` section and resolves the template's `@if`
+switches per series (`LD_LAYOUTS` in the platform's
+`builder/frameworks/noneos_sdk.py`). Each layout reproduces WCH's own linker
+script for that family; rendered with the old sizes, each is identical to the
+fixed script it replaced. The CH32V4x7 layout adds the RTOS symbols its
+FreeRTOS and RT-Thread ports need.
 
-* `Link_CH585.ld` is also used for CH584 but has 128K RAM; CH584 has 96K
-  (the right line is commented out).
-* `Link_CH58x.ld` fixes 448K flash / 32K RAM for every CH58x part.
-* `Link_CH32V4x7.ld` starts RAM at `0x20000000+1K`.
-* `Link_CH32H417_*.ld` have `RAM_CODE` and `RAM_LOAD` regions and `.loadcode`.
+Board keys (`upload`), one pair per real memory:
+
+| Key | Meaning |
+|---|---|
+| `offset_address`, `maximum_size` | CodeFlash (CH5xx DataFlash and bootloader are not part of it) |
+| `ram_offset_address`, `maximum_ram_size` | RAM; origin `0x20000000` unless given (CH57x: `0x20003800`) |
+| `ram_reserved_size` | bytes at the start of RAM the program must not use (CH32V4x7: 1K for the vector stack push) |
+| `ramx_offset_address`, `maximum_ramx_size` | CH56x RAMX, for `.dmadata` |
+
+Fixed along the way: CH584 has 96K RAM (it was linked as 128K); CH570 used
+the CH573's script (RAM at `0x20003800`, 18K) instead of its own 12K at
+`0x20000000`; CH32V4x7 used the generic CH32 template without WCH's 1K
+reservation; CH5xx `maximum_size` included DataFlash.
+
+The CH32H41x keeps `Link_CH32H417_v3f.ld` and `Link_CH32H417_v5f.ld`: both
+cores share flash and SRAM and the V5F has ITCM/DTCM, unlike every other chip.
