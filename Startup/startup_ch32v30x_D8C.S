@@ -343,14 +343,14 @@ handle_reset:
 	addi a1, a1, 4
 	bltu a1, a2, 1b
 2:
-    /* Clear bss section */
-    la a0, _sbss
-    la a1, _ebss
-    bgeu a0, a1, 2f
+/* Clear bss section */
+	la a0, _sbss
+	la a1, _ebss
+	bgeu a0, a1, 2f
 1:
-    sw zero, (a0)
-    addi a0, a0, 4
-    bltu a0, a1, 1b
+	sw zero, (a0)
+	addi a0, a0, 4
+	bltu a0, a1, 1b
 2:
     li t0, 0x1f
     csrw 0xbc0, t0
@@ -365,17 +365,17 @@ handle_reset:
     li t0, 0x7800
     csrw mstatus, t0
     #else /* regular */
-    li t0, 0x0b
-    csrw 0x804, t0
+	li t0, 0x0b
+	csrw 0x804, t0
 
     /* Enable floating point and interrupt */
-    li t0, 0x6088           
-    csrw mstatus, t0
+   	li t0, 0x6088           
+   	csrw mstatus, t0
     #endif
 
-     la t0, _vector_base
+ 	la t0, _vector_base
     ori t0, t0, 3           
-    csrw mtvec, t0
+	csrw mtvec, t0
 
     #if defined(__PIO_CPP_SUPPORT__)
     /* register fini (destructor array) call at exit if wanted (bloats up RAM+Flash) */
@@ -392,9 +392,9 @@ handle_reset:
     /* RT-Thread has special entry point, it will call our main() later */
     la t0, entry
     #else
-    la t0, main
+	la t0, main
     #endif
-    csrw mepc, t0
-    mret
+	csrw mepc, t0
+	mret
 
 

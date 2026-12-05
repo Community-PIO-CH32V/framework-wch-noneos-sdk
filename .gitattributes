@@ -1,0 +1,5 @@
+# Sources are kept as UTF-8 with LF line endings (see docs/MAINTAINING.md).
+* text=auto eol=lf
+*.a binary
+*.lib binary
+*.patch -text

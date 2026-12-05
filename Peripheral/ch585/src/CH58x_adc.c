@@ -15,24 +15,24 @@
 /*********************************************************************
  * @fn      ADC_DataCalib_Rough
  *
- * @brief   ²ÉÑùÊı¾İ´Öµ÷,»ñÈ¡Æ«²îÖµ,±ØĞëÏÈÅäÖÃADCºóµ÷ÓÃ´Ëº¯Êı»ñÈ¡Ğ£×¼Öµ
+ * @brief   é‡‡æ ·æ•°æ®ç²—è°ƒ,è·å–åå·®å€¼,å¿…é¡»å…ˆé…ç½®ADCåè°ƒç”¨æ­¤å‡½æ•°è·å–æ ¡å‡†å€¼
  *
  * @param   none
  *
- * @return  Æ«²î
+ * @return  åå·®
  */
-signed short ADC_DataCalib_Rough(void) // ²ÉÑùÊı¾İ´Öµ÷,»ñÈ¡Æ«²îÖµ
+signed short ADC_DataCalib_Rough(void) // é‡‡æ ·æ•°æ®ç²—è°ƒ,è·å–åå·®å€¼
 {
     uint16_t i;
     uint32_t sum = 0;
-    uint8_t  ch = 0;   // ±¸·İÍ¨µÀ
-    uint8_t  cfg = 0;   // ±¸·İ
+    uint8_t  ch = 0;   // å¤‡ä»½é€šé“
+    uint8_t  cfg = 0;   // å¤‡ä»½
 
     ch = R8_ADC_CHANNEL;
     cfg = R8_ADC_CFG;
 
-    R8_ADC_CFG |= RB_ADC_OFS_TEST; // ½øÈë²âÊÔÄ£Ê½
-    R8_ADC_CFG &= ~RB_ADC_DIFF_EN; // ¹Ø±Õ²î·Ö
+    R8_ADC_CFG |= RB_ADC_OFS_TEST; // è¿›å…¥æµ‹è¯•æ¨¡å¼
+    R8_ADC_CFG &= ~RB_ADC_DIFF_EN; // å…³é—­å·®åˆ†
 
     R8_ADC_CONVERT |= RB_ADC_START;
     while(R8_ADC_CONVERT & RB_ADC_START);
@@ -44,7 +44,7 @@ signed short ADC_DataCalib_Rough(void) // ²ÉÑùÊı¾İ´Öµ÷,»ñÈ¡Æ«²îÖµ
     }
     sum = (sum + 8) >> 4;
 
-    R8_ADC_CFG = cfg;  // »Ö¸´ÅäÖÃÖµ
+    R8_ADC_CFG = cfg;  // æ¢å¤é…ç½®å€¼
     R8_ADC_CHANNEL = ch;
 
     return (2048 - sum);
@@ -53,7 +53,7 @@ signed short ADC_DataCalib_Rough(void) // ²ÉÑùÊı¾İ´Öµ÷,»ñÈ¡Æ«²îÖµ
 /*********************************************************************
  * @fn      ADC_ExtSingleChSampInit
  *
- * @brief   Íâ²¿ĞÅºÅµ¥Í¨µÀ²ÉÑù³õÊ¼»¯
+ * @brief   å¤–éƒ¨ä¿¡å·å•é€šé“é‡‡æ ·åˆå§‹åŒ–
  *
  * @param   sp  - refer to ADC_SampClkTypeDef
  * @param   ga  - refer to ADC_SignalPGATypeDef
@@ -77,7 +77,7 @@ void ADC_ExtSingleChSampInit(ADC_SampClkTypeDef sp, ADC_SignalPGATypeDef ga)
 /*********************************************************************
  * @fn      ADC_ExtDiffChSampInit
  *
- * @brief   Íâ²¿ĞÅºÅ²î·ÖÍ¨µÀ²ÉÑù³õÊ¼»¯
+ * @brief   å¤–éƒ¨ä¿¡å·å·®åˆ†é€šé“é‡‡æ ·åˆå§‹åŒ–
  *
  * @param   sp  - refer to ADC_SampClkTypeDef
  * @param   ga  - refer to ADC_SignalPGATypeDef
@@ -101,7 +101,7 @@ void ADC_ExtDiffChSampInit(ADC_SampClkTypeDef sp, ADC_SignalPGATypeDef ga)
 /*********************************************************************
  * @fn      ADC_InterTSSampInit
  *
- * @brief   ÄÚÖÃÎÂ¶È´«¸ĞÆ÷²ÉÑù³õÊ¼»¯
+ * @brief   å†…ç½®æ¸©åº¦ä¼ æ„Ÿå™¨é‡‡æ ·åˆå§‹åŒ–
  *
  * @param   none
  *
@@ -119,7 +119,7 @@ void ADC_InterTSSampInit(void)
 /*********************************************************************
  * @fn      ADC_InterBATSampInit
  *
- * @brief   ÄÚÖÃµç³ØµçÑ¹²ÉÑù³õÊ¼»¯
+ * @brief   å†…ç½®ç”µæ± ç”µå‹é‡‡æ ·åˆå§‹åŒ–
  *
  * @param   none
  *
@@ -129,14 +129,14 @@ void ADC_InterBATSampInit(void)
 {
     R8_TKEY_CFG &= ~RB_TKEY_PWR_ON;
     R8_ADC_CHANNEL = CH_INTE_VBAT;
-    R8_ADC_CFG = RB_ADC_POWER_ON | RB_ADC_BUF_EN | (0 << 4); // Ê¹ÓÃ-12dBÄ£Ê½
+    R8_ADC_CFG = RB_ADC_POWER_ON | RB_ADC_BUF_EN | (0 << 4); // ä½¿ç”¨-12dBæ¨¡å¼
     R8_ADC_CONVERT &= ~RB_ADC_PGA_GAIN2;
 }
 
 /*********************************************************************
  * @fn      TouchKey_ChSampInit
  *
- * @brief   ´¥Ãş°´¼üÍ¨µÀ²ÉÑù³õÊ¼»¯
+ * @brief   è§¦æ‘¸æŒ‰é”®é€šé“é‡‡æ ·åˆå§‹åŒ–
  *
  * @param   none
  *
@@ -152,11 +152,11 @@ void TouchKey_ChSampInit(void)
 /*********************************************************************
  * @fn      ADC_ExcutSingleConver
  *
- * @brief   ADCÖ´ĞĞµ¥´Î×ª»»
+ * @brief   ADCæ‰§è¡Œå•æ¬¡è½¬æ¢
  *
  * @param   none
  *
- * @return  ADC×ª»»ºóµÄÊı¾İ
+ * @return  ADCè½¬æ¢åçš„æ•°æ®
  */
 uint16_t ADC_ExcutSingleConver(void)
 {
@@ -170,12 +170,12 @@ uint16_t ADC_ExcutSingleConver(void)
 /*********************************************************************
  * @fn      TouchKey_ExcutSingleConver
  *
- * @brief   TouchKey×ª»»ºóÊı¾İ
+ * @brief   TouchKeyè½¬æ¢åæ•°æ®
  *
- * @param   charg   - Touchkey³äµçÊ±¼ä,5bitsÓĞĞ§, t=charg*Tadc
- * @param   disch   - Touchkey·ÅµçÊ±¼ä,3bitsÓĞĞ§, t=disch*Tadc
+ * @param   charg   - Touchkeyå……ç”µæ—¶é—´,5bitsæœ‰æ•ˆ, t=charg*Tadc
+ * @param   disch   - Touchkeyæ”¾ç”µæ—¶é—´,3bitsæœ‰æ•ˆ, t=disch*Tadc
  *
- * @return  µ±Ç°TouchKeyµÈĞ§Êı¾İ
+ * @return  å½“å‰TouchKeyç­‰æ•ˆæ•°æ®
  */
 uint16_t TouchKey_ExcutSingleConver(uint8_t charg, uint8_t disch)
 {
@@ -188,9 +188,9 @@ uint16_t TouchKey_ExcutSingleConver(uint8_t charg, uint8_t disch)
 /*********************************************************************
  * @fn      ADC_AutoConverCycle
  *
- * @brief   ÉèÖÃÁ¬Ğø ADCµÄÖÜÆÚ
+ * @brief   è®¾ç½®è¿ç»­ ADCçš„å‘¨æœŸ
  *
- * @param   cycle   - ²ÉÑùÖÜÆÚ¼ÆËã·½·¨Îª(256-cycle)*16*Tsys
+ * @param   cycle   - é‡‡æ ·å‘¨æœŸè®¡ç®—æ–¹æ³•ä¸º(256-cycle)*16*Tsys
  *
  * @return  none
  */
@@ -202,12 +202,12 @@ void ADC_AutoConverCycle(uint8_t cycle)
 /*********************************************************************
  * @fn      ADC_DMACfg
  *
- * @brief   ÅäÖÃDMA¹¦ÄÜ
+ * @brief   é…ç½®DMAåŠŸèƒ½
  *
- * @param   s           - ÊÇ·ñ´ò¿ªDMA¹¦ÄÜ
- * @param   startAddr   - DMA ÆğÊ¼µØÖ·
- * @param   endAddr     - DMA ½áÊøµØÖ·
- * @param   m           - ÅäÖÃDMAÄ£Ê½
+ * @param   s           - æ˜¯å¦æ‰“å¼€DMAåŠŸèƒ½
+ * @param   startAddr   - DMA èµ·å§‹åœ°å€
+ * @param   endAddr     - DMA ç»“æŸåœ°å€
+ * @param   m           - é…ç½®DMAæ¨¡å¼
  *
  * @return  none
  */
@@ -260,11 +260,11 @@ int adc_to_temperature_celsius(uint16_t adc_val)
 /*********************************************************************
  * @fn      ADC_VoltConverSignalPGA_MINUS_12dB
  *
- * @brief   -12dBÔöÒæÊ±ADCµ¥¶Ë²ÉÑùÖµ×ª»»³ÉµçÑ¹(mV)
+ * @brief   -12dBå¢ç›Šæ—¶ADCå•ç«¯é‡‡æ ·å€¼è½¬æ¢æˆç”µå‹(mV)
  *
- * @param   adc_data - ADC²ÉÑùÖµ
+ * @param   adc_data - ADCé‡‡æ ·å€¼
  *
- * @return  µçÑ¹(mV)
+ * @return  ç”µå‹(mV)
  */
 int ADC_VoltConverSignalPGA_MINUS_12dB(uint16_t adc_data)
 {
@@ -274,11 +274,11 @@ int ADC_VoltConverSignalPGA_MINUS_12dB(uint16_t adc_data)
 /*********************************************************************
  * @fn      ADC_VoltConverSignalPGA_MINUS_6dB
  *
- * @brief   -6dBÔöÒæÊ±ADCµ¥¶Ë²ÉÑùÖµ×ª»»³ÉµçÑ¹(mV)
+ * @brief   -6dBå¢ç›Šæ—¶ADCå•ç«¯é‡‡æ ·å€¼è½¬æ¢æˆç”µå‹(mV)
  *
- * @param   adc_data - ADC²ÉÑùÖµ
+ * @param   adc_data - ADCé‡‡æ ·å€¼
  *
- * @return  µçÑ¹(mV)
+ * @return  ç”µå‹(mV)
  */
 int ADC_VoltConverSignalPGA_MINUS_6dB(uint16_t adc_data)
 {
@@ -288,11 +288,11 @@ int ADC_VoltConverSignalPGA_MINUS_6dB(uint16_t adc_data)
 /*********************************************************************
  * @fn      ADC_VoltConverSignalPGA_0dB
  *
- * @brief   0dBÔöÒæÊ±ADCµ¥¶Ë²ÉÑùÖµ×ª»»³ÉµçÑ¹(mV)
+ * @brief   0dBå¢ç›Šæ—¶ADCå•ç«¯é‡‡æ ·å€¼è½¬æ¢æˆç”µå‹(mV)
  *
- * @param   adc_data - ADC²ÉÑùÖµ
+ * @param   adc_data - ADCé‡‡æ ·å€¼
  *
- * @return  µçÑ¹(mV)
+ * @return  ç”µå‹(mV)
  */
 int ADC_VoltConverSignalPGA_0dB(uint16_t adc_data)
 {
@@ -302,11 +302,11 @@ int ADC_VoltConverSignalPGA_0dB(uint16_t adc_data)
 /*********************************************************************
  * @fn      ADC_VoltConverSignalPGA_6dB
  *
- * @brief   6dBÔöÒæÊ±ADCµ¥¶Ë²ÉÑùÖµ×ª»»³ÉµçÑ¹(mV)
+ * @brief   6dBå¢ç›Šæ—¶ADCå•ç«¯é‡‡æ ·å€¼è½¬æ¢æˆç”µå‹(mV)
  *
- * @param   adc_data - ADC²ÉÑùÖµ
+ * @param   adc_data - ADCé‡‡æ ·å€¼
  *
- * @return  µçÑ¹(mV)
+ * @return  ç”µå‹(mV)
  */
 int ADC_VoltConverSignalPGA_6dB(uint16_t adc_data)
 {
@@ -316,11 +316,11 @@ int ADC_VoltConverSignalPGA_6dB(uint16_t adc_data)
 /*********************************************************************
  * @fn      ADC_VoltConverSignalPGA_12dB
  *
- * @brief   12dBÔöÒæÊ±ADCµ¥¶Ë²ÉÑùÖµ×ª»»³ÉµçÑ¹(mV)
+ * @brief   12dBå¢ç›Šæ—¶ADCå•ç«¯é‡‡æ ·å€¼è½¬æ¢æˆç”µå‹(mV)
  *
- * @param   adc_data - ADC²ÉÑùÖµ
+ * @param   adc_data - ADCé‡‡æ ·å€¼
  *
- * @return  µçÑ¹(mV)
+ * @return  ç”µå‹(mV)
  */
 int ADC_VoltConverSignalPGA_12dB(uint16_t adc_data)
 {
@@ -330,11 +330,11 @@ int ADC_VoltConverSignalPGA_12dB(uint16_t adc_data)
 /*********************************************************************
  * @fn      ADC_VoltConverSignalPGA_18dB
  *
- * @brief   18dBÔöÒæÊ±ADCµ¥¶Ë²ÉÑùÖµ×ª»»³ÉµçÑ¹(mV)
+ * @brief   18dBå¢ç›Šæ—¶ADCå•ç«¯é‡‡æ ·å€¼è½¬æ¢æˆç”µå‹(mV)
  *
- * @param   adc_data - ADC²ÉÑùÖµ
+ * @param   adc_data - ADCé‡‡æ ·å€¼
  *
- * @return  µçÑ¹(mV)
+ * @return  ç”µå‹(mV)
  */
 int ADC_VoltConverSignalPGA_18dB(uint16_t adc_data)
 {
@@ -344,11 +344,11 @@ int ADC_VoltConverSignalPGA_18dB(uint16_t adc_data)
 /*********************************************************************
  * @fn      ADC_VoltConverSignalPGA_24dB
  *
- * @brief   24dBÔöÒæÊ±ADCµ¥¶Ë²ÉÑùÖµ×ª»»³ÉµçÑ¹(mV)
+ * @brief   24dBå¢ç›Šæ—¶ADCå•ç«¯é‡‡æ ·å€¼è½¬æ¢æˆç”µå‹(mV)
  *
- * @param   adc_data - ADC²ÉÑùÖµ
+ * @param   adc_data - ADCé‡‡æ ·å€¼
  *
- * @return  µçÑ¹(mV)
+ * @return  ç”µå‹(mV)
  */
 int ADC_VoltConverSignalPGA_24dB(uint16_t adc_data)
 {
@@ -358,11 +358,11 @@ int ADC_VoltConverSignalPGA_24dB(uint16_t adc_data)
 /*********************************************************************
  * @fn      ADC_VoltConverDiffPGA_MINUS_12dB
  *
- * @brief   -12dBÔöÒæÊ±ADC²î·Ö²ÉÑùÖµ×ª»»³ÉµçÑ¹(mV)
+ * @brief   -12dBå¢ç›Šæ—¶ADCå·®åˆ†é‡‡æ ·å€¼è½¬æ¢æˆç”µå‹(mV)
  *
- * @param   adc_data - ADC²ÉÑùÖµ
+ * @param   adc_data - ADCé‡‡æ ·å€¼
  *
- * @return  µçÑ¹(mV)
+ * @return  ç”µå‹(mV)
  */
 int ADC_VoltConverDiffPGA_MINUS_12dB(uint16_t adc_data)
 {
@@ -372,11 +372,11 @@ int ADC_VoltConverDiffPGA_MINUS_12dB(uint16_t adc_data)
 /*********************************************************************
  * @fn      ADC_VoltConverDiffPGA_MINUS_6dB
  *
- * @brief   -6dBÔöÒæÊ±ADC²î·Ö²ÉÑùÖµ×ª»»³ÉµçÑ¹(mV)
+ * @brief   -6dBå¢ç›Šæ—¶ADCå·®åˆ†é‡‡æ ·å€¼è½¬æ¢æˆç”µå‹(mV)
  *
- * @param   adc_data - ADC²ÉÑùÖµ
+ * @param   adc_data - ADCé‡‡æ ·å€¼
  *
- * @return  µçÑ¹(mV)
+ * @return  ç”µå‹(mV)
  */
 int ADC_VoltConverDiffPGA_MINUS_6dB(uint16_t adc_data)
 {
@@ -386,11 +386,11 @@ int ADC_VoltConverDiffPGA_MINUS_6dB(uint16_t adc_data)
 /*********************************************************************
  * @fn      ADC_VoltConverDiffPGA_0dB
  *
- * @brief   0dBÔöÒæÊ±ADC²î·Ö²ÉÑùÖµ×ª»»³ÉµçÑ¹(mV)
+ * @brief   0dBå¢ç›Šæ—¶ADCå·®åˆ†é‡‡æ ·å€¼è½¬æ¢æˆç”µå‹(mV)
  *
- * @param   adc_data - ADC²ÉÑùÖµ
+ * @param   adc_data - ADCé‡‡æ ·å€¼
  *
- * @return  µçÑ¹(mV)
+ * @return  ç”µå‹(mV)
  */
 int ADC_VoltConverDiffPGA_0dB(uint16_t adc_data)
 {
@@ -400,11 +400,11 @@ int ADC_VoltConverDiffPGA_0dB(uint16_t adc_data)
 /*********************************************************************
  * @fn      ADC_VoltConverDiffPGA_6dB
  *
- * @brief   6dBÔöÒæÊ±ADC²î·Ö²ÉÑùÖµ×ª»»³ÉµçÑ¹(mV)
+ * @brief   6dBå¢ç›Šæ—¶ADCå·®åˆ†é‡‡æ ·å€¼è½¬æ¢æˆç”µå‹(mV)
  *
- * @param   adc_data - ADC²ÉÑùÖµ
+ * @param   adc_data - ADCé‡‡æ ·å€¼
  *
- * @return  µçÑ¹(mV)
+ * @return  ç”µå‹(mV)
  */
 int ADC_VoltConverDiffPGA_6dB(uint16_t adc_data)
 {
@@ -414,11 +414,11 @@ int ADC_VoltConverDiffPGA_6dB(uint16_t adc_data)
 /*********************************************************************
  * @fn      ADC_VoltConverDiffPGA_12dB
  *
- * @brief   12dBÔöÒæÊ±ADC²î·Ö²ÉÑùÖµ×ª»»³ÉµçÑ¹(mV)
+ * @brief   12dBå¢ç›Šæ—¶ADCå·®åˆ†é‡‡æ ·å€¼è½¬æ¢æˆç”µå‹(mV)
  *
- * @param   adc_data - ADC²ÉÑùÖµ
+ * @param   adc_data - ADCé‡‡æ ·å€¼
  *
- * @return  µçÑ¹(mV)
+ * @return  ç”µå‹(mV)
  */
 int ADC_VoltConverDiffPGA_12dB(uint16_t adc_data)
 {
@@ -428,11 +428,11 @@ int ADC_VoltConverDiffPGA_12dB(uint16_t adc_data)
 /*********************************************************************
  * @fn      ADC_VoltConverDiffPGA_18dB
  *
- * @brief   18dBÔöÒæÊ±ADC²î·Ö²ÉÑùÖµ×ª»»³ÉµçÑ¹(mV)
+ * @brief   18dBå¢ç›Šæ—¶ADCå·®åˆ†é‡‡æ ·å€¼è½¬æ¢æˆç”µå‹(mV)
  *
- * @param   adc_data - ADC²ÉÑùÖµ
+ * @param   adc_data - ADCé‡‡æ ·å€¼
  *
- * @return  µçÑ¹(mV)
+ * @return  ç”µå‹(mV)
  */
 int ADC_VoltConverDiffPGA_18dB(uint16_t adc_data)
 {
@@ -442,11 +442,11 @@ int ADC_VoltConverDiffPGA_18dB(uint16_t adc_data)
 /*********************************************************************
  * @fn      ADC_VoltConverDiffPGA_24dB
  *
- * @brief   24dBÔöÒæÊ±ADC²î·Ö²ÉÑùÖµ×ª»»³ÉµçÑ¹(mV)
+ * @brief   24dBå¢ç›Šæ—¶ADCå·®åˆ†é‡‡æ ·å€¼è½¬æ¢æˆç”µå‹(mV)
  *
- * @param   adc_data - ADC²ÉÑùÖµ
+ * @param   adc_data - ADCé‡‡æ ·å€¼
  *
- * @return  µçÑ¹(mV)
+ * @return  ç”µå‹(mV)
  */
 int ADC_VoltConverDiffPGA_24dB(uint16_t adc_data)
 {

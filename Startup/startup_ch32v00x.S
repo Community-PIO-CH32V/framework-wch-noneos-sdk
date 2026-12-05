@@ -171,7 +171,7 @@ handle_reset:
     la t0, _start
     ori t0, t0, 3
     csrw mtvec, t0
-
+  
     #if defined(__PIO_CPP_SUPPORT__)
     /* register fini (destructor array) call at exit if wanted (bloats up RAM+Flash) */
     #if defined(__PIO_CPP_CALL_FINI__)

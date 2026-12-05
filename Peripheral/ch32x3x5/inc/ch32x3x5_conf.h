@@ -6,7 +6,7 @@
 * Description        : Library configuration file.
 *********************************************************************************
 * Copyright (c) 2021 Nanjing Qinheng Microelectronics Co., Ltd.
-* Attention: This software (modified or not) and binary are used for
+* Attention: This software (modified or not) and binary are used for 
 * microcontroller manufactured by Nanjing Qinheng Microelectronics.
 *******************************************************************************/
 #ifndef __CH32X3x5_CONF_H
@@ -38,8 +38,13 @@
 #if __has_include("ch32v_it.h")
 # include "ch32v_it.h"
 #elif __has_include("ch32x3x5_it.h")
-# include "ch32x3x5_it.h"
+#include "ch32x3x5_it.h"
 #endif
 #endif
 
 #endif /* __CH32X3x5_CONF_H */
+
+
+	
+	
+	

@@ -65,7 +65,7 @@
 #include "ISP585.h"
 
  /**
-  * @brief  ÏµÍ³Ö÷ÆµÊ±ÖÓ£¨Hz£©
+  * @brief  ç³»ç»Ÿä¸»é¢‘æ—¶é’Ÿï¼ˆHzï¼‰
   */
 #ifndef  SYSCLK_FREQ
 #define  SYSCLK_FREQ    CLK_SOURCE_HSE_PLL_62_4MHz
@@ -79,7 +79,7 @@
 #endif
 
 /**
- * @brief  32KÊ±ÖÓ£¨Hz£©
+ * @brief  32Kæ—¶é’Ÿï¼ˆHzï¼‰
  */
 #ifdef CLK_OSC32K
 #if ( CLK_OSC32K == 1 )

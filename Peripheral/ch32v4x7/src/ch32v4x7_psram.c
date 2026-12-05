@@ -227,7 +227,7 @@ void PSRAMDMASet(uint32_t *pBuffer,uint32_t WrReAddr,PSRAMDMATypeDef *PSRAMDMASt
  * @brief   PSRAM clear FIFO mode selection 
  *
  * @param   CFIFO - PSRAM_CFIFO_BTWWRRD :The read FIFO is cleared only when the written address matches the address in the read buffer
- *                  PSRAM_CFIFO_WRADD ¡êowriting to any PSRAM address clears the read FIFO 
+ *                  PSRAM_CFIFO_WRADD ï¿¡owriting to any PSRAM address clears the read FIFO 
  *
  * @return  none
  */

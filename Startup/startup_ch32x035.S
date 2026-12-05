@@ -245,7 +245,7 @@ handle_reset:
     /* RT-Thread has special entry point, it will call our main() later */
     la t0, entry
     #else
-    la t0, main
+	la t0, main
     #endif
 	csrw mepc, t0
 	mret

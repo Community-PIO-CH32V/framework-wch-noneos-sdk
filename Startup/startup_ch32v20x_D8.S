@@ -263,12 +263,12 @@ handle_reset:
     csrw mstatus, t0
     #else
     /* Enable nested and hardware stack */
-    li t0, 0x3
-    csrw 0x804, t0
+	li t0, 0x3
+	csrw 0x804, t0
 
     /* Enable interrupt */
-    li t0, 0x88           
-    csrw mstatus, t0
+   	li t0, 0x88           
+   	csrw mstatus, t0
     #endif
 
 /* Configure the interrupt vector table recognition mode and entry address mode */
@@ -290,7 +290,7 @@ handle_reset:
     /* RT-Thread has special entry point, it will call our main() later */
     la t0, entry
     #else
-    la t0, main
+	la t0, main
     #endif
 	csrw mepc, t0
 	mret

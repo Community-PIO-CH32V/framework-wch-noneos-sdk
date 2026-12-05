@@ -41,7 +41,7 @@
 #if __has_include("ch32v_it.h")
 # include "ch32v_it.h"
 #elif __has_include("ch32x035_it.h")
-# include "ch32x035_it.h"
+#include "ch32x035_it.h"
 #endif
 #endif
 
