@@ -3026,15 +3026,15 @@
     },
     "ch572": {
       "package": "CH572EVT.ZIP",
-      "version": "V1.3",
+      "version": "V1.5",
       "page": "https://www.wch.cn/downloads/CH572EVT_ZIP.html",
       "page_en": "https://www.wch-ic.com/downloads/CH572EVT_ZIP.html",
       "source": {
         "kind": "openwch",
         "repo": "https://github.com/openwch/ch570",
-        "commit": "1e34c9450cd6df390153952c097cd09dd8a91aed"
+        "commit": "432b527f0aad18941e706a09b3810112ac34f175"
       },
-      "tag": "wch/ch572/V1.3",
+      "tag": "wch/ch572/V1.5",
       "files": [
         {
           "path": "Core/ch572/core_riscv.h",
@@ -3105,10 +3105,6 @@
           "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/CH57x_usbhost.h"
         },
         {
-          "path": "Peripheral/ch572/inc/ISP572.h",
-          "from": "EVT/EXAM/SRC/StdPeriphDriver/inc/ISP572.h"
-        },
-        {
           "path": "Peripheral/ch572/src/CH57x_clk.c",
           "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_clk.c"
         },
@@ -3167,10 +3163,6 @@
         {
           "path": "Peripheral/ch572/src/CH57x_usbhostClass.c",
           "from": "EVT/EXAM/SRC/StdPeriphDriver/CH57x_usbhostClass.c"
-        },
-        {
-          "path": "Peripheral/ch572/src/libISP572.a",
-          "from": "EVT/EXAM/SRC/StdPeriphDriver/libISP572.a"
         },
         {
           "path": "Startup/startup_ch572.S",
