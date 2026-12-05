@@ -42,21 +42,23 @@ the working tree. It fails if any file was edited without a patch.
 
 ## Updating a series to a new WCH release
 
-1. Find the release in WCH's GitHub mirror (`github.com/openwch/<chip>`,
-   commit messages name the release) and note the commit.
-2. In `vendor/manifest.json` set `version`, `tag` (`wch/<series>/<version>`)
-   and `source.commit`. Check the file list against the release: new files,
-   removed files, renames. Drop `commit`/`note` from files that were held back
-   if the new release should replace them too.
-3. `python tools/wch_sdk.py tag <series>` creates the new baseline tag.
-   `git diff wch/<series>/<old> wch/<series>/<new>` now shows exactly what WCH
-   changed.
-4. `python tools/wch_sdk.py apply <series>` writes the new release with our
-   patches. If a patch no longer applies, WCH changed that spot: redo the
-   change on the new file and regenerate the patch. If WCH fixed the problem
-   themselves, delete the patch.
-5. `check`, build the examples (also the RTOS ones), commit, and push the new
-   tag: `git push origin wch/<series>/<version>`.
+1. Find the release in WCH's GitHub mirror (`github.com/openwch/<chip>`;
+   commit messages name the release).
+2. `python tools/wch_sdk.py update <series> <commit> <version>`, e.g.
+   `update ch32v30x 39c03f8 V3.2`. It
+   - maps the release's files onto ours (new files in the same folders are
+     added, vanished ones removed, held-back files move to the release),
+   - updates `vendor/manifest.json` and creates the tag
+     `wch/<series>/<version>`,
+   - rebases our patches from the old release onto the new one (`git am`
+     onto the old tag, `git rebase --onto` the new one) and writes the result.
+   A patch that WCH made unnecessary is dropped. If one conflicts, the tool
+   stops and names the scratch repository: resolve there, `git add`,
+   `git rebase --continue` (or `--skip` if WCH fixed it), then
+   `update <series> --resume <repo>`.
+3. Read `git diff wch/<series>/<old> wch/<series>/<new>` for what WCH changed,
+   `check`, build the examples (also the RTOS ones), commit, and push the tag:
+   `git push origin wch/<series>/<version>`.
 
 Where WCH publishes no history (CH573, CH32V205 V1.1), `source.kind` is
 `history`: the baseline is taken from a commit in this repository, with our

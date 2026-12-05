@@ -20,6 +20,9 @@ Commands
     diff  <series>      show working tree vs baseline
     record <series> [file...] -m/-F
                         save what differs from tag + patches as the next patch
+    update <series> <commit> <version>
+                        move to another WCH release: new file list and tag,
+                        our patches rebased onto it (stops on a conflict)
 
 Needs git and Python 3.8+. Upstream repositories are cloned without file
 contents into .cache/ and fetch only the files that are needed.
@@ -276,6 +279,142 @@ def cmd_record(args):
     print(f"{Path(name).relative_to(ROOT)}: {', '.join(changed)}")
 
 
+def scratch_repo(path: Path):
+    git("init", "-q", str(path))
+    for k, v in (("core.autocrlf", "false"), ("core.eol", "lf"), ("user.name", "Community-PIO-CH32V"),
+                 ("user.email", "noreply@github.com"), ("am.keepcr", "false")):
+        git("config", k, v, cwd=path)
+
+
+def commit_files(repo: Path, files: dict, message: str):
+    """Make the work tree exactly `files` and commit it."""
+    git("rm", "-r", "-q", "--ignore-unmatch", ".", cwd=repo)  # index and work tree
+    for path, data in files.items():
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_bytes(data)
+    git("add", "-A", cwd=repo)
+    git("commit", "-q", "--allow-empty", "-m", message, cwd=repo)
+
+
+def new_file_list(entry, repo: Path, commit: str):
+    """Map the files of a new upstream release onto our paths, like the old one."""
+    tree = {}
+    for line in git("ls-tree", "-r", commit, cwd=repo).stdout.decode("utf-8", "replace").splitlines():
+        meta, path = line.split("\t", 1)
+        tree[path] = meta.split()[2]
+    by_dir = {}
+    for p in tree:
+        by_dir.setdefault(p.rsplit("/", 1)[0], []).append(p)
+    files, notes = [], []
+    dir_map = {}
+    for f in entry["files"]:
+        up, ours = f["from"], f["path"]
+        dir_map.setdefault(up.rsplit("/", 1)[0], set()).add(ours.rsplit("/", 1)[0])
+        if up in tree:
+            files.append({"path": ours, "from": up})
+            continue
+        same = [p for p in by_dir.get(up.rsplit("/", 1)[0], []) if p.rsplit("/", 1)[1].lower() == up.rsplit("/", 1)[1].lower()]
+        if same:
+            files.append({"path": ours, "from": same[0]})
+            notes.append(f"renamed upstream: {up} -> {same[0]}")
+        else:
+            notes.append(f"gone upstream, removed: {ours}")
+    known = {f["from"] for f in files} | {f["from"] for f in entry["files"]}
+    for up_dir, our_dirs in sorted(dir_map.items()):
+        # only folders that map 1:1 (not Startup or an example's User/ folder)
+        if len(our_dirs) != 1 or up_dir.endswith("/Startup") or up_dir.endswith("/User"):
+            continue
+        our_dir = next(iter(our_dirs))
+        for p in sorted(by_dir.get(up_dir, [])):
+            if p not in known and not p.lower().endswith(".ld"):
+                files.append({"path": f"{our_dir}/{p.rsplit('/', 1)[1]}", "from": p})
+                notes.append(f"new upstream, added: {our_dir}/{p.rsplit('/', 1)[1]}")
+    return files, notes
+
+
+def export_patches(name, repo: Path, base: str):
+    """Write the commits after `base` in `repo` as patches/<name>/."""
+    out = PATCHES / name
+    for p in patch_files(name):
+        p.unlink()
+    count = int(git("rev-list", "--count", f"{base}..HEAD", cwd=repo).stdout.decode().strip())
+    if count:
+        out.mkdir(parents=True, exist_ok=True)
+        git("format-patch", "-q", "--zero-commit", "--no-signature", "--no-stat", "-o", str(out), base, cwd=repo)
+    return count
+
+
+def write_series(name, entry, old_paths=()):
+    """Write tag + patches into the tree; delete files the series no longer has."""
+    want = expected(name, entry)
+    for path, data in want.items():
+        (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
+        (ROOT / path).write_bytes(data)
+    for path in set(old_paths) - set(want):
+        if (ROOT / path).exists():
+            (ROOT / path).unlink()
+
+
+def cmd_update(args):
+    manifest = load_manifest()
+    entry = manifest["series"][args.series]
+    if args.resume:
+        repo = Path(args.resume)
+        if (repo / ".git" / "rebase-merge").exists() or (repo / ".git" / "rebase-apply").exists():
+            raise SystemExit(f"{repo}: the rebase is not finished (resolve, 'git add', 'git rebase --continue')")
+        n = export_patches(args.series, repo, "new-release")
+        write_series(args.series, entry, json.loads((repo / ".git" / "old-paths.json").read_text()))
+        print(f"{args.series}: {n} patches exported from {repo}; run 'check {args.series}' and build")
+        return
+    src = entry["source"]
+    if src["kind"] != "openwch":
+        raise SystemExit(f"{args.series}: source kind {src['kind']!r} has no upstream history to update from")
+    up = upstream_repo(src["repo"])
+    git("fetch", "-q", "--filter=blob:none", "origin", cwd=up, retries=3)
+    commit = git("rev-parse", "--verify", f"{args.commit}^{{commit}}", cwd=up).stdout.decode().strip()
+    old_entry = json.loads(json.dumps(entry))
+    old_paths = series_paths(old_entry)
+    old_files = tree_files(old_entry["tag"], old_paths)
+    files, notes = new_file_list(entry, up, commit)
+    for n in notes:
+        print("  " + n)
+    entry.update(version=args.version, tag=f"wch/{args.series}/{args.version}", files=files)
+    entry["source"]["commit"] = commit
+    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
+    cmd_tag(argparse.Namespace(series=[args.series], force=args.force))
+    new_files = tree_files(entry["tag"], series_paths(entry))
+
+    repo = Path(tempfile.mkdtemp(prefix=f"wch-{args.series}-"))
+    scratch_repo(repo)
+    (repo / ".git" / "old-paths.json").write_text(json.dumps(old_paths))
+    commit_files(repo, old_files, f"{old_entry['tag']}")
+    git("tag", "old-release", cwd=repo)
+    patches = patch_files(args.series)
+    if patches:
+        r = git("am", "-q", "--whitespace=nowarn", *map(str, patches), cwd=repo, check=False)
+        if r.returncode:
+            raise SystemExit(f"patches do not apply to {old_entry['tag']} (run 'check' first):\n{r.stderr.decode()}")
+    git("branch", "patched", cwd=repo)
+    git("checkout", "-q", "old-release", cwd=repo)
+    commit_files(repo, new_files, entry["tag"])
+    git("tag", "new-release", cwd=repo)
+    git("checkout", "-q", "patched", cwd=repo)
+    r = git("rebase", "-q", "--onto", "new-release", "old-release", cwd=repo, check=False)
+    if r.returncode:
+        status = git("status", "--short", cwd=repo).stdout.decode()
+        current = (repo / ".git" / "rebase-merge" / "message")
+        subject = current.read_text(encoding="utf-8").splitlines()[0] if current.exists() else "?"
+        print(f"\nPatch '{subject}' conflicts with {entry['tag']}:\n{status}")
+        print(f"Resolve in {repo} ('git add', 'git rebase --continue'; 'git rebase --skip' if WCH fixed it),\n"
+              f"then: python tools/wch_sdk.py update {args.series} --resume {repo}")
+        raise SystemExit(1)
+    n = export_patches(args.series, repo, "new-release")
+    write_series(args.series, entry, old_paths)
+    dropped = len(patches) - n
+    print(f"{args.series}: {old_entry['tag']} -> {entry['tag']}, {n} patches"
+          + (f" ({dropped} no longer needed, dropped)" if dropped else ""))
+
+
 def cmd_diff(args):
     entry = load_manifest()["series"][args.series]
     sys.exit(subprocess.call(["git", "diff", entry["tag"], "--", *series_paths(entry)], cwd=str(ROOT)))
@@ -293,7 +432,15 @@ def main():
     p.add_argument("paths", nargs="*", help="only these files (default: every changed file of the series)")
     p.add_argument("-m", "--message"); p.add_argument("-F", "--file")
     p.set_defaults(fn=cmd_record)
+    p = sub.add_parser("update", help="move a series to another WCH release, rebasing our patches")
+    p.add_argument("series"); p.add_argument("commit", nargs="?", help="upstream commit or ref")
+    p.add_argument("version", nargs="?", help="release name for the tag, e.g. V3.2")
+    p.add_argument("--resume", metavar="REPO", help="export after resolving a conflict in REPO")
+    p.add_argument("--force", action="store_true", help="recreate the tag if it exists")
+    p.set_defaults(fn=cmd_update)
     args = ap.parse_args()
+    if args.cmd == "update" and not args.resume and not (args.commit and args.version):
+        ap.error("update needs <commit> <version> (or --resume)")
     args.fn(args)
 
 
