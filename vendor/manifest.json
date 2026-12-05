@@ -181,15 +181,15 @@
     },
     "ch32v00Xx": {
       "package": "CH32V006EVT.ZIP",
-      "version": "V1.4",
+      "version": "V1.6",
       "page": "https://www.wch.cn/downloads/CH32V006EVT_ZIP.html",
       "page_en": "https://www.wch-ic.com/downloads/CH32V006EVT_ZIP.html",
       "source": {
         "kind": "openwch",
         "repo": "https://github.com/openwch/ch32v002_004_005_006_007",
-        "commit": "9c431b54cfc21ee942d63bf360654e2d1a1205fe"
+        "commit": "2fa5ec74efaa81e4ef8d5eaedcb7bf76edb8d977"
       },
-      "tag": "wch/ch32v00Xx/V1.4",
+      "tag": "wch/ch32v00Xx/V1.6",
       "files": [
         {
           "path": "Core/ch32v00Xx/core_riscv.c",

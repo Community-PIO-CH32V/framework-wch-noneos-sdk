@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Community-PIO-CH32V <noreply@github.com>
 Date: Sat, 5 Dec 2026 01:29:04 +0100
-Subject: [PATCH] Startup: call C++ constructors
+Subject: [PATCH 3/3] Startup: call C++ constructors
 
 Global C++ objects were never constructed on this chip: the startup code
 went straight to main() and left them zero-initialised. Most other
@@ -15,7 +15,7 @@ provides weak _init/_fini for it. Without __PIO_CPP_SUPPORT__ the code
 is WCH's own.
 
 diff --git a/Startup/startup_ch32v00Xx.S b/Startup/startup_ch32v00Xx.S
-index 8be8d21..3f6cc53 100644
+index 0e97a66..94c9b23 100644
 --- a/Startup/startup_ch32v00Xx.S
 +++ b/Startup/startup_ch32v00Xx.S
 @@ -165,6 +165,16 @@ handle_reset:
