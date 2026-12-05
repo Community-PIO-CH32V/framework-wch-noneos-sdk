@@ -24,6 +24,9 @@
  *   text_sdata2          .sdata2 and .glue_7 in .text, not in .data (CH5xx)
  *   text_glue            .glue_7 in .text (CH56x)
  *   rt_symtab            RT-Thread's symbol tables in .text
+ *   rtos_highcode        FreeRTOS's and RT-Thread's hot kernel functions in
+ *                        .highcode, so the interrupt code in RAM reaches them
+ *                        (CH585, CH59x)
  *   dalign               .dalign sets _data_vma (CH32 style)
  *   dalign_highcode      .dalign keeps 0x800 bytes or .highcode at the start
  *                        of RAM; _data_vma is set in .data (CH57x/58x/59x)
@@ -114,6 +117,24 @@ SECTIONS
 % if highcode_lp:
 		*(.highcode_lp);
 		*(.highcode_lp.*);
+% end
+% if rtos_highcode:
+		*(.text.vTaskSwitchContext)
+		*(.text.xTaskIncrementTick)
+		*(.text.rt_tick_get)
+		*(.text.rt_tick_set)
+		*(.text.rt_tick_increase)
+		*(.text.rt_interrupt_leave)
+		*(.text.rt_interrupt_enter)
+		*(.text.rt_schedule)
+		*(.text.rt_schedule_insert_thread)
+		*(.text.rt_schedule_remove_thread)
+		*(.text.rt_thread_self)
+		*(.text.rt_thread_yield)
+		*(.text.rt_timer_check)
+		*(.text.rt_enter_critical)
+		*(.text.rt_exit_critical)
+		*(.text.rt_critical_level)
 % end
 		. = ALIGN(4);
 		PROVIDE(_highcode_vma_end = .);

@@ -100,13 +100,15 @@ RTOS builders):
 * RT-Thread: `mepc` = `entry`, which calls `main` later.
 
 Files: ch32v10x, ch32v20x (D6, D8, D8W), ch32v30x (D8, D8C), ch32x035,
-ch32l103, ch32v4x7, ch32x3x5, ch585, ch58x (FreeRTOS and RT-Thread only).
+ch32l103, ch32v4x7, ch32x3x5, ch643, ch585, ch58x (FreeRTOS and RT-Thread only).
 Commits: `58c9191`, `4194309`, `afed32f`, `339cfc7`, `307882b`, `4ca1874`,
 `6772fdb`, `25bd981` (`csrs` → `csrw mstatus` on D8/D8W), `70b3822`,
 `06b3e57`, `eff5c89`, `55b8ddf`.
 
-FreeRTOS and RT-Thread bring their **own** startup files for CH58x, CH585 and
-CH59x (in their packages), so those chips have two copies to keep in step.
+FreeRTOS, RT-Thread and LiteOS bring WCH's **own** RTOS startup files for
+CH58x, CH585 and CH59x (in their packages), and the platform does not build
+the SDK's startup file for them. LiteOS on these chips needs WCH's file: it
+holds the interrupt dispatcher (`unified_interrupt_entry`).
 
 ### 2. C++ constructors
 
@@ -133,9 +135,10 @@ Other `conf.h` changes:
 * ch32v30x: also includes `ch32v30x_eth.h` (`887cd3e`).
 * ch32x035: leaves out `ch32x035_usbpd.h` under LiteOS, which does not compile with it (`82b481e`).
 * ch32v205: declares `extern TS_Val`, `extern CHIPID` (see 4).
-* ch32h417: leaves `ch32h417_it.h` out without a replacement (no RTOS port
-  exists for it). Our first version included `debug.h` instead, which made the
-  debug code mandatory on H417.
+* ch32h417, ch643: include the project's interrupt header only for RT-Thread,
+  like the others (patches "conf.h: the project's interrupt header for
+  RT-Thread"). Our first H417 version included `debug.h` instead, which made
+  the debug code mandatory on H417.
 
 ### 4. Keeping `debug.c`/`debug.h` optional
 

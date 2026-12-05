@@ -210,12 +210,21 @@ handle_reset:
 /* Configure pipelining and instruction prediction */
     li t0, 0x1f
     csrw 0xbc0, t0
+    #if defined(__PIO_BUILD_FREERTOS__) || defined(__PIO_BUILD_HARMONY_LITEOS__) || defined(__PIO_BUILD_RT_THREAD__) || defined(__PIO_BUILD_TENCENT_OS__)
+/* Enable interrupt nesting and hardware stack */
+	li t0, 0x2
+	csrw 0x804, t0
+/* Enable global interrupt and configure privileged mode */
+   	li t0, 0x1800           
+   	csrw mstatus, t0
+    #else /* regular */
 /* Enable interrupt nesting and hardware stack */
 	li t0, 0x3
 	csrw 0x804, t0
 /* Enable global interrupt and configure privileged mode */
    	li t0, 0x88           
    	csrw mstatus, t0
+    #endif
 /* Configure the interrupt vector table recognition mode and entry address mode */
  	la t0, _vector_base
     ori t0, t0, 3           
@@ -232,7 +241,12 @@ handle_reset:
     #endif
 
     jal  SystemInit
+    #if defined(__PIO_BUILD_RT_THREAD__)
+    /* RT-Thread has special entry point, it will call our main() later */
+    la t0, entry
+    #else
 	la t0, main
+    #endif
 	csrw mepc, t0
 	mret
 
