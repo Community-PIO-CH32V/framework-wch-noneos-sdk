@@ -17,7 +17,9 @@ Commands
     tag   <series>...   create the baseline tag(s) from the manifest
     check [series...]   verify the tree equals tag + patches (default: all)
     apply <series>...   write tag + patches into the working tree
-    diff  <series>      show working tree vs baseline (to write a new patch)
+    diff  <series>      show working tree vs baseline
+    record <series> [file...] -m/-F
+                        save what differs from tag + patches as the next patch
 
 Needs git and Python 3.8+. Upstream repositories are cloned without file
 contents into .cache/ and fetch only the files that are needed.
@@ -238,6 +240,42 @@ def cmd_apply(args):
         print(f"{name}: {entry['tag']} + {len(patch_files(name))} patches written")
 
 
+def cmd_record(args):
+    """Save what differs from tag + patches as the series' next patch."""
+    entry = load_manifest()["series"][args.series]
+    want = expected(args.series, entry)
+    only = {Path(p).as_posix() for p in args.paths}
+    changed = {p: (ROOT / p).read_bytes() for p in series_paths(entry)
+               if (not only or p in only)
+               and (ROOT / p).exists() and (ROOT / p).read_bytes() != want.get(p)}
+    if not changed:
+        raise SystemExit(f"{args.series}: nothing differs from {entry['tag']} + patches")
+    msg = Path(args.file).read_text(encoding="utf-8") if args.file else args.message
+    if not msg:
+        raise SystemExit("give the reason with -m or -F")
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        git("init", "-q", str(tmp))
+        for k, v in (("core.autocrlf", "false"), ("core.eol", "lf"), ("user.name", "Community-PIO-CH32V"),
+                     ("user.email", "noreply@github.com")):
+            git("config", k, v, cwd=tmp)
+        for path, data in want.items():
+            (tmp / path).parent.mkdir(parents=True, exist_ok=True)
+            (tmp / path).write_bytes(data)
+        git("add", "-A", cwd=tmp)
+        git("commit", "-q", "-m", "base", cwd=tmp)
+        for path, data in changed.items():
+            (tmp / path).write_bytes(data)
+        git("add", "-A", cwd=tmp)
+        git("commit", "-q", "-F", "-", cwd=tmp, inp=msg.encode("utf-8"))
+        number = max((int(p.name[:4]) for p in patch_files(args.series) if p.name[:4].isdigit()), default=0) + 1
+        out = PATCHES / args.series
+        out.mkdir(parents=True, exist_ok=True)
+        name = git("format-patch", "-1", "--zero-commit", "--no-signature", "--no-stat",
+                   f"--start-number={number}", "-o", str(out), cwd=tmp).stdout.decode().strip()
+    print(f"{Path(name).relative_to(ROOT)}: {', '.join(changed)}")
+
+
 def cmd_diff(args):
     entry = load_manifest()["series"][args.series]
     sys.exit(subprocess.call(["git", "diff", entry["tag"], "--", *series_paths(entry)], cwd=str(ROOT)))
@@ -251,6 +289,10 @@ def main():
     p = sub.add_parser("check"); p.add_argument("series", nargs="*"); p.set_defaults(fn=cmd_check)
     p = sub.add_parser("apply"); p.add_argument("series", nargs="+"); p.set_defaults(fn=cmd_apply)
     p = sub.add_parser("diff"); p.add_argument("series"); p.set_defaults(fn=cmd_diff)
+    p = sub.add_parser("record"); p.add_argument("series")
+    p.add_argument("paths", nargs="*", help="only these files (default: every changed file of the series)")
+    p.add_argument("-m", "--message"); p.add_argument("-F", "--file")
+    p.set_defaults(fn=cmd_record)
     args = ap.parse_args()
     args.fn(args)
 
