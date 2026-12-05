@@ -29,6 +29,16 @@
 #include "ch643_wwdg.h"
 #include "ch643_misc.h"
 
+/* RT Thread expects the interrupt header file from the project to be included */
+/* Support both our unified name and the old name */
+#if defined(__PIO_BUILD_RT_THREAD__)
+#if __has_include("ch32v_it.h")
+# include "ch32v_it.h"
+#elif __has_include("ch643_it.h")
+#include "ch643_it.h"
+#endif
+#endif
+
 
 #endif
 

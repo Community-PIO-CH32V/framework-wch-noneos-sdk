@@ -135,9 +135,10 @@ Other `conf.h` changes:
 * ch32v30x: also includes `ch32v30x_eth.h` (`887cd3e`).
 * ch32x035: leaves out `ch32x035_usbpd.h` under LiteOS, which does not compile with it (`82b481e`).
 * ch32v205: declares `extern TS_Val`, `extern CHIPID` (see 4).
-* ch32h417: leaves `ch32h417_it.h` out without a replacement (no RTOS port
-  exists for it). Our first version included `debug.h` instead, which made the
-  debug code mandatory on H417.
+* ch32h417, ch643: include the project's interrupt header only for RT-Thread,
+  like the others (patches "conf.h: the project's interrupt header for
+  RT-Thread"). Our first H417 version included `debug.h` instead, which made
+  the debug code mandatory on H417.
 
 ### 4. Keeping `debug.c`/`debug.h` optional
 
