@@ -974,15 +974,15 @@
     },
     "ch32v30x": {
       "package": "CH32V307EVT.ZIP",
-      "version": "V2.8",
+      "version": "V3.2",
       "page": "https://www.wch.cn/downloads/CH32V307EVT_ZIP.html",
       "page_en": "https://www.wch-ic.com/downloads/CH32V307EVT_ZIP.html",
       "source": {
         "kind": "openwch",
         "repo": "https://github.com/openwch/ch32v307",
-        "commit": "472d8fde6e6fc7cef5732031a8d975e7d9cd08f1"
+        "commit": "39c03f8d70591d8d15e7672e76a3ee8c5b780025"
       },
-      "tag": "wch/ch32v30x/V2.8",
+      "tag": "wch/ch32v30x/V3.2",
       "files": [
         {
           "path": "Core/ch32v30x/core_riscv.c",

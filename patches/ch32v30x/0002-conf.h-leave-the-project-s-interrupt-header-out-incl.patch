@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Community-PIO-CH32V <noreply@github.com>
 Date: Sat, 5 Dec 2026 00:54:33 +0100
-Subject: [PATCH 2/4] conf.h: leave the project's interrupt header out, include
+Subject: [PATCH 2/3] conf.h: leave the project's interrupt header out, include
  ETH
 
 WCH's ch32v30x_conf.h includes "ch32v30x_it.h", a header that lives in
