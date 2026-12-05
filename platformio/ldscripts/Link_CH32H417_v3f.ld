@@ -70,6 +70,23 @@ SECTIONS
 		. = ALIGN(4);
 		KEEP(*(SORT_NONE(.handle_reset)))
 		. = ALIGN(4);
+		/* RT-Thread: finsh shell commands, automatic init functions, modules */
+		__fsymtab_start = .;
+		KEEP(*(FSymTab))
+		__fsymtab_end = .;
+		. = ALIGN(4);
+		__vsymtab_start = .;
+		KEEP(*(VSymTab))
+		__vsymtab_end = .;
+		. = ALIGN(4);
+		__rt_init_start = .;
+		KEEP(*(SORT(.rti_fn*)))
+		__rt_init_end = .;
+		. = ALIGN(4);
+		__rtmsymtab_start = .;
+		KEEP(*(RTMSymTab))
+		__rtmsymtab_end = .;
+		. = ALIGN(4);
 	} >FLASH AT>FLASH 
 
     .highcodelalign1 : 
@@ -204,6 +221,8 @@ SECTIONS
         PROVIDE(_susrstack = . );
         . = . + __stack_size;
         PROVIDE( _eusrstack = .);
+        /* FreeRTOS's interrupt stack: the startup stack (this core's port's name) */
+        PROVIDE( __freertos_irq_stack_top = .);
     } >RAM 
 
 }

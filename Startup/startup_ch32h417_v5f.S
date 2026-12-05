@@ -484,10 +484,22 @@ _load_base:
 	li t0, 0x07
 	csrw 0xBC1, t0
 /* Enable interrupt nesting and hardware stack */
+    #if defined(__PIO_BUILD_FREERTOS__)
+    li t0, 0x0E
+    #elif defined(__PIO_BUILD_RT_THREAD__)
+    li t0, 0x0E
+    #else /* regular */
     li t0, 0x0F
+    #endif
     csrw 0x804, t0
 /* Enable floating point and global interrupt, configure privileged mode */
+    #if defined(__PIO_BUILD_FREERTOS__)
+   	li t0, 0x7888
+    #elif defined(__PIO_BUILD_RT_THREAD__)
+   	li t0, 0x7800
+    #else /* regular */
    	li t0, 0x6088           
+    #endif
    	csrw mstatus, t0
 
 /* Configure the interrupt vector table recognition mode and entry address mode */
@@ -505,7 +517,12 @@ _load_base:
     call __libc_init_array
     #endif
 
+    #if defined(__PIO_BUILD_RT_THREAD__)
+    /* RT-Thread has special entry point, it will call our main() later */
+	la t0, entry
+    #else
 	la t0, main
+    #endif
 	csrw mepc, t0
 	mret
 
