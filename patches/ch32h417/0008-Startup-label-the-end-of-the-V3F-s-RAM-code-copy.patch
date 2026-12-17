@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Thu, 17 Dec 2026 22:12:38 +0100
+Subject: [PATCH] Startup: label the end of the V3F's RAM code copy
+
+The V3F's startup copies .highcode (main and almost all code), .data and
+.bss into RAM in _load_base. WCH's OpenOCD sets every breakpoint in RAM as
+an ebreak written into memory, so a breakpoint set before the copy is
+overwritten by it. The platform's debug session runs to this label (in
+flash, where a hardware breakpoint works) before it sets breakpoints. The
+V3F's data watchpoints, tried first, fire far from their address.
+---
+ Startup/startup_ch32h417_v3f.S | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/Startup/startup_ch32h417_v3f.S b/Startup/startup_ch32h417_v3f.S
+index ca25a86..6133ae2 100644
+--- a/Startup/startup_ch32h417_v3f.S
++++ b/Startup/startup_ch32h417_v3f.S
+@@ -536,6 +536,11 @@ handle_reset:
+     bltu a1, a2, 1b
+ 2:
+ 	call _load_base
++/* .highcode, .data and .bss are in RAM from here on. A debugger stops here
++   (hardware breakpoint, this is flash) before it sets breakpoints in RAM code:
++   the copy above overwrites breakpoints written into RAM before it. */
++	.global _ram_code_loaded
++_ram_code_loaded:
+ 
+ /* Configure Prefetch */
+     li t0, 0x123703E1
+-- 
+2.45.0.windows.1
+

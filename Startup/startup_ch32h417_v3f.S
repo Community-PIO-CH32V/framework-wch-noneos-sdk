@@ -536,6 +536,11 @@ handle_reset:
     bltu a1, a2, 1b
 2:
 	call _load_base
+/* .highcode, .data and .bss are in RAM from here on. A debugger stops here
+   (hardware breakpoint, this is flash) before it sets breakpoints in RAM code:
+   the copy above overwrites breakpoints written into RAM before it. */
+	.global _ram_code_loaded
+_ram_code_loaded:
 
 /* Configure Prefetch */
     li t0, 0x123703E1

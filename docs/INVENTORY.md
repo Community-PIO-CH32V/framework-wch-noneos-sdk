@@ -210,6 +210,16 @@ release it really is, so its patch shows only our change:
 | ch59x | v1.4 | v1.2 (identical since). Our copy was from before v1.2, with `csrs mstatus`; now WCH's `csrw` |
 | ch585 | v1.6 | v1.4 |
 
+### 9. Debugger hooks
+
+* ch32h417 V3F startup: global label `_ram_code_loaded` right after
+  `call _load_base`, which copies `.highcode` (`main` and almost all code),
+  `.data` and `.bss` into RAM. WCH's OpenOCD writes every breakpoint in RAM as
+  an `ebreak` into memory, so the copy overwrote breakpoints set before it.
+  The platform's debug session runs to this label (in flash, where a
+  hardware breakpoint works) before it sets breakpoints (patch "Startup:
+  label the end of the V3F's RAM code copy").
+
 ## Where the patches are now
 
 Each change above is a file in `patches/<series>/` whose message is the
