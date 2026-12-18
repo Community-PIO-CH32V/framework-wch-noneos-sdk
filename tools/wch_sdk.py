@@ -95,14 +95,11 @@ def fetch_blobs(repo: Path, specs):
         if r.returncode:
             raise SystemExit(f"{repo.name}: {spec} does not exist")
         oids.append(r.stdout.decode().strip())
-    for _ in range(3):
-        have = git("cat-file", "--batch-check", cwd=repo, inp="\n".join(oids).encode() + b"\n",
-                   env={"GIT_NO_LAZY_FETCH": "1"}).stdout.decode().splitlines()
-        missing = [l.split()[0] for l in have if l.endswith("missing")]
-        if not missing:
-            break
-        git("-c", "fetch.negotiationAlgorithm=noop", "fetch", "-q", "--no-tags", "--no-write-fetch-head",
-            "--filter=blob:none", "origin", *missing, cwd=repo, check=False)
+    # Fetch every blob in one request. (Asking which ones are missing with
+    # lazy fetching off fails on some git versions instead of saying
+    # "missing"; blobs that are already here cost almost nothing.)
+    git("-c", "fetch.negotiationAlgorithm=noop", "fetch", "-q", "--no-tags", "--no-write-fetch-head",
+        "--filter=blob:none", "origin", *sorted(set(oids)), cwd=repo, retries=3)
     return [git("cat-file", "blob", o, cwd=repo, env={"GIT_NO_LAZY_FETCH": "1"}).stdout for o in oids]
 
 
