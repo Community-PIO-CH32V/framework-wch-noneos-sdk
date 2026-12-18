@@ -430,9 +430,25 @@ def export_patches(name, repo: Path, base: str):
     return count
 
 
-def write_series(name, entry, old_paths=()):
-    """Write tag + patches into the tree; delete files the series no longer has."""
+def foreign_files(paths, old_paths, want=None):
+    """Paths the series takes over that hold a file it didn't have: one of the
+    repository's own, or one created meanwhile. Files equal to `want` are fine."""
+    old = set(old_paths)
+    return [p for p in sorted(paths) if p not in old and (ROOT / p).exists()
+            and (want is None or from_tree(p, (ROOT / p).read_bytes()) != want.get(p))]
+
+
+def write_series(name, entry, old_paths=(), guard=None):
+    """Write tag + patches into the tree; delete files the series no longer has.
+    With guard (the update's scratch repository), refuse to overwrite a file
+    the series didn't have before."""
     want = expected(name, entry)
+    if guard:
+        foreign = foreign_files(want, old_paths, want)
+        if foreign:
+            raise SystemExit(f"{name}: the new release has files where the tree already has others (not part of "
+                             f"the series before). Move them away, then run\n"
+                             f"  python tools/wch_sdk.py update {name} --resume {guard}\n  " + "\n  ".join(foreign))
     for path, data in want.items():
         (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / path).write_bytes(data)
@@ -459,7 +475,7 @@ def cmd_update(args):
             raise SystemExit(f"{args.series}: the series' files changed since the update started; "
                              f"they would be overwritten. Undo them (or record them after the update).")
         n = export_patches(args.series, repo, "new-release")
-        write_series(args.series, entry, old_paths)
+        write_series(args.series, entry, old_paths, guard=repo)
         print(f"{args.series}: {n} patches exported from {repo}; run 'check {args.series}' and build")
         return
     src = entry["source"]
@@ -501,6 +517,10 @@ def cmd_update(args):
     files, notes = new_file_list(entry, up, commit)
     for n in notes:
         print("  " + n)
+    foreign = foreign_files([f["path"] for f in files], old_paths)
+    if foreign:
+        raise SystemExit(f"{args.series}: the new release has files where the tree already has others (not part "
+                         f"of the series); nothing was changed. Move or rename them first:\n  " + "\n  ".join(foreign))
     entry.update(version=args.version, tag=f"wch/{args.series.lower()}/{args.version}", files=files)
     entry["source"]["commit"] = commit
     save_manifest(manifest)
@@ -520,7 +540,7 @@ def cmd_update(args):
               f"then: python tools/wch_sdk.py update {args.series} --resume {repo}")
         raise SystemExit(1)
     n = export_patches(args.series, repo, "new-release")
-    write_series(args.series, entry, old_paths)
+    write_series(args.series, entry, old_paths, guard=repo)
     dropped = len(patches) - n
     print(f"{args.series}: {old_entry['tag']} -> {entry['tag']}, {n} patches"
           + (f" ({dropped} no longer needed, dropped)" if dropped else ""))
