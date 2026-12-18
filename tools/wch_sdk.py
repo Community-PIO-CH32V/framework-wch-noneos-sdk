@@ -470,9 +470,11 @@ def cmd_update(args):
     # The tree is rewritten from tag + patches at the end: edits that aren't
     # patches yet would be lost.
     old_entry = json.loads(json.dumps(entry))
-    old_paths = series_paths(old_entry)
     want = expected(args.series, old_entry)
-    unrecorded = [p for p in sorted(set(old_paths) | set(want))
+    # The release's files, and everything tag + patches produce now (a patch
+    # may keep a file WCH dropped): all of these are cleaned up if gone after.
+    old_paths = sorted(set(series_paths(old_entry)) | set(want))
+    unrecorded = [p for p in old_paths
                   if want.get(p) != (from_tree(p, (ROOT / p).read_bytes()) if (ROOT / p).exists() else None)]
     if unrecorded:
         raise SystemExit(f"{args.series}: files differ from {old_entry['tag']} + patches; save them with "
@@ -480,7 +482,7 @@ def cmd_update(args):
     up = upstream_repo(src["repo"])
     git("fetch", "-q", "--filter=blob:none", "origin", cwd=up, retries=3)
     commit = git("rev-parse", "--verify", f"{args.commit}^{{commit}}", cwd=up).stdout.decode().strip()
-    old_files = tree_files(old_entry["tag"], old_paths)
+    old_files = tree_files(old_entry["tag"], series_paths(old_entry))
 
     # Replay the current patches first: nothing is changed if that fails.
     repo = Path(tempfile.mkdtemp(prefix=f"wch-{args.series}-"))
