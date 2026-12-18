@@ -1,0 +1,36 @@
+name: Check the SDK is WCH's release plus patches/
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Two series (ch32v205, ch57x) are built from this repository's
+          # history, not from WCH's GitHub.
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+
+      # WCH's repositories, cloned without file contents (about 70 MB). The
+      # manifest names every file a tag needs, so it is the cache key.
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: wch-sdk-${{ hashFiles('vendor/manifest.json') }}
+          restore-keys: wch-sdk-
+
+      # Fails when a file of a series was changed without a patch: save the
+      # change as a patch with
+      #   python tools/wch_sdk.py record <series> -m "why"
+      - name: Rebuild every series from WCH's files and patches/
+        run: python3 tools/wch_sdk.py check

@@ -13,7 +13,12 @@ run before a build.
 | The tool | `tools/wch_sdk.py` |
 | What each patch is for, at a glance | `docs/INVENTORY.md` |
 
-Fetch the baseline tags once: `git fetch origin 'refs/tags/wch/*:refs/tags/wch/*'`.
+The baseline tags are only a cache: a missing or outdated one is built from
+the manifest on first use (WCH's GitHub repository, or this repository's
+history for ch32v205 and ch57x), about a minute for all series and seconds
+afterwards. Fetching them (`git fetch origin 'refs/tags/wch/*:refs/tags/wch/*'`)
+is optional. GitHub Actions runs `check` on every push and pull request
+(`.github/workflows/check.yml`).
 
 ## Checking
 
