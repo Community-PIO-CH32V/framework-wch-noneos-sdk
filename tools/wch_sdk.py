@@ -207,41 +207,45 @@ def tag_fingerprint(tag):
 def cmd_tag(args):
     manifest = load_manifest()
     for name in args.series:
-        entry = manifest["series"][name]
-        tag = entry["tag"]
-        exists = git("rev-parse", "-q", "--verify", f"refs/tags/{tag}", check=False).returncode == 0
-        if exists and not args.force:
-            if tag_fingerprint(tag) == fingerprint(entry):
-                print(f"{tag} exists (use --force to recreate)")
-                continue
-            print(f"{tag} doesn't match the manifest, rebuilding it")
-        files = baseline_files(name, entry)
-        tree = make_tree(files)
-        src = entry["source"]
-        msg = [f"{entry['package']} {entry['version']}: WCH's files for {name}", "",
-               f"Package:   {entry['package']} {entry['version']}",
-               f"Download:  {entry['page']}", f"           {entry['page_en']}"]
-        if src["kind"] == "openwch":
-            msg += [f"Taken from {src['repo']} at {src['commit']}"]
-            held = [f for f in entry["files"] if "commit" in f]
-            for f in held:
-                msg += [f"  {f['path']}: from {f['commit']} ({f.get('note', 'other release')})"]
-        else:
-            msg += [f"Taken from this repository at {src['commit']}" +
-                    (", with patches/" + name + " reversed" if src.get("reverse_patches") else ""),
-                    src.get("note", "")]
-        msg += ["", "Normalised to UTF-8 and LF line endings. Nothing else is changed."]
-        # Fixed names and WCH's commit date: everyone who rebuilds the tag from
-        # the manifest gets the same objects, so a tag can be checked by its id.
-        date = (git("show", "-s", "--format=%cI", src["commit"], cwd=upstream_repo(src["repo"])).stdout.decode().strip()
-                if src["kind"] == "openwch" else "2000-01-01T00:00:00Z")
-        ident = {"GIT_AUTHOR_NAME": "WCH SDK import", "GIT_AUTHOR_EMAIL": "noreply@wch.cn", "GIT_AUTHOR_DATE": date,
-                 "GIT_COMMITTER_NAME": "WCH SDK import", "GIT_COMMITTER_EMAIL": "noreply@wch.cn",
-                 "GIT_COMMITTER_DATE": date}
-        commit = git("commit-tree", tree, "-m", "\n".join(msg).strip() + "\n", env=ident).stdout.decode().strip()
-        git("tag", "-a", "-f", tag, commit,
-            "-m", f"{name}: {entry['package']} {entry['version']}\n\nManifest: {fingerprint(entry)}", env=ident)
-        print(f"{tag} -> {commit[:10]} ({len(files)} files)")
+        build_tag(name, manifest["series"][name], args.force)
+
+
+def build_tag(name, entry, force=False):
+    """Create the tag of one series entry (also one not saved in the manifest yet)."""
+    tag = entry["tag"]
+    exists = git("rev-parse", "-q", "--verify", f"refs/tags/{tag}", check=False).returncode == 0
+    if exists and not force:
+        if tag_fingerprint(tag) == fingerprint(entry):
+            print(f"{tag} exists (use --force to recreate)")
+            return
+        print(f"{tag} doesn't match the manifest, rebuilding it")
+    files = baseline_files(name, entry)
+    tree = make_tree(files)
+    src = entry["source"]
+    msg = [f"{entry['package']} {entry['version']}: WCH's files for {name}", "",
+           f"Package:   {entry['package']} {entry['version']}",
+           f"Download:  {entry['page']}", f"           {entry['page_en']}"]
+    if src["kind"] == "openwch":
+        msg += [f"Taken from {src['repo']} at {src['commit']}"]
+        held = [f for f in entry["files"] if "commit" in f]
+        for f in held:
+            msg += [f"  {f['path']}: from {f['commit']} ({f.get('note', 'other release')})"]
+    else:
+        msg += [f"Taken from this repository at {src['commit']}" +
+                (", with patches/" + name + " reversed" if src.get("reverse_patches") else ""),
+                src.get("note", "")]
+    msg += ["", "Normalised to UTF-8 and LF line endings. Nothing else is changed."]
+    # Fixed names and WCH's commit date: everyone who rebuilds the tag from
+    # the manifest gets the same objects, so a tag can be checked by its id.
+    date = (git("show", "-s", "--format=%cI", src["commit"], cwd=upstream_repo(src["repo"])).stdout.decode().strip()
+            if src["kind"] == "openwch" else "2000-01-01T00:00:00Z")
+    ident = {"GIT_AUTHOR_NAME": "WCH SDK import", "GIT_AUTHOR_EMAIL": "noreply@wch.cn", "GIT_AUTHOR_DATE": date,
+             "GIT_COMMITTER_NAME": "WCH SDK import", "GIT_COMMITTER_EMAIL": "noreply@wch.cn",
+             "GIT_COMMITTER_DATE": date}
+    commit = git("commit-tree", tree, "-m", "\n".join(msg).strip() + "\n", env=ident).stdout.decode().strip()
+    git("tag", "-a", "-f", tag, commit,
+        "-m", f"{name}: {entry['package']} {entry['version']}\n\nManifest: {fingerprint(entry)}", env=ident)
+    print(f"{tag} -> {commit[:10]} ({len(files)} files)")
 
 
 # ---------------------------------------------------------------- patches
@@ -287,6 +291,17 @@ def ensure_tag(name, entry):
         cmd_tag(argparse.Namespace(series=[name], force=True))
 
 
+def owned_paths(name, entry):
+    """The manifest's paths and every path a patch touches, also one a later
+    patch deletes again: if such a file turns up in the tree, it is noticed."""
+    paths = set(series_paths(entry))
+    for p in patch_files(name):
+        for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+            if line.startswith(("--- a/", "+++ b/")):
+                paths.add(line[6:].rstrip("\t").rstrip())
+    return sorted(paths)
+
+
 def expected(name, entry):
     ensure_tag(name, entry)
     base = tree_files(entry["tag"], series_paths(entry))
@@ -302,7 +317,7 @@ def cmd_check(args):
     for name in names:
         entry = manifest["series"][name]
         want = expected(name, entry)
-        diffs = [p for p in sorted(set(series_paths(entry)) | set(want))
+        diffs = [p for p in sorted(set(owned_paths(name, entry)) | set(want))
                  if want.get(p) != (from_tree(p, (ROOT / p).read_bytes()) if (ROOT / p).exists() else None)]
         status = "ok" if not diffs else f"{len(diffs)} file(s) differ"
         print(f"{name:10} {entry['tag']:32} {len(patch_files(name)):2} patches  {status}")
@@ -317,7 +332,7 @@ def cmd_apply(args):
     manifest = load_manifest()
     for name in args.series:
         entry = manifest["series"][name]
-        write_series(name, entry, series_paths(entry))
+        write_series(name, entry, owned_paths(name, entry))
         print(f"{name}: {entry['tag']} + {len(patch_files(name))} patches written")
 
 
@@ -327,7 +342,7 @@ def cmd_record(args):
     want = expected(args.series, entry)
     only = {Path(p).as_posix() for p in args.paths}
     changed = {}  # path: new content, None = deleted
-    for p in sorted(set(series_paths(entry)) | set(want)):
+    for p in sorted(set(owned_paths(args.series, entry)) | set(want)):
         if only and p not in only:
             continue
         now = from_tree(p, (ROOT / p).read_bytes()) if (ROOT / p).exists() else None
@@ -486,10 +501,12 @@ def cmd_update(args):
     # The tree is rewritten from tag + patches at the end: edits that aren't
     # patches yet would be lost.
     old_entry = json.loads(json.dumps(entry))
+    # Every path the series owns now (manifest, patches, their result); all of
+    # these are cleaned up if gone after. Snapshot first: an edit made while
+    # the update runs is noticed before anything is written.
     want = expected(args.series, old_entry)
-    # The release's files, and everything tag + patches produce now (a patch
-    # may keep a file WCH dropped): all of these are cleaned up if gone after.
-    old_paths = sorted(set(series_paths(old_entry)) | set(want))
+    old_paths = sorted(set(owned_paths(args.series, old_entry)) | set(want))
+    start_state = tree_state(old_paths)
     unrecorded = [p for p in old_paths
                   if want.get(p) != (from_tree(p, (ROOT / p).read_bytes()) if (ROOT / p).exists() else None)]
     if unrecorded:
@@ -504,7 +521,7 @@ def cmd_update(args):
     repo = Path(tempfile.mkdtemp(prefix=f"wch-{args.series}-"))
     scratch_repo(repo)
     (repo / ".git" / "old-paths.json").write_text(json.dumps(old_paths))
-    (repo / ".git" / "tree-state.json").write_text(json.dumps(tree_state(old_paths)))
+    (repo / ".git" / "tree-state.json").write_text(json.dumps(start_state))
     commit_files(repo, old_files, f"{old_entry['tag']}")
     git("tag", "old-release", cwd=repo)
     patches = patch_files(args.series)
@@ -523,8 +540,8 @@ def cmd_update(args):
                          f"of the series); nothing was changed. Move or rename them first:\n  " + "\n  ".join(foreign))
     entry.update(version=args.version, tag=f"wch/{args.series.lower()}/{args.version}", files=files)
     entry["source"]["commit"] = commit
+    build_tag(args.series, entry, args.force)  # before the manifest names it: a failure changes nothing
     save_manifest(manifest)
-    cmd_tag(argparse.Namespace(series=[args.series], force=args.force))
     new_files = tree_files(entry["tag"], series_paths(entry))
     git("checkout", "-q", "old-release", cwd=repo)
     commit_files(repo, new_files, entry["tag"])
@@ -539,6 +556,9 @@ def cmd_update(args):
         print(f"Resolve in {repo} ('git add', 'git rebase --continue'; 'git rebase --skip' if WCH fixed it),\n"
               f"then: python tools/wch_sdk.py update {args.series} --resume {repo}")
         raise SystemExit(1)
+    if tree_state(old_paths) != start_state:
+        raise SystemExit(f"{args.series}: files changed while the update ran; nothing was written to them. "
+                         f"Undo the change, then: python tools/wch_sdk.py update {args.series} --resume {repo}")
     n = export_patches(args.series, repo, "new-release")
     write_series(args.series, entry, old_paths, guard=repo)
     dropped = len(patches) - n
@@ -549,7 +569,7 @@ def cmd_update(args):
 def cmd_diff(args):
     entry = load_manifest()["series"][args.series]
     ensure_tag(args.series, entry)
-    sys.exit(subprocess.call(["git", "diff", "--ignore-cr-at-eol", entry["tag"], "--", *series_paths(entry)],
+    sys.exit(subprocess.call(["git", "diff", "--ignore-cr-at-eol", entry["tag"], "--", *owned_paths(args.series, entry)],
                              cwd=str(ROOT), env=clean_env()))
 
 
