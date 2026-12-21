@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Community-PIO-CH32V <noreply@github.com>
+Date: Mon, 21 Dec 2026 21:02:29 +0100
+Subject: [PATCH] Startup: FreeRTOS hook
+
+With __PIO_BUILD_FREERTOS__ (defined by the platform's FreeRTOS builder)
+interrupts stay off until the scheduler starts, and the hardware stack (HPE)
+is off: FreeRTOS saves the registers itself, and the hardware would push
+them onto the task's stack a second time. Interrupt nesting stays on.
+
+Without the define the code is WCH's own.
+
+diff --git a/Startup/startup_ch32v00Xx.S b/Startup/startup_ch32v00Xx.S
+index 94c9b23..056e22d 100644
+--- a/Startup/startup_ch32v00Xx.S
++++ b/Startup/startup_ch32v00Xx.S
+@@ -154,12 +154,21 @@ handle_reset:
+     addi a0, a0, 4
+     bltu a0, a1, 1b
+ 2:
++    #if defined(__PIO_BUILD_FREERTOS__)
++/* Configure privileged mode, interrupts stay off until the scheduler starts */
++    li t0, 0x1800
++    csrw mstatus, t0
++/* Enable interrupt nesting, without the hardware stack */
++    li t0, 0x2
++    csrw 0x804, t0
++    #else /* regular */
+ /* Enable global interrupt and configure privileged mode */
+     li t0, 0x1880
+     csrw mstatus, t0
+ /* Enable interrupt nesting and hardware stack */
+     li t0, 0x3
+     csrw 0x804, t0
++    #endif
+ /* Configure the interrupt vector table recognition mode and entry address mode */
+     la t0, _start
+     ori t0, t0, 3
